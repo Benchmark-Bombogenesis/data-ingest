@@ -76,7 +76,7 @@ PTYPE = {  # same defaults as aifs_kmz.py [ptype]
 }
 
 DEFAULTS = {
-    "region": {"south": 40.0, "north": 48.0, "west": -75.0, "east": -66.0},
+    "region": {"south": 39.5, "north": 48.5, "west": -78.0, "east": -65.0},
     "first_hour": 6, "max_hour": 144, "step_hours": 6,
     "lookback_runs": 4, "mirrors": ["ecmwf", "aws"], "connections": 8,
 }
