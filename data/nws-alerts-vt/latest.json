@@ -10,451 +10,9 @@
   "features": [
     {
       "geometry": null,
-      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.adf39b0ca9f3f2afff9111ae7e49de101a65884d.002.1",
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e787956ffc6fa2e42b48297fcfff123162f9fb05.001.1",
       "properties": {
-        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.adf39b0ca9f3f2afff9111ae7e49de101a65884d.002.1",
-        "@type": "wx:Alert",
-        "affectedZones": [
-          "https://api.weather.gov/zones/forecast/NYZ026",
-          "https://api.weather.gov/zones/forecast/NYZ028",
-          "https://api.weather.gov/zones/forecast/NYZ029",
-          "https://api.weather.gov/zones/forecast/NYZ035",
-          "https://api.weather.gov/zones/forecast/NYZ087",
-          "https://api.weather.gov/zones/forecast/VTZ001",
-          "https://api.weather.gov/zones/forecast/VTZ002",
-          "https://api.weather.gov/zones/forecast/VTZ003",
-          "https://api.weather.gov/zones/forecast/VTZ005",
-          "https://api.weather.gov/zones/forecast/VTZ008",
-          "https://api.weather.gov/zones/forecast/VTZ009",
-          "https://api.weather.gov/zones/forecast/VTZ011",
-          "https://api.weather.gov/zones/forecast/VTZ018",
-          "https://api.weather.gov/zones/forecast/VTZ019"
-        ],
-        "areaDesc": "Northern St. Lawrence; Eastern Clinton; Southeastern St. Lawrence; Eastern Essex; Southwestern St. Lawrence; Grand Isle; Western Franklin; Orleans; Western Chittenden; Washington; Western Addison; Western Rutland; Eastern Addison; Eastern Rutland",
-        "category": "Met",
-        "certainty": "Likely",
-        "code": "IPAWSv1.0",
-        "description": "* WHAT...Southeast winds 20 to 30 mph with gusts 45 to 55 mph\nexpected.\n\n* WHERE...Saint Lawrence County in New York, as well as the Champlain\nValley, the Western Slopes of the central and southern Green\nMountains, and Washington and Orleans counties.\n\n* WHEN...From 7 PM this evening to 4 PM EST Thursday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects, including\noutdoor holiday decorations. Tree limbs could be blown down and a\nfew power outages may result.\n\n* ADDITIONAL DETAILS...The strongest winds are expected between 4 AM\nand 2 PM on Thursday.",
-        "effective": "2026-12-23T13:10:00-05:00",
-        "ends": "2026-12-24T16:00:00-05:00",
-        "event": "Wind Advisory",
-        "eventCode": {
-          "NationalWeatherService": [
-            "WIY"
-          ],
-          "SAME": [
-            "NWS"
-          ]
-        },
-        "expires": "2026-12-24T04:00:00-05:00",
-        "geocode": {
-          "SAME": [
-            "036089",
-            "036019",
-            "036031",
-            "050013",
-            "050011",
-            "050019",
-            "050007",
-            "050023",
-            "050001",
-            "050021"
-          ],
-          "UGC": [
-            "NYZ026",
-            "NYZ028",
-            "NYZ029",
-            "NYZ035",
-            "NYZ087",
-            "VTZ001",
-            "VTZ002",
-            "VTZ003",
-            "VTZ005",
-            "VTZ008",
-            "VTZ009",
-            "VTZ011",
-            "VTZ018",
-            "VTZ019"
-          ]
-        },
-        "headline": "Wind Advisory issued December 23 at 1:10PM EST until December 24 at 4:00PM EST by NWS Burlington VT",
-        "id": "urn:oid:2.49.0.1.840.0.adf39b0ca9f3f2afff9111ae7e49de101a65884d.002.1",
-        "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.\n\nSecure outdoor objects.",
-        "language": "en-US",
-        "messageType": "Update",
-        "note": null,
-        "onset": "2026-12-23T19:00:00-05:00",
-        "parameters": {
-          "AWIPSidentifier": [
-            "NPWBTV"
-          ],
-          "BLOCKCHANNEL": [
-            "EAS",
-            "NWEM",
-            "CMAS"
-          ],
-          "NWSheadline": [
-            "WIND ADVISORY REMAINS IN EFFECT FROM 7 PM THIS EVENING TO 4 PM EST THURSDAY"
-          ],
-          "VTEC": [
-            "/O.CON.KBTV.WI.Y.0014.261224T0000Z-261224T2100Z/"
-          ],
-          "WMOidentifier": [
-            "WWUS71 KBTV 231810"
-          ],
-          "eventEndingTime": [
-            "2026-12-24T16:00:00-05:00"
-          ],
-          "expiredReferences": [
-            "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.7900aa41fc051efbe7c74ac745f7fffa666a6739.003.1,2026-12-22T12:16:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.7900aa41fc051efbe7c74ac745f7fffa666a6739.002.2,2026-12-22T12:16:00-05:00"
-          ]
-        },
-        "references": [
-          {
-            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ce876cf30a10509b4d4c4fe7d55f9e694c59e93c.002.1",
-            "identifier": "urn:oid:2.49.0.1.840.0.ce876cf30a10509b4d4c4fe7d55f9e694c59e93c.002.1",
-            "sender": "w-nws.webmaster@noaa.gov",
-            "sent": "2026-12-23T00:54:00-05:00"
-          },
-          {
-            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ce876cf30a10509b4d4c4fe7d55f9e694c59e93c.003.1",
-            "identifier": "urn:oid:2.49.0.1.840.0.ce876cf30a10509b4d4c4fe7d55f9e694c59e93c.003.1",
-            "sender": "w-nws.webmaster@noaa.gov",
-            "sent": "2026-12-23T00:54:00-05:00"
-          }
-        ],
-        "response": "Execute",
-        "scope": "Public",
-        "sender": "w-nws.webmaster@noaa.gov",
-        "senderName": "NWS Burlington VT",
-        "sent": "2026-12-23T13:10:00-05:00",
-        "severity": "Moderate",
-        "status": "Actual",
-        "urgency": "Expected",
-        "web": "http://www.weather.gov"
-      },
-      "type": "Feature"
-    },
-    {
-      "geometry": null,
-      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.adf39b0ca9f3f2afff9111ae7e49de101a65884d.001.1",
-      "properties": {
-        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.adf39b0ca9f3f2afff9111ae7e49de101a65884d.001.1",
-        "@type": "wx:Alert",
-        "affectedZones": [
-          "https://api.weather.gov/zones/forecast/NYZ027",
-          "https://api.weather.gov/zones/forecast/NYZ030",
-          "https://api.weather.gov/zones/forecast/NYZ031",
-          "https://api.weather.gov/zones/forecast/NYZ034",
-          "https://api.weather.gov/zones/forecast/VTZ006",
-          "https://api.weather.gov/zones/forecast/VTZ016",
-          "https://api.weather.gov/zones/forecast/VTZ017"
-        ],
-        "areaDesc": "Northern Franklin; Southern Franklin; Western Clinton; Western Essex; Lamoille; Eastern Franklin; Eastern Chittenden",
-        "category": "Met",
-        "certainty": "Likely",
-        "code": "IPAWSv1.0",
-        "description": "* WHAT...Southeast winds 25 to 35 mph with gusts 55 to 70 mph\nexpected.\n\n* WHERE...In New York, the Northern Slopes of the Adirondack\nMountains and the Western Slopes of the northern Green Mountains in\nVermont.\n\n* WHEN...From 7 PM this evening to 4 PM EST Thursday.\n\n* IMPACTS...Damaging winds will blow down trees and power lines.\nScattered to localized numerous power outages are expected. Travel\nwill be difficult, especially for high profile vehicles.\n\n* ADDITIONAL DETAILS...The strongest winds are expected to occur\nbetween 4 AM and 2 PM on Thursday.",
-        "effective": "2026-12-23T13:10:00-05:00",
-        "ends": "2026-12-24T16:00:00-05:00",
-        "event": "High Wind Warning",
-        "eventCode": {
-          "NationalWeatherService": [
-            "HWW"
-          ],
-          "SAME": [
-            "HWW"
-          ]
-        },
-        "expires": "2026-12-24T04:00:00-05:00",
-        "geocode": {
-          "SAME": [
-            "036033",
-            "036019",
-            "036031",
-            "050015",
-            "050011",
-            "050007"
-          ],
-          "UGC": [
-            "NYZ027",
-            "NYZ030",
-            "NYZ031",
-            "NYZ034",
-            "VTZ006",
-            "VTZ016",
-            "VTZ017"
-          ]
-        },
-        "headline": "High Wind Warning issued December 23 at 1:10PM EST until December 24 at 4:00PM EST by NWS Burlington VT",
-        "id": "urn:oid:2.49.0.1.840.0.adf39b0ca9f3f2afff9111ae7e49de101a65884d.001.1",
-        "instruction": "Remain in the lower levels of your home during the windstorm, and\navoid windows. Watch for falling debris and tree limbs. Use caution\nif you must drive.\n\nPeople are urged to secure loose objects, including outdoor holiday\ndecorations that could be blown around or damaged by the wind.",
-        "language": "en-US",
-        "messageType": "Update",
-        "note": null,
-        "onset": "2026-12-23T19:00:00-05:00",
-        "parameters": {
-          "AWIPSidentifier": [
-            "NPWBTV"
-          ],
-          "BLOCKCHANNEL": [
-            "EAS",
-            "NWEM",
-            "CMAS"
-          ],
-          "EAS-ORG": [
-            "WXR"
-          ],
-          "NWSheadline": [
-            "HIGH WIND WARNING REMAINS IN EFFECT FROM 7 PM THIS EVENING TO 4 PM EST THURSDAY"
-          ],
-          "VTEC": [
-            "/O.CON.KBTV.HW.W.0004.261224T0000Z-261224T2100Z/"
-          ],
-          "WMOidentifier": [
-            "WWUS71 KBTV 231810"
-          ],
-          "eventEndingTime": [
-            "2026-12-24T16:00:00-05:00"
-          ],
-          "expiredReferences": [
-            "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.7900aa41fc051efbe7c74ac745f7fffa666a6739.001.2,2026-12-22T12:16:00-05:00"
-          ]
-        },
-        "references": [
-          {
-            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ce876cf30a10509b4d4c4fe7d55f9e694c59e93c.001.1",
-            "identifier": "urn:oid:2.49.0.1.840.0.ce876cf30a10509b4d4c4fe7d55f9e694c59e93c.001.1",
-            "sender": "w-nws.webmaster@noaa.gov",
-            "sent": "2026-12-23T00:54:00-05:00"
-          }
-        ],
-        "response": "Prepare",
-        "scope": "Public",
-        "sender": "w-nws.webmaster@noaa.gov",
-        "senderName": "NWS Burlington VT",
-        "sent": "2026-12-23T13:10:00-05:00",
-        "severity": "Severe",
-        "status": "Actual",
-        "urgency": "Expected",
-        "web": "http://www.weather.gov"
-      },
-      "type": "Feature"
-    },
-    {
-      "geometry": null,
-      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a0883c3249a12a61b96862816d55f44e8c7f8203.001.1",
-      "properties": {
-        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a0883c3249a12a61b96862816d55f44e8c7f8203.001.1",
-        "@type": "wx:Alert",
-        "affectedZones": [
-          "https://api.weather.gov/zones/forecast/NYZ034",
-          "https://api.weather.gov/zones/forecast/NYZ035",
-          "https://api.weather.gov/zones/forecast/VTZ009",
-          "https://api.weather.gov/zones/forecast/VTZ010",
-          "https://api.weather.gov/zones/forecast/VTZ011",
-          "https://api.weather.gov/zones/forecast/VTZ018",
-          "https://api.weather.gov/zones/forecast/VTZ019",
-          "https://api.weather.gov/zones/forecast/VTZ020",
-          "https://api.weather.gov/zones/forecast/VTZ021"
-        ],
-        "areaDesc": "Western Essex; Eastern Essex; Western Addison; Orange; Western Rutland; Eastern Addison; Eastern Rutland; Western Windsor; Eastern Windsor",
-        "category": "Met",
-        "certainty": "Possible",
-        "code": "IPAWSv1.0",
-        "description": "* WHAT...Flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...Essex County in northern New York and Addison, Orange,\nWindsor and Rutland Counties in Vermont.\n\n* WHEN...From Thursday morning through late Friday night.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nCreeks and streams may rise out of their banks. Isolated flash\nflooding of a dirt road or culvert washout is possible on Thursday\nnight across any steep terrain.\n\n* ADDITIONAL DETAILS...\n- Rainfall amounts of 1.5 to 2.5 inches with localized higher\namounts in Essex County, New York and Eastern Rutland and Windsor\nCounties will cause sharp rises on local streams and rivers.\n- The latest forecast from the River Forecast Center indicates the\nOtter Creek and Ausable River may reach Minor Flood stage by\nFriday morning.\n- http://www.weather.gov/safety/flood",
-        "effective": "2026-12-23T12:56:00-05:00",
-        "ends": "2026-12-26T04:00:00-05:00",
-        "event": "Flood Watch",
-        "eventCode": {
-          "NationalWeatherService": [
-            "FAA"
-          ],
-          "SAME": [
-            "FFA"
-          ]
-        },
-        "expires": "2026-12-24T04:15:00-05:00",
-        "geocode": {
-          "SAME": [
-            "036031",
-            "050001",
-            "050017",
-            "050021",
-            "050027"
-          ],
-          "UGC": [
-            "NYZ034",
-            "NYZ035",
-            "VTZ009",
-            "VTZ010",
-            "VTZ011",
-            "VTZ018",
-            "VTZ019",
-            "VTZ020",
-            "VTZ021"
-          ]
-        },
-        "headline": "Flood Watch issued December 23 at 12:56PM EST until December 26 at 4:00AM EST by NWS Burlington VT",
-        "id": "urn:oid:2.49.0.1.840.0.a0883c3249a12a61b96862816d55f44e8c7f8203.001.1",
-        "instruction": "You should monitor later forecasts and be alert for possible Flood\nWarnings. Those living in areas prone to flooding should be prepared\nto take action should flooding develop.",
-        "language": "en-US",
-        "messageType": "Update",
-        "note": null,
-        "onset": "2026-12-24T07:00:00-05:00",
-        "parameters": {
-          "AWIPSidentifier": [
-            "FFABTV"
-          ],
-          "BLOCKCHANNEL": [
-            "EAS",
-            "NWEM",
-            "CMAS"
-          ],
-          "EAS-ORG": [
-            "WXR"
-          ],
-          "NWSheadline": [
-            "FLOOD WATCH REMAINS IN EFFECT FROM THURSDAY MORNING THROUGH LATE FRIDAY NIGHT"
-          ],
-          "VTEC": [
-            "/O.CON.KBTV.FA.A.0004.261224T1200Z-261226T0900Z/"
-          ],
-          "WMOidentifier": [
-            "WGUS61 KBTV 231756"
-          ],
-          "eventEndingTime": [
-            "2026-12-26T04:00:00-05:00"
-          ],
-          "expiredReferences": [
-            "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.a719f442c4905d7ad31b29a0ace99cd8a8f910b7.001.1,2026-12-22T11:39:00-05:00"
-          ]
-        },
-        "references": [
-          {
-            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82c5bffc78d6c280eac8a1ed189587183f1b7508.001.1",
-            "identifier": "urn:oid:2.49.0.1.840.0.82c5bffc78d6c280eac8a1ed189587183f1b7508.001.1",
-            "sender": "w-nws.webmaster@noaa.gov",
-            "sent": "2026-12-23T01:09:00-05:00"
-          }
-        ],
-        "response": "Prepare",
-        "scope": "Public",
-        "sender": "w-nws.webmaster@noaa.gov",
-        "senderName": "NWS Burlington VT",
-        "sent": "2026-12-23T12:56:00-05:00",
-        "severity": "Severe",
-        "status": "Actual",
-        "urgency": "Future",
-        "web": "http://www.weather.gov"
-      },
-      "type": "Feature"
-    },
-    {
-      "geometry": null,
-      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71a398796d0fce92e1b0f0cbbf6efe7cd84494bc.001.1",
-      "properties": {
-        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71a398796d0fce92e1b0f0cbbf6efe7cd84494bc.001.1",
-        "@type": "wx:Alert",
-        "affectedZones": [
-          "https://api.weather.gov/zones/forecast/NYZ032",
-          "https://api.weather.gov/zones/forecast/NYZ033",
-          "https://api.weather.gov/zones/forecast/NYZ042",
-          "https://api.weather.gov/zones/forecast/NYZ043",
-          "https://api.weather.gov/zones/forecast/NYZ084",
-          "https://api.weather.gov/zones/forecast/VTZ013"
-        ],
-        "areaDesc": "Northern Herkimer; Hamilton; Northern Warren; Northern Washington; Southern Washington; Bennington",
-        "category": "Met",
-        "certainty": "Likely",
-        "code": "IPAWSv1.0",
-        "description": "* WHAT...Southeast winds 15 to 25 mph with gusts up to 50 mph\nexpected.\n\n* WHERE...In New York, Northern Warren, Northern Washington, Southern\nWashington, Hamilton, and Northern Herkimer Counties. In Vermont,\nBennington County.\n\n* WHEN...From 7 PM this evening to 4 PM EST Thursday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result.",
-        "effective": "2026-12-23T12:46:00-05:00",
-        "ends": "2026-12-24T16:00:00-05:00",
-        "event": "Wind Advisory",
-        "eventCode": {
-          "NationalWeatherService": [
-            "WIY"
-          ],
-          "SAME": [
-            "NWS"
-          ]
-        },
-        "expires": "2026-12-24T07:15:00-05:00",
-        "geocode": {
-          "SAME": [
-            "036043",
-            "036041",
-            "036113",
-            "036115",
-            "050003"
-          ],
-          "UGC": [
-            "NYZ032",
-            "NYZ033",
-            "NYZ042",
-            "NYZ043",
-            "NYZ084",
-            "VTZ013"
-          ]
-        },
-        "headline": "Wind Advisory issued December 23 at 12:46PM EST until December 24 at 4:00PM EST by NWS Albany NY",
-        "id": "urn:oid:2.49.0.1.840.0.71a398796d0fce92e1b0f0cbbf6efe7cd84494bc.001.1",
-        "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.",
-        "language": "en-US",
-        "messageType": "Update",
-        "note": null,
-        "onset": "2026-12-23T19:00:00-05:00",
-        "parameters": {
-          "AWIPSidentifier": [
-            "NPWALY"
-          ],
-          "BLOCKCHANNEL": [
-            "EAS",
-            "NWEM",
-            "CMAS"
-          ],
-          "NWSheadline": [
-            "WIND ADVISORY REMAINS IN EFFECT FROM 7 PM THIS EVENING TO 4 PM EST THURSDAY"
-          ],
-          "VTEC": [
-            "/O.CON.KALY.WI.Y.0011.261224T0000Z-261224T2100Z/"
-          ],
-          "WMOidentifier": [
-            "WWUS71 KALY 231746"
-          ],
-          "eventEndingTime": [
-            "2026-12-24T16:00:00-05:00"
-          ],
-          "expiredReferences": [
-            "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.1cd9386669c71606a796b970b0777ac1f87aed48.001.1,2026-12-22T12:37:00-05:00"
-          ]
-        },
-        "references": [
-          {
-            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ba69daee34908f1c5321964ccb06da7d98034704.001.1",
-            "identifier": "urn:oid:2.49.0.1.840.0.ba69daee34908f1c5321964ccb06da7d98034704.001.1",
-            "sender": "w-nws.webmaster@noaa.gov",
-            "sent": "2026-12-23T00:35:00-05:00"
-          }
-        ],
-        "response": "Execute",
-        "scope": "Public",
-        "sender": "w-nws.webmaster@noaa.gov",
-        "senderName": "NWS Albany NY",
-        "sent": "2026-12-23T12:46:00-05:00",
-        "severity": "Moderate",
-        "status": "Actual",
-        "urgency": "Expected",
-        "web": "http://www.weather.gov"
-      },
-      "type": "Feature"
-    },
-    {
-      "geometry": null,
-      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.afedfcced8669682c6826a7fbfc538d708800be9.001.1",
-      "properties": {
-        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.afedfcced8669682c6826a7fbfc538d708800be9.001.1",
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e787956ffc6fa2e42b48297fcfff123162f9fb05.001.1",
         "@type": "wx:Alert",
         "affectedZones": [
           "https://api.weather.gov/zones/forecast/CTZ001",
@@ -494,8 +52,8 @@
         "category": "Met",
         "certainty": "Possible",
         "code": "IPAWSv1.0",
-        "description": "* WHAT...Flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...Portions of northwestern Connecticut, including the\nfollowing areas, Northern Litchfield and Southern Litchfield,\nwestern Massachusetts, including the following areas, Northern\nBerkshire and Southern Berkshire, New York, including the following\nareas, Eastern Albany, Eastern Columbia, Eastern Dutchess, Eastern\nGreene, Eastern Rensselaer, Eastern Schenectady, Eastern Ulster,\nHamilton, Montgomery, Northern Fulton, Northern Saratoga, Northern\nWarren, Northern Washington, Schoharie, Southeast Warren, Southern\nFulton, Southern Saratoga, Southern Washington, Western Albany,\nWestern Columbia, Western Dutchess, Western Greene, Western\nRensselaer, Western Schenectady and Western Ulster, and southern\nVermont, including the following areas, Bennington, Eastern Windham\nand Western Windham.\n\n* WHEN...From late tonight through Friday evening.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nFlooding may occur in poor drainage and urban areas.\n\n* ADDITIONAL DETAILS...\n- A strong storm system will bring significant rainfall across\nportions of eastern New York and western New England, with\nwidespread rainfall amounts of 1-3 inches. Some localized higher\nterrain areas could see rainfall amounts near 4 inches. Limited\nabsorption from dormant vegetation and cold soils will increase\nsurface runoff, enhancing the risk for river flooding and\nlocalized flash flooding in urban/poor drainage areas tomorrow\ninto Christmas Day.\n- http://www.weather.gov/safety/flood",
-        "effective": "2026-12-23T12:44:00-05:00",
+        "description": "* WHAT...Flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...Portions of northwestern Connecticut, including the\nfollowing areas, Northern Litchfield and Southern Litchfield,\nwestern Massachusetts, including the following areas, Northern\nBerkshire and Southern Berkshire, New York, including the following\nareas, Eastern Albany, Eastern Columbia, Eastern Dutchess, Eastern\nGreene, Eastern Rensselaer, Eastern Schenectady, Eastern Ulster,\nHamilton, Montgomery, Northern Fulton, Northern Saratoga, Northern\nWarren, Northern Washington, Schoharie, Southeast Warren, Southern\nFulton, Southern Saratoga, Southern Washington, Western Albany,\nWestern Columbia, Western Dutchess, Western Greene, Western\nRensselaer, Western Schenectady and Western Ulster, and southern\nVermont, including the following areas, Bennington, Eastern Windham\nand Western Windham.\n\n* WHEN...Through Friday evening.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nFlooding may occur in poor drainage and urban areas.\n\n* ADDITIONAL DETAILS...\n- A strong storm system will bring significant rainfall across\neastern New York and western New England, with widespread\nrainfall amounts of 1-3 inches. In the eastern Catskills, higher\nterrain areas could see rainfall amounts near 5 inches. Rainfall\nrates could reach up to 0.5 inches per hour this afternoon into\ntonight.\n- http://www.weather.gov/safety/flood",
+        "effective": "2026-12-24T01:34:00-05:00",
         "ends": "2026-12-25T19:00:00-05:00",
         "event": "Flood Watch",
         "eventCode": {
@@ -506,7 +64,7 @@
             "FFA"
           ]
         },
-        "expires": "2026-12-24T07:00:00-05:00",
+        "expires": "2026-12-24T18:15:00-05:00",
         "geocode": {
           "SAME": [
             "009005",
@@ -563,13 +121,13 @@
             "VTZ015"
           ]
         },
-        "headline": "Flood Watch issued December 23 at 12:44PM EST until December 25 at 7:00PM EST by NWS Albany NY",
-        "id": "urn:oid:2.49.0.1.840.0.afedfcced8669682c6826a7fbfc538d708800be9.001.1",
+        "headline": "Flood Watch issued December 24 at 1:34AM EST until December 25 at 7:00PM EST by NWS Albany NY",
+        "id": "urn:oid:2.49.0.1.840.0.e787956ffc6fa2e42b48297fcfff123162f9fb05.001.1",
         "instruction": "You should monitor later forecasts and be alert for possible Flood\nWarnings. Those living in areas prone to flooding should be prepared\nto take action should flooding develop.",
         "language": "en-US",
         "messageType": "Update",
         "note": null,
-        "onset": "2026-12-24T01:00:00-05:00",
+        "onset": "2026-12-24T01:34:00-05:00",
         "parameters": {
           "AWIPSidentifier": [
             "FFAALY"
@@ -583,34 +141,655 @@
             "WXR"
           ],
           "NWSheadline": [
-            "FLOOD WATCH REMAINS IN EFFECT FROM LATE TONIGHT THROUGH FRIDAY EVENING"
+            "FLOOD WATCH REMAINS IN EFFECT THROUGH FRIDAY EVENING"
           ],
           "VTEC": [
-            "/O.CON.KALY.FA.A.0007.261224T0600Z-261226T0000Z/"
+            "/O.CON.KALY.FA.A.0007.000000T0000Z-261226T0000Z/"
           ],
           "WMOidentifier": [
-            "WGUS61 KALY 231744"
+            "WGUS61 KALY 240634"
           ],
           "eventEndingTime": [
             "2026-12-25T19:00:00-05:00"
           ],
           "expiredReferences": [
-            "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e1ce66ed3df304692c3c3496e3c5f46a5b48b65b.002.1,2026-12-22T12:10:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e1ce66ed3df304692c3c3496e3c5f46a5b48b65b.001.1,2026-12-22T12:10:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.de42ea5008acfaf28abd4ff985b85b7b88f553d9.001.1,2026-12-22T00:00:00-05:00"
+            "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.79012fe2e15481720a42fdeb612f7d6b01b84f38.001.1,2026-12-23T00:36:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e1ce66ed3df304692c3c3496e3c5f46a5b48b65b.002.1,2026-12-22T12:10:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e1ce66ed3df304692c3c3496e3c5f46a5b48b65b.001.1,2026-12-22T12:10:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.de42ea5008acfaf28abd4ff985b85b7b88f553d9.001.1,2026-12-22T00:00:00-05:00"
           ]
         },
         "references": [
           {
-            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.79012fe2e15481720a42fdeb612f7d6b01b84f38.001.1",
-            "identifier": "urn:oid:2.49.0.1.840.0.79012fe2e15481720a42fdeb612f7d6b01b84f38.001.1",
+            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.afedfcced8669682c6826a7fbfc538d708800be9.001.1",
+            "identifier": "urn:oid:2.49.0.1.840.0.afedfcced8669682c6826a7fbfc538d708800be9.001.1",
             "sender": "w-nws.webmaster@noaa.gov",
-            "sent": "2026-12-23T00:36:00-05:00"
+            "sent": "2026-12-23T12:44:00-05:00"
           }
         ],
         "response": "Prepare",
         "scope": "Public",
         "sender": "w-nws.webmaster@noaa.gov",
         "senderName": "NWS Albany NY",
-        "sent": "2026-12-23T12:44:00-05:00",
+        "sent": "2026-12-24T01:34:00-05:00",
+        "severity": "Severe",
+        "status": "Actual",
+        "urgency": "Future",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": null,
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eb5467bc1fef5c2857be31a2c9e461a81f646fec.001.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eb5467bc1fef5c2857be31a2c9e461a81f646fec.001.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/forecast/NYZ038",
+          "https://api.weather.gov/zones/forecast/NYZ039",
+          "https://api.weather.gov/zones/forecast/NYZ040",
+          "https://api.weather.gov/zones/forecast/NYZ047",
+          "https://api.weather.gov/zones/forecast/NYZ048",
+          "https://api.weather.gov/zones/forecast/NYZ051",
+          "https://api.weather.gov/zones/forecast/NYZ082",
+          "https://api.weather.gov/zones/forecast/VTZ014",
+          "https://api.weather.gov/zones/forecast/VTZ015"
+        ],
+        "areaDesc": "Southern Herkimer; Southern Fulton; Montgomery; Schoharie; Western Schenectady; Western Albany; Northern Fulton; Western Windham; Eastern Windham",
+        "category": "Met",
+        "certainty": "Likely",
+        "code": "IPAWSv1.0",
+        "description": "* WHAT...Southeast winds 15 to 25 mph with gusts 40 to 50 mph.\n\n* WHERE...In New York, Schoharie, Western Albany, Western\nSchenectady, Montgomery, Northern Fulton, Southern Fulton, and\nSouthern Herkimer Counties. In Vermont, Windham County.\n\n* WHEN...Until 4 PM EST this afternoon.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result.",
+        "effective": "2026-12-24T01:25:00-05:00",
+        "ends": "2026-12-24T16:00:00-05:00",
+        "event": "Wind Advisory",
+        "eventCode": {
+          "NationalWeatherService": [
+            "WIY"
+          ],
+          "SAME": [
+            "NWS"
+          ]
+        },
+        "expires": "2026-12-24T15:00:00-05:00",
+        "geocode": {
+          "SAME": [
+            "036043",
+            "036035",
+            "036057",
+            "036095",
+            "036093",
+            "036001",
+            "050025"
+          ],
+          "UGC": [
+            "NYZ038",
+            "NYZ039",
+            "NYZ040",
+            "NYZ047",
+            "NYZ048",
+            "NYZ051",
+            "NYZ082",
+            "VTZ014",
+            "VTZ015"
+          ]
+        },
+        "headline": "Wind Advisory issued December 24 at 1:25AM EST until December 24 at 4:00PM EST by NWS Albany NY",
+        "id": "urn:oid:2.49.0.1.840.0.eb5467bc1fef5c2857be31a2c9e461a81f646fec.001.1",
+        "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.",
+        "language": "en-US",
+        "messageType": "Alert",
+        "note": null,
+        "onset": "2026-12-24T01:25:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "NPWALY"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "NWSheadline": [
+            "WIND ADVISORY IN EFFECT UNTIL 4 PM EST THIS AFTERNOON"
+          ],
+          "VTEC": [
+            "/O.EXA.KALY.WI.Y.0011.000000T0000Z-261224T2100Z/"
+          ],
+          "WMOidentifier": [
+            "WWUS71 KALY 240625"
+          ],
+          "eventEndingTime": [
+            "2026-12-24T16:00:00-05:00"
+          ]
+        },
+        "references": [],
+        "response": "Execute",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Albany NY",
+        "sent": "2026-12-24T01:25:00-05:00",
+        "severity": "Moderate",
+        "status": "Actual",
+        "urgency": "Expected",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": null,
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eb5467bc1fef5c2857be31a2c9e461a81f646fec.004.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eb5467bc1fef5c2857be31a2c9e461a81f646fec.004.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/forecast/NYZ032",
+          "https://api.weather.gov/zones/forecast/NYZ033",
+          "https://api.weather.gov/zones/forecast/NYZ042",
+          "https://api.weather.gov/zones/forecast/NYZ043",
+          "https://api.weather.gov/zones/forecast/NYZ084",
+          "https://api.weather.gov/zones/forecast/VTZ013"
+        ],
+        "areaDesc": "Northern Herkimer; Hamilton; Northern Warren; Northern Washington; Southern Washington; Bennington",
+        "category": "Met",
+        "certainty": "Likely",
+        "code": "IPAWSv1.0",
+        "description": "* WHAT...Southeast winds 15 to 25 mph with gusts 40 to 50 mph.\n\n* WHERE...In New York, Northern Warren, Washington, Hamilton, and\nNorthern Herkimer Counties. In Vermont, Bennington County.\n\n* WHEN...Until 4 PM EST this afternoon.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result.",
+        "effective": "2026-12-24T01:25:00-05:00",
+        "ends": "2026-12-24T16:00:00-05:00",
+        "event": "Wind Advisory",
+        "eventCode": {
+          "NationalWeatherService": [
+            "WIY"
+          ],
+          "SAME": [
+            "NWS"
+          ]
+        },
+        "expires": "2026-12-24T15:00:00-05:00",
+        "geocode": {
+          "SAME": [
+            "036043",
+            "036041",
+            "036113",
+            "036115",
+            "050003"
+          ],
+          "UGC": [
+            "NYZ032",
+            "NYZ033",
+            "NYZ042",
+            "NYZ043",
+            "NYZ084",
+            "VTZ013"
+          ]
+        },
+        "headline": "Wind Advisory issued December 24 at 1:25AM EST until December 24 at 4:00PM EST by NWS Albany NY",
+        "id": "urn:oid:2.49.0.1.840.0.eb5467bc1fef5c2857be31a2c9e461a81f646fec.004.1",
+        "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.",
+        "language": "en-US",
+        "messageType": "Update",
+        "note": null,
+        "onset": "2026-12-24T01:25:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "NPWALY"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "NWSheadline": [
+            "WIND ADVISORY REMAINS IN EFFECT UNTIL 4 PM EST THIS AFTERNOON"
+          ],
+          "VTEC": [
+            "/O.CON.KALY.WI.Y.0011.000000T0000Z-261224T2100Z/"
+          ],
+          "WMOidentifier": [
+            "WWUS71 KALY 240625"
+          ],
+          "eventEndingTime": [
+            "2026-12-24T16:00:00-05:00"
+          ],
+          "expiredReferences": [
+            "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.ba69daee34908f1c5321964ccb06da7d98034704.001.1,2026-12-23T00:35:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.1cd9386669c71606a796b970b0777ac1f87aed48.001.1,2026-12-22T12:37:00-05:00"
+          ]
+        },
+        "references": [
+          {
+            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71a398796d0fce92e1b0f0cbbf6efe7cd84494bc.001.1",
+            "identifier": "urn:oid:2.49.0.1.840.0.71a398796d0fce92e1b0f0cbbf6efe7cd84494bc.001.1",
+            "sender": "w-nws.webmaster@noaa.gov",
+            "sent": "2026-12-23T12:46:00-05:00"
+          }
+        ],
+        "response": "Execute",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Albany NY",
+        "sent": "2026-12-24T01:25:00-05:00",
+        "severity": "Moderate",
+        "status": "Actual",
+        "urgency": "Expected",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": null,
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82ba55a876020a474356a0e763aded672883f68c.003.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82ba55a876020a474356a0e763aded672883f68c.003.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/forecast/NYZ026",
+          "https://api.weather.gov/zones/forecast/NYZ028",
+          "https://api.weather.gov/zones/forecast/NYZ029",
+          "https://api.weather.gov/zones/forecast/NYZ035",
+          "https://api.weather.gov/zones/forecast/NYZ087",
+          "https://api.weather.gov/zones/forecast/VTZ001",
+          "https://api.weather.gov/zones/forecast/VTZ002",
+          "https://api.weather.gov/zones/forecast/VTZ003",
+          "https://api.weather.gov/zones/forecast/VTZ005",
+          "https://api.weather.gov/zones/forecast/VTZ008",
+          "https://api.weather.gov/zones/forecast/VTZ009",
+          "https://api.weather.gov/zones/forecast/VTZ011",
+          "https://api.weather.gov/zones/forecast/VTZ018",
+          "https://api.weather.gov/zones/forecast/VTZ019"
+        ],
+        "areaDesc": "Northern St. Lawrence; Eastern Clinton; Southeastern St. Lawrence; Eastern Essex; Southwestern St. Lawrence; Grand Isle; Western Franklin; Orleans; Western Chittenden; Washington; Western Addison; Western Rutland; Eastern Addison; Eastern Rutland",
+        "category": "Met",
+        "certainty": "Likely",
+        "code": "IPAWSv1.0",
+        "description": "* WHAT...Southeast winds 20 to 30 mph with gusts 45 to 55 mph\nexpected.\n\n* WHERE...Saint Lawrence County in New York, as well as the Champlain\nValley, the Western Slopes of the central and southern Green\nMountains, and Washington and Orleans counties.\n\n* WHEN...Until 4 PM EST this afternoon.\n\n* IMPACTS...Gusty winds will blow around unsecured objects, including\noutdoor holiday decorations. Tree limbs could be blown down and\nscattered power outages may result.\n\n* ADDITIONAL DETAILS...The strongest winds are expected after 8 AM in\nmost locations.",
+        "effective": "2026-12-24T01:12:00-05:00",
+        "ends": "2026-12-24T16:00:00-05:00",
+        "event": "Wind Advisory",
+        "eventCode": {
+          "NationalWeatherService": [
+            "WIY"
+          ],
+          "SAME": [
+            "NWS"
+          ]
+        },
+        "expires": "2026-12-24T15:00:00-05:00",
+        "geocode": {
+          "SAME": [
+            "036089",
+            "036019",
+            "036031",
+            "050013",
+            "050011",
+            "050019",
+            "050007",
+            "050023",
+            "050001",
+            "050021"
+          ],
+          "UGC": [
+            "NYZ026",
+            "NYZ028",
+            "NYZ029",
+            "NYZ035",
+            "NYZ087",
+            "VTZ001",
+            "VTZ002",
+            "VTZ003",
+            "VTZ005",
+            "VTZ008",
+            "VTZ009",
+            "VTZ011",
+            "VTZ018",
+            "VTZ019"
+          ]
+        },
+        "headline": "Wind Advisory issued December 24 at 1:12AM EST until December 24 at 4:00PM EST by NWS Burlington VT",
+        "id": "urn:oid:2.49.0.1.840.0.82ba55a876020a474356a0e763aded672883f68c.003.1",
+        "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.\n\nSecure outdoor objects.",
+        "language": "en-US",
+        "messageType": "Update",
+        "note": null,
+        "onset": "2026-12-24T01:12:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "NPWBTV"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "NWSheadline": [
+            "WIND ADVISORY REMAINS IN EFFECT UNTIL 4 PM EST THIS AFTERNOON"
+          ],
+          "VTEC": [
+            "/O.CON.KBTV.WI.Y.0014.000000T0000Z-261224T2100Z/"
+          ],
+          "WMOidentifier": [
+            "WWUS71 KBTV 240612"
+          ],
+          "eventEndingTime": [
+            "2026-12-24T16:00:00-05:00"
+          ],
+          "expiredReferences": [
+            "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.ce876cf30a10509b4d4c4fe7d55f9e694c59e93c.003.1,2026-12-23T00:54:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.ce876cf30a10509b4d4c4fe7d55f9e694c59e93c.002.1,2026-12-23T00:54:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.7900aa41fc051efbe7c74ac745f7fffa666a6739.003.1,2026-12-22T12:16:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.7900aa41fc051efbe7c74ac745f7fffa666a6739.002.2,2026-12-22T12:16:00-05:00"
+          ]
+        },
+        "references": [
+          {
+            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.adf39b0ca9f3f2afff9111ae7e49de101a65884d.002.1",
+            "identifier": "urn:oid:2.49.0.1.840.0.adf39b0ca9f3f2afff9111ae7e49de101a65884d.002.1",
+            "sender": "w-nws.webmaster@noaa.gov",
+            "sent": "2026-12-23T13:10:00-05:00"
+          }
+        ],
+        "response": "Execute",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Burlington VT",
+        "sent": "2026-12-24T01:12:00-05:00",
+        "severity": "Moderate",
+        "status": "Actual",
+        "urgency": "Expected",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": null,
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82ba55a876020a474356a0e763aded672883f68c.001.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82ba55a876020a474356a0e763aded672883f68c.001.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/forecast/NYZ027",
+          "https://api.weather.gov/zones/forecast/NYZ030",
+          "https://api.weather.gov/zones/forecast/NYZ031",
+          "https://api.weather.gov/zones/forecast/NYZ034",
+          "https://api.weather.gov/zones/forecast/VTZ006",
+          "https://api.weather.gov/zones/forecast/VTZ016",
+          "https://api.weather.gov/zones/forecast/VTZ017"
+        ],
+        "areaDesc": "Northern Franklin; Southern Franklin; Western Clinton; Western Essex; Lamoille; Eastern Franklin; Eastern Chittenden",
+        "category": "Met",
+        "certainty": "Likely",
+        "code": "IPAWSv1.0",
+        "description": "* WHAT...Southeast winds 25 to 35 mph with gusts 55 to 70 mph\nexpected.\n\n* WHERE...In New York, the Northern Slopes of the Adirondack\nMountains and the Western Slopes of the northern Green Mountains in\nVermont.\n\n* WHEN...Until 4 PM EST this afternoon.\n\n* IMPACTS...Damaging winds will blow down trees and power lines.\nScattered to localized numerous power outages are expected. Travel\nwill be difficult, especially for high profile vehicles.\n\n* ADDITIONAL DETAILS...The strongest winds are expected to occur\nbetween 6 AM and 2 PM in most locations.",
+        "effective": "2026-12-24T01:12:00-05:00",
+        "ends": "2026-12-24T16:00:00-05:00",
+        "event": "High Wind Warning",
+        "eventCode": {
+          "NationalWeatherService": [
+            "HWW"
+          ],
+          "SAME": [
+            "HWW"
+          ]
+        },
+        "expires": "2026-12-24T15:00:00-05:00",
+        "geocode": {
+          "SAME": [
+            "036033",
+            "036019",
+            "036031",
+            "050015",
+            "050011",
+            "050007"
+          ],
+          "UGC": [
+            "NYZ027",
+            "NYZ030",
+            "NYZ031",
+            "NYZ034",
+            "VTZ006",
+            "VTZ016",
+            "VTZ017"
+          ]
+        },
+        "headline": "High Wind Warning issued December 24 at 1:12AM EST until December 24 at 4:00PM EST by NWS Burlington VT",
+        "id": "urn:oid:2.49.0.1.840.0.82ba55a876020a474356a0e763aded672883f68c.001.1",
+        "instruction": "Remain in the lower levels of your home during the windstorm, and\navoid windows. Watch for falling debris and tree limbs. Use caution\nif you must drive.\n\nPeople are urged to secure loose objects, including outdoor holiday\ndecorations that could be blown around or damaged by the wind.",
+        "language": "en-US",
+        "messageType": "Update",
+        "note": null,
+        "onset": "2026-12-24T01:12:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "NPWBTV"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "EAS-ORG": [
+            "WXR"
+          ],
+          "NWSheadline": [
+            "HIGH WIND WARNING REMAINS IN EFFECT UNTIL 4 PM EST THIS AFTERNOON"
+          ],
+          "VTEC": [
+            "/O.CON.KBTV.HW.W.0004.000000T0000Z-261224T2100Z/"
+          ],
+          "WMOidentifier": [
+            "WWUS71 KBTV 240612"
+          ],
+          "eventEndingTime": [
+            "2026-12-24T16:00:00-05:00"
+          ],
+          "expiredReferences": [
+            "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.ce876cf30a10509b4d4c4fe7d55f9e694c59e93c.001.1,2026-12-23T00:54:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.7900aa41fc051efbe7c74ac745f7fffa666a6739.001.2,2026-12-22T12:16:00-05:00"
+          ]
+        },
+        "references": [
+          {
+            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.adf39b0ca9f3f2afff9111ae7e49de101a65884d.001.1",
+            "identifier": "urn:oid:2.49.0.1.840.0.adf39b0ca9f3f2afff9111ae7e49de101a65884d.001.1",
+            "sender": "w-nws.webmaster@noaa.gov",
+            "sent": "2026-12-23T13:10:00-05:00"
+          }
+        ],
+        "response": "Prepare",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Burlington VT",
+        "sent": "2026-12-24T01:12:00-05:00",
+        "severity": "Severe",
+        "status": "Actual",
+        "urgency": "Expected",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": null,
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82ba55a876020a474356a0e763aded672883f68c.002.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82ba55a876020a474356a0e763aded672883f68c.002.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/forecast/VTZ004",
+          "https://api.weather.gov/zones/forecast/VTZ007",
+          "https://api.weather.gov/zones/forecast/VTZ010",
+          "https://api.weather.gov/zones/forecast/VTZ020",
+          "https://api.weather.gov/zones/forecast/VTZ021"
+        ],
+        "areaDesc": "Essex; Caledonia; Orange; Western Windsor; Eastern Windsor",
+        "category": "Met",
+        "certainty": "Likely",
+        "code": "IPAWSv1.0",
+        "description": "* WHAT...Southeast winds 10 to 25 mph with gusts up to 50 mph.\n\n* WHERE...Orange, Caledonia, Essex, and Windsor Counties.\n\n* WHEN...Until 4 PM EST this afternoon.\n\n* IMPACTS...Gusty winds will blow around unsecured objects, including\noutdoor holiday decorations. Tree limbs could be blown down and a\nfew power outages may result.\n\n* ADDITIONAL DETAILS...Stronger winds will tend to be after 8 AM.",
+        "effective": "2026-12-24T01:12:00-05:00",
+        "ends": "2026-12-24T16:00:00-05:00",
+        "event": "Wind Advisory",
+        "eventCode": {
+          "NationalWeatherService": [
+            "WIY"
+          ],
+          "SAME": [
+            "NWS"
+          ]
+        },
+        "expires": "2026-12-24T15:00:00-05:00",
+        "geocode": {
+          "SAME": [
+            "050009",
+            "050005",
+            "050017",
+            "050027"
+          ],
+          "UGC": [
+            "VTZ004",
+            "VTZ007",
+            "VTZ010",
+            "VTZ020",
+            "VTZ021"
+          ]
+        },
+        "headline": "Wind Advisory issued December 24 at 1:12AM EST until December 24 at 4:00PM EST by NWS Burlington VT",
+        "id": "urn:oid:2.49.0.1.840.0.82ba55a876020a474356a0e763aded672883f68c.002.1",
+        "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.\n\nSecure outdoor objects.",
+        "language": "en-US",
+        "messageType": "Alert",
+        "note": null,
+        "onset": "2026-12-24T01:12:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "NPWBTV"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "NWSheadline": [
+            "WIND ADVISORY IN EFFECT UNTIL 4 PM EST THIS AFTERNOON"
+          ],
+          "VTEC": [
+            "/O.EXA.KBTV.WI.Y.0014.000000T0000Z-261224T2100Z/"
+          ],
+          "WMOidentifier": [
+            "WWUS71 KBTV 240612"
+          ],
+          "eventEndingTime": [
+            "2026-12-24T16:00:00-05:00"
+          ]
+        },
+        "references": [],
+        "response": "Execute",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Burlington VT",
+        "sent": "2026-12-24T01:12:00-05:00",
+        "severity": "Moderate",
+        "status": "Actual",
+        "urgency": "Expected",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": null,
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0b7488b0c89af93eafe4d98efdb998058ee5943c.001.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0b7488b0c89af93eafe4d98efdb998058ee5943c.001.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/forecast/NYZ034",
+          "https://api.weather.gov/zones/forecast/NYZ035",
+          "https://api.weather.gov/zones/forecast/VTZ009",
+          "https://api.weather.gov/zones/forecast/VTZ010",
+          "https://api.weather.gov/zones/forecast/VTZ011",
+          "https://api.weather.gov/zones/forecast/VTZ018",
+          "https://api.weather.gov/zones/forecast/VTZ019",
+          "https://api.weather.gov/zones/forecast/VTZ020",
+          "https://api.weather.gov/zones/forecast/VTZ021"
+        ],
+        "areaDesc": "Western Essex; Eastern Essex; Western Addison; Orange; Western Rutland; Eastern Addison; Eastern Rutland; Western Windsor; Eastern Windsor",
+        "category": "Met",
+        "certainty": "Possible",
+        "code": "IPAWSv1.0",
+        "description": "* WHAT...Flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...Essex County in northern New York and Addison, Orange,\nWindsor and Rutland Counties in Vermont.\n\n* WHEN...From 7 AM EST this morning through late Friday night.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nCreeks and streams may rise out of their banks. Isolated flash\nflooding of dirt roads or culvert washouts are possible on Thursday\nnight across any steep terrain.\n\n* ADDITIONAL DETAILS...\n- Rainfall amounts of 1.5 to 2.75 inches with localized higher\namounts in Essex County, New York and Eastern Rutland, Windsor,\nand Orange Counties in Vermont will cause sharp rises on local\nstreams and rivers.\n- The latest forecast from the River Forecast Center indicates the\nOtter Creek and Ausable River will reach Minor Flood stage by\nFriday morning.\n- http://www.weather.gov/safety/flood",
+        "effective": "2026-12-24T00:42:00-05:00",
+        "ends": "2026-12-26T04:00:00-05:00",
+        "event": "Flood Watch",
+        "eventCode": {
+          "NationalWeatherService": [
+            "FAA"
+          ],
+          "SAME": [
+            "FFA"
+          ]
+        },
+        "expires": "2026-12-24T15:00:00-05:00",
+        "geocode": {
+          "SAME": [
+            "036031",
+            "050001",
+            "050017",
+            "050021",
+            "050027"
+          ],
+          "UGC": [
+            "NYZ034",
+            "NYZ035",
+            "VTZ009",
+            "VTZ010",
+            "VTZ011",
+            "VTZ018",
+            "VTZ019",
+            "VTZ020",
+            "VTZ021"
+          ]
+        },
+        "headline": "Flood Watch issued December 24 at 12:42AM EST until December 26 at 4:00AM EST by NWS Burlington VT",
+        "id": "urn:oid:2.49.0.1.840.0.0b7488b0c89af93eafe4d98efdb998058ee5943c.001.1",
+        "instruction": "You should monitor later forecasts and be alert for possible Flood\nWarnings. Those living in areas prone to flooding should be prepared\nto take action should flooding develop.",
+        "language": "en-US",
+        "messageType": "Update",
+        "note": null,
+        "onset": "2026-12-24T07:00:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "FFABTV"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "EAS-ORG": [
+            "WXR"
+          ],
+          "NWSheadline": [
+            "FLOOD WATCH REMAINS IN EFFECT FROM 7 AM EST THIS MORNING THROUGH LATE FRIDAY NIGHT"
+          ],
+          "VTEC": [
+            "/O.CON.KBTV.FA.A.0004.261224T1200Z-261226T0900Z/"
+          ],
+          "WMOidentifier": [
+            "WGUS61 KBTV 240542"
+          ],
+          "eventEndingTime": [
+            "2026-12-26T04:00:00-05:00"
+          ],
+          "expiredReferences": [
+            "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.82c5bffc78d6c280eac8a1ed189587183f1b7508.001.1,2026-12-23T01:09:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.a719f442c4905d7ad31b29a0ace99cd8a8f910b7.001.1,2026-12-22T11:39:00-05:00"
+          ]
+        },
+        "references": [
+          {
+            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a0883c3249a12a61b96862816d55f44e8c7f8203.001.1",
+            "identifier": "urn:oid:2.49.0.1.840.0.a0883c3249a12a61b96862816d55f44e8c7f8203.001.1",
+            "sender": "w-nws.webmaster@noaa.gov",
+            "sent": "2026-12-23T12:56:00-05:00"
+          }
+        ],
+        "response": "Prepare",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Burlington VT",
+        "sent": "2026-12-24T00:42:00-05:00",
         "severity": "Severe",
         "status": "Actual",
         "urgency": "Future",
@@ -621,5 +800,5 @@
   ],
   "title": "Current watches, warnings, and advisories for Vermont",
   "type": "FeatureCollection",
-  "updated": "2026-12-24T01:02:09+00:00"
+  "updated": "2026-12-24T07:26:12+00:00"
 }
