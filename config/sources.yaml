@@ -15,3 +15,13 @@ sources:
     enabled: true
     options:
       area: VT
+
+  ecmwf-aifs:
+    module: ecmwf_aifs
+    cron: "20 * * * *"       # check hourly; only downloads when a new run is out
+    enabled: true
+    options:
+      region: { south: 40.0, north: 48.0, west: -75.0, east: -66.0 }   # New England
+      first_hour: 6
+      max_hour: 144
+      step_hours: 6
