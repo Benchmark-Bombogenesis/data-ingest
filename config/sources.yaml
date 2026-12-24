@@ -1,0 +1,17 @@
+# Each source runs on its own cron schedule (UTC).
+# The scheduler workflow wakes every 15 minutes and runs whatever is due,
+# so schedules finer than 15 minutes aren't supported.
+#
+# Fields:
+#   module   Python module in ingest/sources/ with a fetch(ctx) function
+#   cron     5-field cron expression, UTC
+#   enabled  set false to pause a source without deleting it
+#   options  free-form settings passed to the module
+
+sources:
+  nws-alerts-vt:
+    module: nws_alerts
+    cron: "0 * * * *"        # hourly
+    enabled: true
+    options:
+      area: VT
