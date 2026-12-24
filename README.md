@@ -7,7 +7,8 @@ Scheduled data ingest for Benchmark Bombogenesis. Each source has its own schedu
 - `config/sources.yaml` lists every source and its cron schedule (UTC).
 - A GitHub Actions workflow wakes every 15 minutes, runs any source whose scheduled time has passed since its last successful run, and commits the results to `data/<source>/`.
 - Because it compares against the last success rather than the current minute, a late or skipped Actions run catches up on the next wake-up instead of missing the slot.
-- `data/_state.json` records the last success and last error for each source.
+- `data/_state.json` records the last success and last error for each source, and when each output file was written.
+- Every run deletes output files written more than `retention_hours` ago (default 24), so a source that stops updating never serves stale data.
 
 ## Sources
 

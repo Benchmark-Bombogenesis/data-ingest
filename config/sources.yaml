@@ -8,6 +8,9 @@
 #   enabled  set false to pause a source without deleting it
 #   options  free-form settings passed to the module
 
+# Output files older than this are deleted on every run (all sources).
+retention_hours: 24
+
 sources:
   nws-alerts-vt:
     module: nws_alerts

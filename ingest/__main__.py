@@ -3,6 +3,11 @@
   python -m ingest due              run every enabled source whose schedule is due
   python -m ingest run <name>...    run named sources now, ignoring schedule
   python -m ingest list             show sources and when each last ran
+  python -m ingest prune            delete output files older than the retention window
+
+Every file a source writes is stamped in data/_state.json. Files whose stamp
+is older than `retention_hours` (config/sources.yaml, default 24) are deleted
+on every run, so nothing older than a day is ever served.
 """
 
 import argparse
@@ -11,7 +16,7 @@ import json
 import sys
 import traceback
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
@@ -28,6 +33,7 @@ class Context:
     name: str
     options: dict
     run_time: datetime
+    written: dict = None
 
     @property
     def out_dir(self) -> Path:
@@ -38,16 +44,27 @@ class Context:
     def save_json(self, filename, obj):
         path = self.out_dir / filename
         path.write_text(json.dumps(obj, indent=2, sort_keys=True) + "\n")
+        self._stamp(path)
         return path
 
     def save_bytes(self, filename, data: bytes):
         path = self.out_dir / filename
         path.write_bytes(data)
+        self._stamp(path)
         return path
+
+    def _stamp(self, path):
+        if self.written is None:
+            self.written = {}
+        self.written[str(path.relative_to(DATA))] = self.run_time.isoformat()
+
+
+def load_config():
+    return yaml.safe_load(CONFIG.read_text()) or {}
 
 
 def load_sources():
-    return yaml.safe_load(CONFIG.read_text()).get("sources") or {}
+    return load_config().get("sources") or {}
 
 
 def load_state():
@@ -73,18 +90,40 @@ def is_due(cron, last_run, now):
 
 def run_source(name, cfg, state, now):
     ctx = Context(name=name, options=cfg.get("options") or {}, run_time=now)
+    files = state.setdefault("_files", {})
     print(f"→ {name}")
     try:
         module = importlib.import_module(f"ingest.sources.{cfg['module']}")
         module.fetch(ctx)
     except Exception:
+        files.update(ctx.written or {})  # partial output is still stamped
         traceback.print_exc()
         state.setdefault(name, {})["last_error"] = now.isoformat()
         print(f"✗ {name} failed")
         return False
+    files.update(ctx.written or {})
     state[name] = {"last_success": now.isoformat()}
     print(f"✓ {name}")
     return True
+
+
+def prune(state, now, hours):
+    """Delete output files older than `hours`, plus any unstamped leftovers."""
+    cutoff = now - timedelta(hours=hours)
+    files = state.setdefault("_files", {})
+    for rel, stamp in list(files.items()):
+        if datetime.fromisoformat(stamp) < cutoff:
+            (DATA / rel).unlink(missing_ok=True)
+            del files[rel]
+            print(f"pruned {rel} (written {stamp})")
+    # Files no source has stamped (e.g. from before retention existed, or a
+    # removed source) get one retention window from first sight, then go.
+    for path in DATA.rglob("*"):
+        if path.is_file() and path != STATE and not path.name.startswith("."):
+            files.setdefault(str(path.relative_to(DATA)), now.isoformat())
+    for d in sorted(DATA.iterdir()):
+        if d.is_dir() and not any(d.iterdir()):
+            d.rmdir()
 
 
 def main(argv=None):
@@ -94,9 +133,12 @@ def main(argv=None):
     r = sub.add_parser("run")
     r.add_argument("names", nargs="+")
     sub.add_parser("list")
+    sub.add_parser("prune")
     args = p.parse_args(argv)
 
-    sources = load_sources()
+    config = load_config()
+    sources = config.get("sources") or {}
+    retention = float(config.get("retention_hours", 24))
     state = load_state()
     now = datetime.now(timezone.utc).replace(second=0, microsecond=0)
 
@@ -105,6 +147,11 @@ def main(argv=None):
             last = state.get(name, {}).get("last_success", "never")
             flag = "" if cfg.get("enabled", True) else " (paused)"
             print(f"{name:30} {cfg['cron']:15} last: {last}{flag}")
+        return 0
+
+    if args.cmd == "prune":
+        prune(state, now, retention)
+        save_state(state)
         return 0
 
     if args.cmd == "run":
@@ -118,11 +165,10 @@ def main(argv=None):
                 if c.get("enabled", True)
                 and is_due(c["cron"], state.get(n, {}).get("last_success"), now)]
 
+    ok = all([run_source(n, sources[n], state, now) for n in todo])
     if not todo:
         print("Nothing due.")
-        return 0
-
-    ok = all([run_source(n, sources[n], state, now) for n in todo])
+    prune(state, now, retention)
     save_state(state)
     return 0 if ok else 1
 
