@@ -9,6 +9,28 @@ Scheduled data ingest for Benchmark Bombogenesis. Each source has its own schedu
 - Because it compares against the last success rather than the current minute, a late or skipped Actions run catches up on the next wake-up instead of missing the slot.
 - `data/_state.json` records the last success and last error for each source.
 
+## Sources
+
+| Source | Schedule (UTC) | Output in `data/<source>/` |
+|---|---|---|
+| `nws-alerts-vt` | hourly | `latest.json` (active NWS alerts, VT) |
+| `mrms-qpe` | hourly at :10 | `qpe_01h.png` … `qpe_72h.png` + `latest.json`: MRMS multi-sensor accumulated precip for 1, 3, 6, 12, 24, 48 and 72 h |
+| `rtma` | hourly at :55 | `temp.png`, `dewpoint.png`, `wind.png`, `gust.png`, `pressure.png`, `visibility.png` + `latest.json`: RTMA 2.5 km surface analysis |
+
+The gridded sources crop to a bbox (default: Northeast US) and write
+transparent north-up PNGs in plain lat/lon. Each `latest.json` gives the
+image `bounds`, valid time, a color `legend`, min/max and values at the
+configured `points`, so a web map can drop the PNG in as an image overlay:
+
+```js
+const m = await (await fetch(BASE + "/data/mrms-qpe/latest.json")).json();
+const b = m.bounds, p = m.periods["24h"];
+L.imageOverlay(BASE + "/data/mrms-qpe/" + p.image,
+  [[b.south, b.west], [b.north, b.east]], {opacity: 0.8}).addTo(map);
+```
+
+(`BASE` can be `https://raw.githubusercontent.com/Benchmark-Bombogenesis/data-ingest/main`.)
+
 ## Add a source
 
 1. Create `ingest/sources/my_source.py` with a `fetch(ctx)` function. Use `ctx.options` for settings and `ctx.save_json(...)` or `ctx.save_bytes(...)` to write output.
