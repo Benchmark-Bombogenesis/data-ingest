@@ -30,7 +30,20 @@ L.imageOverlay(BASE + "/data/mrms-qpe/" + p.image,
   [[b.south, b.west], [b.north, b.east]], {opacity: 0.8}).addTo(map);
 ```
 
-(`BASE` can be `https://raw.githubusercontent.com/Benchmark-Bombogenesis/data-ingest/main`.)
+(`BASE` is the R2 public URL with `/data` dropped from the paths above, or `https://raw.githubusercontent.com/Benchmark-Bombogenesis/data-ingest/main` without R2.)
+
+## Publishing to Cloudflare R2
+
+When the R2 settings below exist, every output file is uploaded to R2
+(key `<source>/<file>`, e.g. `mrms-qpe/latest.json`) and **not** committed;
+git only keeps `data/_state.json`. Without them, files are committed as before.
+
+- Repository secrets: `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`
+- Repository variable: `R2_BUCKET`
+- On the bucket: a lifecycle rule deleting objects after 1 day. Files are
+  overwritten each hour, so only a source that stops updating gets deleted.
+- Public access via a custom domain (or the r2.dev URL for testing) and a
+  CORS rule allowing GET from the portal's origin.
 
 ## Add a source
 

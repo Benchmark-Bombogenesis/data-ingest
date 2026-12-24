@@ -13,6 +13,8 @@ on every run, so nothing older than a day is ever served.
 import argparse
 import importlib
 import json
+import mimetypes
+import os
 import sys
 import traceback
 from dataclasses import dataclass
@@ -59,6 +61,40 @@ class Context:
         self.written[str(path.relative_to(DATA))] = self.run_time.isoformat()
 
 
+def r2_client():
+    """S3 client for Cloudflare R2 if the R2_* env vars are set, else None.
+
+    With R2 configured, every output file is uploaded to the bucket and removed
+    locally, so nothing but data/_state.json is committed to git. The bucket's
+    1-day lifecycle rule handles the 24-hour retention there.
+    """
+    need = ("R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET")
+    if not all(os.environ.get(k) for k in need):
+        return None
+    import boto3
+
+    return boto3.client(
+        "s3",
+        endpoint_url=f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com",
+        aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"],
+        aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"],
+        region_name="auto",
+    )
+
+
+def upload(client, written):
+    """Upload written files to R2 (key = path under data/), then delete them locally."""
+    bucket = os.environ["R2_BUCKET"]
+    for rel in written or {}:
+        path = DATA / rel
+        ctype = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+        # JSON changes every run; images are referenced from it, so cache briefly.
+        client.upload_file(str(path), bucket, rel, ExtraArgs={
+            "ContentType": ctype, "CacheControl": "public, max-age=300"})
+        path.unlink()
+        print(f"  uploaded r2://{bucket}/{rel}")
+
+
 def load_config():
     return yaml.safe_load(CONFIG.read_text()) or {}
 
@@ -88,15 +124,24 @@ def is_due(cron, last_run, now):
     return datetime.fromisoformat(last_run) < prev
 
 
-def run_source(name, cfg, state, now):
+def run_source(name, cfg, state, now, r2=None):
     ctx = Context(name=name, options=cfg.get("options") or {}, run_time=now)
     files = state.setdefault("_files", {})
     print(f"→ {name}")
     try:
         module = importlib.import_module(f"ingest.sources.{cfg['module']}")
         module.fetch(ctx)
+        if r2:
+            upload(r2, ctx.written)
+            ctx.written = {}
     except Exception:
-        files.update(ctx.written or {})  # partial output is still stamped
+        if r2 and ctx.written:  # still publish what succeeded
+            try:
+                upload(r2, ctx.written)
+                ctx.written = {}
+            except Exception:
+                traceback.print_exc()
+        files.update(ctx.written or {})  # anything left locally is stamped
         traceback.print_exc()
         state.setdefault(name, {})["last_error"] = now.isoformat()
         print(f"✗ {name} failed")
@@ -165,7 +210,10 @@ def main(argv=None):
                 if c.get("enabled", True)
                 and is_due(c["cron"], state.get(n, {}).get("last_success"), now)]
 
-    ok = all([run_source(n, sources[n], state, now) for n in todo])
+    r2 = r2_client()
+    if r2:
+        print(f"Publishing to R2 bucket {os.environ['R2_BUCKET']}")
+    ok = all([run_source(n, sources[n], state, now, r2) for n in todo])
     if not todo:
         print("Nothing due.")
     prune(state, now, retention)
