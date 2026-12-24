@@ -1,0 +1,56 @@
+name: ingest
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # wake up; config/sources.yaml decides what runs
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: "Source names to run now (space-separated). Leave blank to run whatever is due."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Run ingest
+        env:
+          SOURCES: ${{ github.event.inputs.sources }}
+        run: |
+          if [ -n "$SOURCES" ]; then
+            python -m ingest run $SOURCES
+          else
+            python -m ingest due
+          fi
+
+      - name: Commit new data
+        if: always()
+        run: |
+          git config user.name "data-ingest bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "ingest: $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase
+            git push
+          fi
