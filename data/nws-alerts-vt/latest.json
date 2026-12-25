@@ -13,6 +13,135 @@
         "coordinates": [
           [
             [
+              -72.99,
+              44.67
+            ],
+            [
+              -72.92,
+              44.66
+            ],
+            [
+              -72.87,
+              44.66
+            ],
+            [
+              -72.82,
+              44.66
+            ],
+            [
+              -72.78,
+              44.68
+            ],
+            [
+              -72.74,
+              44.66
+            ],
+            [
+              -72.75,
+              44.64
+            ],
+            [
+              -72.78,
+              44.66
+            ],
+            [
+              -72.83,
+              44.63
+            ],
+            [
+              -73,
+              44.64
+            ],
+            [
+              -72.99,
+              44.67
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.933bd8f5e17585539d5930c4cf5b737de81c1e53.001.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.933bd8f5e17585539d5930c4cf5b737de81c1e53.001.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/county/VTC015"
+        ],
+        "areaDesc": "Lamoille, VT",
+        "category": "Met",
+        "certainty": "Likely",
+        "code": "IPAWSv1.0",
+        "description": "...The National Weather Service in Burlington has issued a Flood\nWarning for the following rivers in Vermont...\n\nLamoille River At Jeffersonville affecting Lamoille County.\n\nFor the Lamoille River...including Jeffersonville...Minor flooding is\nforecast.\n\n* WHAT...Minor flooding is forecast.\n\n* WHERE...Lamoille River at Jeffersonville.\n\n* WHEN...From this morning to this evening.\n\n* IMPACTS...At 450.0 feet, Water will rise to near the edge of Route\n15 in Cambridge Village at the Wrong Way Bridge. There will be\nwidespread field flooding from Jeffersonville downstream through\nFairfax.\n\n* ADDITIONAL DETAILS...\n- At 11:15 AM EST Friday the stage was 450.0 feet.\n- Forecast...The river is expected to rise to a crest of 450.1 feet\nthis afternoon. It will then fall below flood stage late this\nafternoon.\n- Flood stage is 450.0 feet.\n- http://www.weather.gov/safety/flood",
+        "effective": "2026-12-25T11:35:00-05:00",
+        "ends": "2026-12-25T22:00:00-05:00",
+        "event": "Flood Warning",
+        "eventCode": {
+          "NationalWeatherService": [
+            "FLW"
+          ],
+          "SAME": [
+            "FLW"
+          ]
+        },
+        "expires": "2026-12-25T22:00:00-05:00",
+        "geocode": {
+          "SAME": [
+            "050015"
+          ],
+          "UGC": [
+            "VTC015"
+          ]
+        },
+        "headline": "Flood Warning issued December 25 at 11:35AM EST until December 25 at 10:00PM EST by NWS Burlington VT",
+        "id": "urn:oid:2.49.0.1.840.0.933bd8f5e17585539d5930c4cf5b737de81c1e53.001.1",
+        "instruction": "Motorists should not attempt to drive around barricades or drive cars\nthrough flooded areas.\n\nAdditional information is available at www.weather.gov.\n\nThe next statement will be issued this evening at 1000 PM EST.",
+        "language": "en-US",
+        "messageType": "Alert",
+        "note": null,
+        "onset": "2026-12-25T11:35:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "FLWBTV"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "EAS-ORG": [
+            "WXR"
+          ],
+          "NWSheadline": [
+            "FLOOD WARNING IN EFFECT FROM THIS MORNING TO THIS EVENING"
+          ],
+          "VTEC": [
+            "/O.NEW.KBTV.FL.W.0012.261225T1635Z-261226T0300Z/"
+          ],
+          "WMOidentifier": [
+            "WGUS41 KBTV 251635"
+          ],
+          "eventEndingTime": [
+            "2026-12-25T22:00:00-05:00"
+          ]
+        },
+        "references": [],
+        "response": "Avoid",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Burlington VT",
+        "sent": "2026-12-25T11:35:00-05:00",
+        "severity": "Severe",
+        "status": "Actual",
+        "urgency": "Expected",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
               -73.01,
               43.4
             ],
@@ -541,138 +670,6 @@
       "type": "Feature"
     },
     {
-      "geometry": {
-        "coordinates": [
-          [
-            [
-              -71.89,
-              44.64
-            ],
-            [
-              -71.97,
-              44.51
-            ],
-            [
-              -71.99,
-              44.41
-            ],
-            [
-              -72.03,
-              44.42
-            ],
-            [
-              -72.02,
-              44.54
-            ],
-            [
-              -71.96,
-              44.6
-            ],
-            [
-              -71.92,
-              44.68
-            ],
-            [
-              -71.89,
-              44.67
-            ],
-            [
-              -71.91,
-              44.65
-            ],
-            [
-              -71.89,
-              44.64
-            ]
-          ]
-        ],
-        "type": "Polygon"
-      },
-      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ce8b677957eeb7d3d872aef40e52392044be1cd7.001.1",
-      "properties": {
-        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ce8b677957eeb7d3d872aef40e52392044be1cd7.001.1",
-        "@type": "wx:Alert",
-        "affectedZones": [
-          "https://api.weather.gov/zones/county/VTC005"
-        ],
-        "areaDesc": "Caledonia, VT",
-        "category": "Met",
-        "certainty": "Likely",
-        "code": "IPAWSv1.0",
-        "description": "* WHAT...Flooding caused by excessive rainfall continues.\n\n* WHERE...East Central Caledonia County in northeastern Vermont...\n\n* WHEN...Until 1230 PM EST Friday.\n\n* IMPACTS...Flooding of rivers, creeks, streams, and other low-lying\nand flood-prone locations is imminent or occurring.\n\n* ADDITIONAL DETAILS...\n- At 620 AM EST, local law enforcement reported VT-122 in Lyndon\nbetween I-91 and US-5 is closed due to high water on the roadway.\nGauge reports indicate that between 1.5 and 2.5 inches of rain\nhave fallen in the area.\n- Flooding impacts will continue, but no additional rainfall is\nexpected.\n- Some locations that will experience flooding include...\nLyndon, St. Johnsbury, Lyndonville Village, Burke, Lyndon Center,\nEast Burke, Burke Hollow and St. Johnsbury Center.\n- http://www.weather.gov/safety/flood",
-        "effective": "2026-12-25T06:21:00-05:00",
-        "ends": "2026-12-25T12:30:00-05:00",
-        "event": "Flood Warning",
-        "eventCode": {
-          "NationalWeatherService": [
-            "FAW"
-          ],
-          "SAME": [
-            "FLW"
-          ]
-        },
-        "expires": "2026-12-25T12:30:00-05:00",
-        "geocode": {
-          "SAME": [
-            "050005"
-          ],
-          "UGC": [
-            "VTC005"
-          ]
-        },
-        "headline": "Flood Warning issued December 25 at 6:21AM EST until December 25 at 12:30PM EST by NWS Burlington VT",
-        "id": "urn:oid:2.49.0.1.840.0.ce8b677957eeb7d3d872aef40e52392044be1cd7.001.1",
-        "instruction": "Turn around, don't drown when encountering flooded roads. Most flood\ndeaths occur in vehicles.",
-        "language": "en-US",
-        "messageType": "Update",
-        "note": null,
-        "onset": "2026-12-25T06:21:00-05:00",
-        "parameters": {
-          "AWIPSidentifier": [
-            "FLWBTV"
-          ],
-          "BLOCKCHANNEL": [
-            "EAS",
-            "NWEM",
-            "CMAS"
-          ],
-          "EAS-ORG": [
-            "WXR"
-          ],
-          "NWSheadline": [
-            "FLOOD WARNING NOW IN EFFECT UNTIL 1230 PM EST THIS AFTERNOON"
-          ],
-          "VTEC": [
-            "/O.EXT.KBTV.FA.W.0013.000000T0000Z-261225T1730Z/"
-          ],
-          "WMOidentifier": [
-            "WGUS41 KBTV 251121"
-          ],
-          "eventEndingTime": [
-            "2026-12-25T12:30:00-05:00"
-          ]
-        },
-        "references": [
-          {
-            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e8d2e7af8b24b34b6c44f716755450d870dff13e.001.1",
-            "identifier": "urn:oid:2.49.0.1.840.0.e8d2e7af8b24b34b6c44f716755450d870dff13e.001.1",
-            "sender": "w-nws.webmaster@noaa.gov",
-            "sent": "2026-12-25T03:40:00-05:00"
-          }
-        ],
-        "response": "Avoid",
-        "scope": "Public",
-        "sender": "w-nws.webmaster@noaa.gov",
-        "senderName": "NWS Burlington VT",
-        "sent": "2026-12-25T06:21:00-05:00",
-        "severity": "Severe",
-        "status": "Actual",
-        "urgency": "Expected",
-        "web": "http://www.weather.gov"
-      },
-      "type": "Feature"
-    },
-    {
       "geometry": null,
       "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dfd4779f19c562ecbce615dac576ada4694b5a7a.001.1",
       "properties": {
@@ -784,5 +781,5 @@
   ],
   "title": "Current watches, warnings, and advisories for Vermont",
   "type": "FeatureCollection",
-  "updated": "2026-12-25T16:07:45+00:00"
+  "updated": "2026-12-25T17:05:58+00:00"
 }
