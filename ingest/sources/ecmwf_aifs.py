@@ -20,6 +20,14 @@ Output (latest.json):
   fields: {name: {units, scale, label}}. Stored integers; real value = int / scale.
           null = missing.
   steps:  [{hour, valid, <field>: [ints...]}, ...]
+  legends: colour tables copied from the ecmwf-aifs repo (the WSI tables), so the map
+          can draw the same colours as the KMZ files:
+          qpf6 / qpf_total: {units, stops: [{min, max, color, opacity}], ranges: [{min, max, label}]}
+            the WSI total-precip table (inches); opacity 0 = not drawn.
+          ptype: {units, field, step_hours, classes: {"0"|"1"|"2": {name, stops: [{min, dbz,
+            color, opacity}]}}}: the rain / mix / snow tables. Each step starts at a
+            simulated reflectivity (5, 10 ... 75 dBZ, Marshall-Palmer Z = 200 R^1.6, same
+            scale for every type), given as the qpf6 amount (inches in step_hours) it needs.
 
 Data: ECMWF Open Data, CC-BY-4.0. Graphics must credit ECMWF.
 """
@@ -74,6 +82,98 @@ PTYPE = {  # same defaults as aifs_kmz.py [ptype]
     "warm_nose_min": 1.0, "cold_column_max": -1.0, "cold_tw2_max": -0.5,
     "snow_max_tw2": 1.5, "rain_min_tw2": 4.0,
 }
+
+# --------------------------------------------------------------------------- colours
+# Copied from the ecmwf-aifs repo (aifs_kmz.py DEFAULT_COLORS / DEFAULT_TOTAL_TABLE /
+# DEFAULT_TOTAL_RANGES and the [precip] dBZ defaults). Keep the two in step.
+# Precip-type tables: R,G,B,Transparency (255 = opaque), weakest -> strongest.
+PTYPE_COLORS = {
+    RAIN: ("Rain", [
+        (128, 255, 128, 255), (102, 217, 102, 255), (76, 179, 76, 255), (51, 141, 51, 255), (25, 103, 25, 255),
+        (0, 65, 0, 255), (255, 255, 0, 255), (255, 127, 0, 255), (255, 0, 0, 255), (128, 0, 0, 255),
+        (255, 0, 255, 255), (255, 85, 255, 255), (255, 170, 255, 255), (255, 255, 255, 255), (255, 255, 255, 255),
+    ]),
+    MIX: ("Mix", [
+        (255, 192, 192, 255), (255, 183, 183, 255), (255, 175, 175, 255), (255, 166, 166, 255), (255, 158, 158, 255),
+        (255, 149, 149, 255), (255, 141, 141, 255), (255, 133, 133, 255), (255, 124, 124, 255), (255, 116, 116, 255),
+        (255, 107, 107, 255), (255, 99, 99, 255), (255, 90, 90, 255), (255, 82, 82, 255), (255, 74, 74, 255),
+    ]),
+    SNOW: ("Snow", [
+        (199, 221, 247, 255), (174, 206, 242, 255), (149, 191, 237, 255), (125, 177, 233, 255), (119, 166, 229, 255),
+        (112, 155, 224, 255), (106, 144, 220, 255), (100, 134, 216, 255), (93, 123, 211, 255), (87, 112, 207, 255),
+        (80, 101, 202, 255), (74, 90, 198, 255), (67, 79, 193, 255), (61, 68, 189, 255), (55, 58, 185, 255),
+    ]),
+}
+DBZ_START, DBZ_STEP = 5.0, 5.0  # colour N of each type starts at DBZ_START + N * DBZ_STEP
+
+# Total-precip table: From, To (inches), R, G, B, Transparency (0 = invisible).
+TOTAL_TABLE = [
+    (0.01, 0.06, 191, 191, 191, 0), (0.06, 0.11, 138, 138, 138, 128), (0.11, 0.16, 181, 251, 171, 128),
+    (0.16, 0.21, 154, 232, 146, 191), (0.21, 0.26, 127, 213, 121, 255), (0.26, 0.31, 100, 194, 96, 255),
+    (0.31, 0.36, 73, 175, 71, 255), (0.36, 0.41, 46, 156, 46, 255), (0.41, 0.46, 20, 137, 22, 255),
+    (0.46, 0.51, 20, 100, 211, 255), (0.51, 0.56, 36, 114, 215, 255), (0.56, 0.61, 52, 128, 219, 255),
+    (0.61, 0.66, 68, 142, 223, 255), (0.66, 0.71, 84, 156, 227, 255), (0.71, 0.76, 100, 170, 231, 255),
+    (0.76, 0.81, 116, 184, 235, 255), (0.81, 0.86, 132, 198, 239, 255), (0.86, 0.91, 148, 212, 243, 255),
+    (0.91, 0.96, 164, 226, 247, 255), (0.96, 1.01, 181, 241, 251, 255), (1.01, 1.06, 255, 238, 121, 255),
+    (1.06, 1.11, 255, 228, 114, 255), (1.11, 1.16, 255, 218, 108, 255), (1.16, 1.21, 255, 208, 101, 255),
+    (1.21, 1.26, 255, 198, 95, 255), (1.26, 1.31, 255, 188, 89, 255), (1.31, 1.36, 255, 178, 82, 255),
+    (1.36, 1.41, 255, 168, 76, 255), (1.41, 1.46, 255, 158, 70, 255), (1.46, 1.51, 255, 148, 63, 255),
+    (1.51, 1.56, 255, 139, 57, 255), (1.56, 1.61, 255, 129, 50, 255), (1.61, 1.66, 255, 119, 44, 255),
+    (1.66, 1.71, 255, 109, 38, 255), (1.71, 1.76, 255, 99, 31, 255), (1.76, 1.81, 255, 89, 25, 255),
+    (1.81, 1.86, 255, 79, 19, 255), (1.86, 1.91, 255, 69, 12, 255), (1.91, 1.96, 255, 59, 6, 255),
+    (1.96, 2.01, 255, 50, 0, 255), (2.01, 2.11, 191, 29, 27, 255), (2.11, 2.21, 186, 28, 26, 255),
+    (2.21, 2.31, 182, 27, 25, 255), (2.31, 2.41, 178, 27, 25, 255), (2.41, 2.51, 174, 26, 24, 255),
+    (2.51, 2.61, 170, 25, 24, 255), (2.61, 2.71, 166, 25, 23, 255), (2.71, 2.81, 161, 24, 22, 255),
+    (2.81, 2.91, 157, 23, 22, 255), (2.91, 3.01, 153, 23, 21, 255), (3.01, 3.11, 149, 22, 21, 255),
+    (3.11, 3.21, 145, 22, 20, 255), (3.21, 3.31, 141, 21, 20, 255), (3.31, 3.41, 136, 20, 19, 255),
+    (3.41, 3.51, 132, 20, 18, 255), (3.51, 3.61, 128, 19, 18, 255), (3.61, 3.71, 124, 18, 17, 255),
+    (3.71, 3.81, 120, 18, 17, 255), (3.81, 3.91, 116, 17, 16, 255), (3.91, 4, 112, 17, 16, 255),
+    (4, 4.25, 137, 98, 87, 255), (4.25, 4.5, 149, 101, 92, 255), (4.5, 4.75, 162, 105, 97, 255),
+    (4.75, 5, 175, 108, 103, 255), (5, 5.25, 188, 112, 108, 255), (5.25, 5.5, 201, 115, 114, 255),
+    (5.5, 5.75, 214, 119, 119, 255), (5.75, 6, 227, 123, 125, 255), (6, 7, 255, 144, 201, 255),
+    (7, 8, 238, 131, 208, 255), (8, 9, 221, 118, 215, 255), (9, 10, 204, 105, 222, 255),
+    (10, 11, 207, 187, 220, 255), (11, 12, 219, 204, 228, 255), (12, 13, 231, 221, 237, 255),
+    (13, 14, 243, 238, 246, 255), (14, 15, 255, 255, 255, 255), (15, 16, 255, 255, 255, 255),
+    (16, 17, 255, 255, 255, 255),
+]
+# Legend ranges (From, To inches, Label) that group the steps above.
+TOTAL_RANGES = [
+    (0, 0.25, '<.25"'), (0.25, 0.5, '.25-.5"'), (0.5, 1, '.5-1"'), (1, 2, '1-2"'),
+    (2, 3, '2-3"'), (3, 4, '3-4"'), (4, 6, '4-6"'), (6, 100, '6"+'),
+]
+
+
+def _hex(r, g, b):
+    return "#%02x%02x%02x" % (r, g, b)
+
+
+def dbz_to_inches(dbz, hours):
+    """Precip (inches in `hours`) whose mean rate gives `dbz` by Z = 200 R^1.6."""
+    rate_mm_h = (10.0 ** (dbz / 10.0) / 200.0) ** (1 / 1.6)
+    return rate_mm_h * hours / 25.4
+
+
+def legends(step_h):
+    total = {
+        "units": "in",
+        "stops": [{"min": lo, "max": hi, "color": _hex(r, g, b), "opacity": round(a / 255, 3)}
+                  for lo, hi, r, g, b, a in TOTAL_TABLE],
+        "ranges": [{"min": lo, "max": hi, "label": lb} for lo, hi, lb in TOTAL_RANGES],
+    }
+    classes = {}
+    for c, (name, table) in PTYPE_COLORS.items():
+        stops = []
+        for i, (r, g, b, a) in enumerate(table):
+            dbz = DBZ_START + DBZ_STEP * i
+            stops.append({"min": round(dbz_to_inches(dbz, step_h), 4), "dbz": dbz,
+                          "color": _hex(r, g, b), "opacity": round(a / 255, 3)})
+        classes[str(c)] = {"name": name, "stops": stops}
+    return {
+        "qpf6": total,
+        "qpf_total": total,
+        "ptype": {"units": "in", "field": "qpf6", "step_hours": step_h, "classes": classes},
+    }
+
 
 DEFAULTS = {
     "region": {"south": 39.5, "north": 48.5, "west": -78.0, "east": -65.0},
@@ -259,7 +359,9 @@ def fetch(ctx):
     latest = ctx.out_dir / "latest.json"
     if latest.exists():
         try:
-            if json.loads(latest.read_text()).get("run") == run_iso:
+            prev = json.loads(latest.read_text())
+            # rewrite when the colour tables changed, even for the same run
+            if prev.get("run") == run_iso and prev.get("legends") == legends(step_h):
                 print(f"  {run_iso} already saved - nothing to do")
                 return
         except ValueError:
@@ -339,6 +441,7 @@ def fetch(ctx):
         "updated": dt.datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "grid": grid,
         "fields": {k: {"units": u, "scale": sc, "label": lb} for k, (u, sc, lb) in OUT_FIELDS.items()},
+        "legends": legends(step_h),
         "steps": steps,
     }
     # compact JSON, written through the runner so it is stamped for retention and,
