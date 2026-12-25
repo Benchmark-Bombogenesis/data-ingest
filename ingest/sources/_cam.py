@@ -29,7 +29,6 @@ Options (all sources using this module):
   lookback_runs how many listed runs to walk back looking for a complete one
 """
 
-import csv
 import datetime as dt
 import json
 from concurrent.futures import ThreadPoolExecutor
@@ -94,30 +93,6 @@ WIND_FIELDS = ("wind10", "gust10", "gust_max")
 def pack(a, scale):
     out = np.round(np.asarray(a, dtype=np.float64) * scale)
     return [None if not np.isfinite(v) else int(v) for v in out.ravel()]
-
-
-def read_colortable(path):
-    """noaa-rrfs color table -> [(from, to, r, g, b, a)], ascending."""
-    with open(path, newline="") as f:
-        rows = [(float(r["from_mph"]), float(r["to_mph"]), int(r["red"]), int(r["green"]),
-                 int(r["blue"]), int(r["alpha"])) for r in csv.DictReader(f)]
-    return sorted(rows)
-
-
-def colortable_legend(table, units="mph"):
-    return {"units": units, "stops": [
-        {"min": lo, "max": hi, "color": f"#{r:02x}{gg:02x}{b:02x}", "alpha": a}
-        for lo, hi, r, gg, b, a in table]}
-
-
-def colorize_table(field, table):
-    """RGBA image from the color table; values above the last bin use the top bin, NaN is clear."""
-    rgba = np.zeros(field.shape + (4,), dtype=np.uint8)
-    top = table[-1][1]
-    for n, (lo, hi, r, gg, b, a) in enumerate(table):
-        m = (field >= lo) & ((field < hi) | ((n == len(table) - 1) & (field >= top)))
-        rgba[m] = (r, gg, b, a)
-    return rgba
 
 
 class Model:
@@ -307,10 +282,10 @@ def fetch(ctx, model, defaults):
         })
 
     # run max gust layer: PNG overlay + number grid, colored with the noaa-rrfs table
-    table = read_colortable(ROOT / o["colortable"])
-    legend = colortable_legend(table)
+    table = g.read_colortable(ROOT / o["colortable"])
+    legend = g.colortable_legend(table)
     gmax_png = gmax_fine * MS_TO_MPH
-    ctx.save_bytes("gust_max.png", g.png_bytes(colorize_table(gmax_png, table)))
+    ctx.save_bytes("gust_max.png", g.png_bytes(g.colorize_table(gmax_png, table)))
     ctx.save_bytes("grid_gust_max.json", g.grid_json(gmax_png, plats, plons, 1, int(o["grid_step"]), "mph"))
     fin = np.isfinite(gmax_png)
     layer = {

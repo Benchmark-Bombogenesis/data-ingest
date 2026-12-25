@@ -15,15 +15,18 @@ Options:
   res      output resolution in degrees (native ~0.025)
   points   [{name, lat, lon}]
   lookback hours to walk back looking for the newest complete analysis
+  colortable wind/gust color table (noaa-rrfs), relative to the repo root
 """
 
 from datetime import timedelta
+from pathlib import Path
 
 import numpy as np
 
 from . import _gridutil as g
 
 BASE = "https://noaa-rtma-pds.s3.amazonaws.com"
+ROOT = Path(__file__).resolve().parents[2]
 
 # field -> (idx match, units, converter, color stops)
 TEMP_STOPS = [(-30, "#e0c8ff"), (-20, "#a078dc"), (-10, "#6450c8"), (0, "#3c64dc"),
@@ -36,6 +39,9 @@ WIND_STOPS = [(0, "#e6f5ff"), (5, "#b4dcf5"), (10, "#78b4e6"), (15, "#3c8cd2"),
 VIS_STOPS = [(0, "#783c3c"), (0.25, "#b45050"), (1, "#dc8c50"), (3, "#e6c878"), (5, "#c8dcc8")]
 PRES_STOPS = [(950, "#6e3cb4"), (970, "#3c64dc"), (990, "#3cb4dc"), (1000, "#64c864"),
               (1010, "#dcdc64"), (1020, "#f0a03c"), (1030, "#dc503c"), (1040, "#a01e1e")]
+
+# Wind and gust are colored with the noaa-rrfs gust table (option `colortable`) instead.
+TABLE_FIELDS = ("wind", "gust")
 
 # integer scale for the grid_<field>.json files (value = int / scale)
 GRID_SCALE = {"temp": 1, "dewpoint": 1, "wind": 1, "gust": 1, "pressure": 10, "visibility": 10}
@@ -68,6 +74,7 @@ def fetch(ctx):
         "fetched": g.iso(ctx.run_time.replace(tzinfo=None)),
         "fields": {},
     }
+    table = g.read_colortable(ROOT / o.get("colortable", "config/colortable_gust_mph.csv"))
     lookup = None
     for f in fields:
         start, end = ranges[FIELDS[f][0]]
@@ -78,7 +85,11 @@ def fetch(ctx):
             out["analysis_time"] = g.iso(msg.validDate)
         _, units, conv, stops = FIELDS[f]
         field = conv(_apply(lookup, vals))
-        ctx.save_bytes(f"{f}.png", g.png_bytes(g.colorize(field, stops, below_transparent=False)))
+        if f in TABLE_FIELDS:
+            rgba, leg = g.colorize_table(field, table), g.colortable_legend(table, units)
+        else:
+            rgba, leg = g.colorize(field, stops, below_transparent=False), g.legend(stops, units)
+        ctx.save_bytes(f"{f}.png", g.png_bytes(rgba))
         # number grid for map readers that colour the data themselves
         ctx.save_bytes(f"grid_{f}.json", g.grid_json(field, lats, lons, GRID_SCALE.get(f, 10), int(o.get("grid_step", 2)), units))
         fin = np.isfinite(field)
@@ -88,7 +99,7 @@ def fetch(ctx):
             "grid": f"grid_{f}.json",
             "min": round(float(np.nanmin(field)), 1) if fin.any() else None,
             "max": round(float(np.nanmax(field)), 1) if fin.any() else None,
-            "legend": g.legend(stops, units),
+            "legend": leg,
             "points": g.sample_points(o.get("points"), lats, lons, field, 1),
         }
     ctx.save_json("latest.json", out)
