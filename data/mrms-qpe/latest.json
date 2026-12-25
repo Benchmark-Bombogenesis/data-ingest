@@ -5,7 +5,7 @@
     "south": 38.5,
     "west": -80.5
   },
-  "fetched": "2026-12-25T13:23:00Z",
+  "fetched": "2026-12-25T14:23:00Z",
   "legend": {
     "stops": [
       {
@@ -68,13 +68,13 @@
       "grid": "grid_01h.json",
       "hours": 1,
       "image": "qpe_01h.png",
-      "max_in": 0.67,
+      "max_in": 0.97,
       "points": [
         {
           "lat": 44.48,
           "lon": -73.21,
           "name": "Burlington VT",
-          "value": 0.0
+          "value": 0.01
         },
         {
           "lat": 44.26,
@@ -86,19 +86,19 @@
           "lat": 42.65,
           "lon": -73.75,
           "name": "Albany NY",
-          "value": 0.04
+          "value": 0.0
         },
         {
           "lat": 42.36,
           "lon": -71.06,
           "name": "Boston MA",
-          "value": 0.13
+          "value": 0.06
         },
         {
           "lat": 43.66,
           "lon": -70.26,
           "name": "Portland ME",
-          "value": 0.06
+          "value": 0.05
         },
         {
           "lat": 40.71,
@@ -108,151 +108,151 @@
         }
       ],
       "product": "MultiSensor_QPE_01H_Pass2",
-      "valid": "2026-12-25T12:00:00Z"
+      "valid": "2026-12-25T13:00:00Z"
     },
     "03h": {
       "grid": "grid_03h.json",
       "hours": 3,
       "image": "qpe_03h.png",
-      "max_in": 1.45,
+      "max_in": 1.12,
       "points": [
         {
           "lat": 44.48,
           "lon": -73.21,
           "name": "Burlington VT",
-          "value": 0.06
+          "value": 0.04
         },
         {
           "lat": 44.26,
           "lon": -72.58,
           "name": "Montpelier VT",
-          "value": 0.07
+          "value": 0.06
         },
         {
           "lat": 42.65,
           "lon": -73.75,
           "name": "Albany NY",
-          "value": 0.13
+          "value": 0.11
         },
         {
           "lat": 42.36,
           "lon": -71.06,
           "name": "Boston MA",
-          "value": 0.26
+          "value": 0.25
         },
         {
           "lat": 43.66,
           "lon": -70.26,
           "name": "Portland ME",
-          "value": 0.37
+          "value": 0.23
         },
         {
           "lat": 40.71,
           "lon": -74.01,
           "name": "New York NY",
-          "value": 0.07
+          "value": 0.0
         }
       ],
       "product": "MultiSensor_QPE_03H_Pass2",
-      "valid": "2026-12-25T12:00:00Z"
+      "valid": "2026-12-25T13:00:00Z"
     },
     "06h": {
       "grid": "grid_06h.json",
       "hours": 6,
       "image": "qpe_06h.png",
-      "max_in": 2.25,
+      "max_in": 1.83,
       "points": [
         {
           "lat": 44.48,
           "lon": -73.21,
           "name": "Burlington VT",
-          "value": 0.28
+          "value": 0.2
         },
         {
           "lat": 44.26,
           "lon": -72.58,
           "name": "Montpelier VT",
-          "value": 0.43
+          "value": 0.31
         },
         {
           "lat": 42.65,
           "lon": -73.75,
           "name": "Albany NY",
-          "value": 0.38
+          "value": 0.31
         },
         {
           "lat": 42.36,
           "lon": -71.06,
           "name": "Boston MA",
-          "value": 0.57
+          "value": 0.54
         },
         {
           "lat": 43.66,
           "lon": -70.26,
           "name": "Portland ME",
-          "value": 0.96
+          "value": 0.92
         },
         {
           "lat": 40.71,
           "lon": -74.01,
           "name": "New York NY",
-          "value": 0.36
+          "value": 0.31
         }
       ],
       "product": "MultiSensor_QPE_06H_Pass2",
-      "valid": "2026-12-25T12:00:00Z"
+      "valid": "2026-12-25T13:00:00Z"
     },
     "12h": {
       "grid": "grid_12h.json",
       "hours": 12,
       "image": "qpe_12h.png",
-      "max_in": 4.39,
+      "max_in": 3.93,
       "points": [
         {
           "lat": 44.48,
           "lon": -73.21,
           "name": "Burlington VT",
-          "value": 1.05
+          "value": 1.01
         },
         {
           "lat": 44.26,
           "lon": -72.58,
           "name": "Montpelier VT",
-          "value": 1.04
+          "value": 0.98
         },
         {
           "lat": 42.65,
           "lon": -73.75,
           "name": "Albany NY",
-          "value": 1.11
+          "value": 0.95
         },
         {
           "lat": 42.36,
           "lon": -71.06,
           "name": "Boston MA",
-          "value": 1.43
+          "value": 1.4
         },
         {
           "lat": 43.66,
           "lon": -70.26,
           "name": "Portland ME",
-          "value": 1.57
+          "value": 1.53
         },
         {
           "lat": 40.71,
           "lon": -74.01,
           "name": "New York NY",
-          "value": 0.76
+          "value": 0.71
         }
       ],
       "product": "MultiSensor_QPE_12H_Pass2",
-      "valid": "2026-12-25T12:00:00Z"
+      "valid": "2026-12-25T13:00:00Z"
     },
     "24h": {
       "grid": "grid_24h.json",
       "hours": 24,
       "image": "qpe_24h.png",
-      "max_in": 9.93,
+      "max_in": 9.76,
       "points": [
         {
           "lat": 44.48,
@@ -264,35 +264,35 @@
           "lat": 44.26,
           "lon": -72.58,
           "name": "Montpelier VT",
-          "value": 1.95
+          "value": 1.97
         },
         {
           "lat": 42.65,
           "lon": -73.75,
           "name": "Albany NY",
-          "value": 1.85
+          "value": 1.8
         },
         {
           "lat": 42.36,
           "lon": -71.06,
           "name": "Boston MA",
-          "value": 2.54
+          "value": 2.59
         },
         {
           "lat": 43.66,
           "lon": -70.26,
           "name": "Portland ME",
-          "value": 2.87
+          "value": 2.91
         },
         {
           "lat": 40.71,
           "lon": -74.01,
           "name": "New York NY",
-          "value": 1.99
+          "value": 1.85
         }
       ],
       "product": "MultiSensor_QPE_24H_Pass2",
-      "valid": "2026-12-25T12:00:00Z"
+      "valid": "2026-12-25T13:00:00Z"
     },
     "48h": {
       "grid": "grid_48h.json",
@@ -304,13 +304,13 @@
           "lat": 44.48,
           "lon": -73.21,
           "name": "Burlington VT",
-          "value": 1.59
+          "value": 1.6
         },
         {
           "lat": 44.26,
           "lon": -72.58,
           "name": "Montpelier VT",
-          "value": 2.09
+          "value": 2.12
         },
         {
           "lat": 42.65,
@@ -322,13 +322,13 @@
           "lat": 42.36,
           "lon": -71.06,
           "name": "Boston MA",
-          "value": 2.54
+          "value": 2.59
         },
         {
           "lat": 43.66,
           "lon": -70.26,
           "name": "Portland ME",
-          "value": 2.87
+          "value": 2.91
         },
         {
           "lat": 40.71,
@@ -338,7 +338,7 @@
         }
       ],
       "product": "MultiSensor_QPE_48H_Pass2",
-      "valid": "2026-12-25T12:00:00Z"
+      "valid": "2026-12-25T13:00:00Z"
     },
     "72h": {
       "grid": "grid_72h.json",
@@ -350,13 +350,13 @@
           "lat": 44.48,
           "lon": -73.21,
           "name": "Burlington VT",
-          "value": 1.59
+          "value": 1.6
         },
         {
           "lat": 44.26,
           "lon": -72.58,
           "name": "Montpelier VT",
-          "value": 2.09
+          "value": 2.12
         },
         {
           "lat": 42.65,
@@ -368,13 +368,13 @@
           "lat": 42.36,
           "lon": -71.06,
           "name": "Boston MA",
-          "value": 2.54
+          "value": 2.59
         },
         {
           "lat": 43.66,
           "lon": -70.26,
           "name": "Portland ME",
-          "value": 2.87
+          "value": 2.91
         },
         {
           "lat": 40.71,
@@ -384,7 +384,7 @@
         }
       ],
       "product": "MultiSensor_QPE_72H_Pass2",
-      "valid": "2026-12-25T12:00:00Z"
+      "valid": "2026-12-25T13:00:00Z"
     }
   },
   "product": "MultiSensor Pass 2",
