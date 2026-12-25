@@ -13,6 +13,255 @@
         "coordinates": [
           [
             [
+              -73.27,
+              44.55
+            ],
+            [
+              -73.18,
+              44.5
+            ],
+            [
+              -73.13,
+              44.51
+            ],
+            [
+              -73.1,
+              44.49
+            ],
+            [
+              -73.03,
+              44.48
+            ],
+            [
+              -72.99,
+              44.43
+            ],
+            [
+              -72.93,
+              44.4
+            ],
+            [
+              -72.95,
+              44.37
+            ],
+            [
+              -73.03,
+              44.41
+            ],
+            [
+              -73.06,
+              44.45
+            ],
+            [
+              -73.16,
+              44.46
+            ],
+            [
+              -73.29,
+              44.52
+            ],
+            [
+              -73.27,
+              44.55
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.576b6c0347b3b56f19d06e04b2839b8b44149330.001.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.576b6c0347b3b56f19d06e04b2839b8b44149330.001.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/county/VTC007"
+        ],
+        "areaDesc": "Chittenden, VT",
+        "category": "Met",
+        "certainty": "Observed",
+        "code": "IPAWSv1.0",
+        "description": "...The Flood Warning is extended for the following rivers in\nVermont...\n\nWinooski River At Essex Junction affecting Chittenden County.\n\nFor the Winooski River...including Essex Junction...Minor flooding is\nforecast.\n\n* WHAT...Minor flooding is occurring and will continue to recede\ntonight.\n\n* WHERE...Winooski River at Essex Junction.\n\n* WHEN...Until late tonight\n\n* ADDITIONAL DETAILS...\n- At 5:30 PM EST Friday the stage was 12.9 feet.\n- Bankfull stage is 10.0 feet.\n- Forecast...The river is expected to fall below flood stage later\ntonight and continue falling to below Bankfull stage by Saturday\nmorning.\n- Flood stage is 12.0 feet.\n- Flood History...This crest compares to a previous crest of 13.0\nfeet on 08/06/1989.\n- http://www.weather.gov/safety/flood",
+        "effective": "2026-12-25T17:55:00-05:00",
+        "ends": "2026-12-26T01:00:00-05:00",
+        "event": "Flood Warning",
+        "eventCode": {
+          "NationalWeatherService": [
+            "FLW"
+          ],
+          "SAME": [
+            "FLS"
+          ]
+        },
+        "expires": "2026-12-26T01:00:00-05:00",
+        "geocode": {
+          "SAME": [
+            "050007"
+          ],
+          "UGC": [
+            "VTC007"
+          ]
+        },
+        "headline": "Flood Warning issued December 25 at 5:55PM EST until December 26 at 1:00AM EST by NWS Burlington VT",
+        "id": "urn:oid:2.49.0.1.840.0.576b6c0347b3b56f19d06e04b2839b8b44149330.001.1",
+        "instruction": "Turn around, don't drown when encountering flooded roads. Most flood\ndeaths occur in vehicles.\n\nAdditional information is available at www.weather.gov.\n\nThe next statement will be issued late tonight at 100 AM EST.",
+        "language": "en-US",
+        "messageType": "Update",
+        "note": null,
+        "onset": "2026-12-25T17:55:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "FLSBTV"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "EAS-ORG": [
+            "WXR"
+          ],
+          "NWSheadline": [
+            "FLOOD WARNING NOW IN EFFECT UNTIL LATE TONIGHT"
+          ],
+          "VTEC": [
+            "/O.EXT.KBTV.FL.W.0011.000000T0000Z-261226T0600Z/"
+          ],
+          "WMOidentifier": [
+            "WGUS81 KBTV 252255"
+          ],
+          "eventEndingTime": [
+            "2026-12-26T01:00:00-05:00"
+          ]
+        },
+        "references": [
+          {
+            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5328a3b1c4158113fd800c479dab6803e0e4526a.001.1",
+            "identifier": "urn:oid:2.49.0.1.840.0.5328a3b1c4158113fd800c479dab6803e0e4526a.001.1",
+            "sender": "w-nws.webmaster@noaa.gov",
+            "sent": "2026-12-25T08:06:00-05:00"
+          }
+        ],
+        "response": "Avoid",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Burlington VT",
+        "sent": "2026-12-25T17:55:00-05:00",
+        "severity": "Severe",
+        "status": "Actual",
+        "urgency": "Immediate",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -72.28,
+              44.87
+            ],
+            [
+              -72.23,
+              44.93
+            ],
+            [
+              -72.22,
+              44.92
+            ],
+            [
+              -72.27,
+              44.86
+            ],
+            [
+              -72.28,
+              44.87
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.81eadc0f35fa6fc92e976988bb308a6cc5aea999.001.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.81eadc0f35fa6fc92e976988bb308a6cc5aea999.001.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/county/VTC019"
+        ],
+        "areaDesc": "Orleans, VT",
+        "category": "Met",
+        "certainty": "Likely",
+        "code": "IPAWSv1.0",
+        "description": "* WHAT...Flooding caused by excessive runoff from Thursday and early\nFriday rainfall.\n\n* WHERE...Northern Orleans County in northeastern Vermont...along the\nBarton River, especially near Coventry.\n\n* WHEN...Until 700 AM EST Saturday.\n\n* IMPACTS...Flooding along the Barton River and other low-lying and\nflood-prone locations is imminent or occurring.\n\n* ADDITIONAL DETAILS...\n- At 503 PM EST, The river gauge along the Barton River at Coventry\nwas at 7.85 feet and rising with flood stage of 8 feet. The river\nhas risen near 1/4 of a foot during the past hour and should\ncontinue to rise tonight to between 8 and 9 feet.\n- At 8 feet...Maple street and River road between Orleans and\nCoventry Station will flood along with extensive field flooding.\n- http://www.weather.gov/safety/flood",
+        "effective": "2026-12-25T17:10:00-05:00",
+        "ends": "2026-12-26T07:00:00-05:00",
+        "event": "Flood Warning",
+        "eventCode": {
+          "NationalWeatherService": [
+            "FAW"
+          ],
+          "SAME": [
+            "FLW"
+          ]
+        },
+        "expires": "2026-12-26T07:00:00-05:00",
+        "geocode": {
+          "SAME": [
+            "050019"
+          ],
+          "UGC": [
+            "VTC019"
+          ]
+        },
+        "headline": "Flood Warning issued December 25 at 5:10PM EST until December 26 at 7:00AM EST by NWS Burlington VT",
+        "id": "urn:oid:2.49.0.1.840.0.81eadc0f35fa6fc92e976988bb308a6cc5aea999.001.1",
+        "instruction": "Turn around, don't drown when encountering flooded roads. Most flood\ndeaths occur in vehicles.",
+        "language": "en-US",
+        "messageType": "Alert",
+        "note": null,
+        "onset": "2026-12-25T17:10:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "FLWBTV"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "EAS-ORG": [
+            "WXR"
+          ],
+          "NWSheadline": [
+            "FLOOD WARNING IN EFFECT UNTIL 7 AM EST SATURDAY"
+          ],
+          "VTEC": [
+            "/O.NEW.KBTV.FA.W.0014.261225T2210Z-261226T1200Z/"
+          ],
+          "WMOidentifier": [
+            "WGUS41 KBTV 252210"
+          ],
+          "eventEndingTime": [
+            "2026-12-26T07:00:00-05:00"
+          ]
+        },
+        "references": [],
+        "response": "Avoid",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Burlington VT",
+        "sent": "2026-12-25T17:10:00-05:00",
+        "severity": "Severe",
+        "status": "Actual",
+        "urgency": "Expected",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
               -72.04,
               44.31
             ],
@@ -445,146 +694,9 @@
         "web": "http://www.weather.gov"
       },
       "type": "Feature"
-    },
-    {
-      "geometry": {
-        "coordinates": [
-          [
-            [
-              -73.27,
-              44.55
-            ],
-            [
-              -73.18,
-              44.5
-            ],
-            [
-              -73.13,
-              44.51
-            ],
-            [
-              -73.1,
-              44.49
-            ],
-            [
-              -73.03,
-              44.48
-            ],
-            [
-              -72.99,
-              44.43
-            ],
-            [
-              -72.93,
-              44.4
-            ],
-            [
-              -72.95,
-              44.37
-            ],
-            [
-              -73.03,
-              44.41
-            ],
-            [
-              -73.06,
-              44.45
-            ],
-            [
-              -73.16,
-              44.46
-            ],
-            [
-              -73.29,
-              44.52
-            ],
-            [
-              -73.27,
-              44.55
-            ]
-          ]
-        ],
-        "type": "Polygon"
-      },
-      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5328a3b1c4158113fd800c479dab6803e0e4526a.001.1",
-      "properties": {
-        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5328a3b1c4158113fd800c479dab6803e0e4526a.001.1",
-        "@type": "wx:Alert",
-        "affectedZones": [
-          "https://api.weather.gov/zones/county/VTC007"
-        ],
-        "areaDesc": "Chittenden, VT",
-        "category": "Met",
-        "certainty": "Likely",
-        "code": "IPAWSv1.0",
-        "description": "...The National Weather Service in Burlington has issued a Flood\nWarning for the following rivers in Vermont...\n\nWinooski River At Essex Junction affecting Chittenden County.\n\nFor the Winooski River...including Essex Junction...Minor flooding is\nforecast.\n\n* WHAT...Minor flooding is forecast.\n\n* WHERE...Winooski River at Essex Junction.\n\n* WHEN...Until late tonight.\n\n* IMPACTS...At 12.0 feet, Farms in the Burlington Intervale begin to\nflood. Water will flood fields adjacent to North Williston Road in\nEssex and will approach North Williston Road. At 12.5 feet, North\nWilliston Road in Essex will begin to flood, and motorists should\nseek an alternate route.  Water will flood farmland in the\nBurlington Intervale.\n\n* ADDITIONAL DETAILS...\n- At 7:30 AM EST Friday the stage was 11.8 feet.\n- Bankfull stage is 10.0 feet.\n- Forecast...The river is expected to rise above flood stage this\nmorning to a crest of 12.9 feet this afternoon. It will then fall\nbelow flood stage late this afternoon.\n- Flood stage is 12.0 feet.\n- http://www.weather.gov/safety/flood",
-        "effective": "2026-12-25T08:06:00-05:00",
-        "ends": "2026-12-26T00:00:00-05:00",
-        "event": "Flood Warning",
-        "eventCode": {
-          "NationalWeatherService": [
-            "FLW"
-          ],
-          "SAME": [
-            "FLW"
-          ]
-        },
-        "expires": "2026-12-25T20:15:00-05:00",
-        "geocode": {
-          "SAME": [
-            "050007"
-          ],
-          "UGC": [
-            "VTC007"
-          ]
-        },
-        "headline": "Flood Warning issued December 25 at 8:06AM EST until December 26 at 12:00AM EST by NWS Burlington VT",
-        "id": "urn:oid:2.49.0.1.840.0.5328a3b1c4158113fd800c479dab6803e0e4526a.001.1",
-        "instruction": "Turn around, don't drown when encountering flooded roads. Most flood\ndeaths occur in vehicles.\n\nAdditional information is available at www.weather.gov.\n\nThe next statement will be issued this evening at 815 PM EST.",
-        "language": "en-US",
-        "messageType": "Alert",
-        "note": null,
-        "onset": "2026-12-25T08:32:00-05:00",
-        "parameters": {
-          "AWIPSidentifier": [
-            "FLWBTV"
-          ],
-          "BLOCKCHANNEL": [
-            "EAS",
-            "NWEM",
-            "CMAS"
-          ],
-          "EAS-ORG": [
-            "WXR"
-          ],
-          "NWSheadline": [
-            "FLOOD WARNING IN EFFECT UNTIL LATE TONIGHT"
-          ],
-          "VTEC": [
-            "/O.NEW.KBTV.FL.W.0011.261225T1332Z-261226T0500Z/"
-          ],
-          "WMOidentifier": [
-            "WGUS41 KBTV 251306"
-          ],
-          "eventEndingTime": [
-            "2026-12-26T00:00:00-05:00"
-          ]
-        },
-        "references": [],
-        "response": "Avoid",
-        "scope": "Public",
-        "sender": "w-nws.webmaster@noaa.gov",
-        "senderName": "NWS Burlington VT",
-        "sent": "2026-12-25T08:06:00-05:00",
-        "severity": "Severe",
-        "status": "Actual",
-        "urgency": "Expected",
-        "web": "http://www.weather.gov"
-      },
-      "type": "Feature"
     }
   ],
   "title": "Current watches, warnings, and advisories for Vermont",
   "type": "FeatureCollection",
-  "updated": "2026-12-25T22:08:16+00:00"
+  "updated": "2026-12-25T23:05:56+00:00"
 }
