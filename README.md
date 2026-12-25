@@ -72,4 +72,5 @@ On GitHub: Actions → ingest → Run workflow, optionally with source names.
 
 - This repo is **public**. Put API keys in repository secrets and read them from environment variables in the workflow. Never commit them.
 - Committed output suits small files such as JSON and CSV. Large model output like GRIB should go to external storage, with only an index committed here.
+- A weekly `clean-history` workflow (Sunday 07:23 UTC, or run it by hand) strips old copies of `data/` from git history and force-pushes `main`, keeping code history. This keeps the repo from growing and means deleted data really is gone. After it runs, re-clone or `git fetch && git reset --hard origin/main` any local copy.
 - GitHub pauses scheduled workflows in public repos after 60 days without repository activity. The data commits count as activity.
