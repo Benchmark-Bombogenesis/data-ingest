@@ -19,10 +19,17 @@ Scheduled data ingest for Benchmark Bombogenesis. Each source has its own schedu
 | `rtma` | hourly at :55 | `temp.png`, `dewpoint.png`, `wind.png`, `gust.png`, `pressure.png`, `visibility.png` + `latest.json`: RTMA 2.5 km surface analysis |
 | `flood-fim` | every 3 h at :40 | `latest.json` (every river gauge: flood stages, observed stage, RFC crest, category) + `<LID>.json` (that gauge's flood extents as compact polygons) |
 | `ecmwf-aifs` | 01:30, 07:30, 13:30, 19:30 | `latest.json`: newest ECMWF AIFS Single 0.25° run as a compact data grid (see below) |
+| `nbm` | 02:50, 08:50, 14:50, 20:50 | `latest.json`: newest NBM 2.5 km run (01/07/13/19z) as a compact data grid |
+| `hrrr` | 02:15, 08:15, 14:15, 20:15 | `latest.json`: newest HRRR 3 km 00/06/12/18z run to 48 h as a compact data grid, plus the max-gust layer (see below) |
+| `rrfs` | 03:45, 09:45, 15:45, 21:45 | Same as `hrrr`, for the newest RRFS v1 3 km 00/06/12/18z run to 84 h |
 
 **Number grids.** `rtma` and `mrms-qpe` also write `grid_<field>.json` / `grid_<period>.json` next to each PNG (named in `latest.json` as `grid`): the same data as compact integers, averaged to `grid_step` x `res` degrees (default 2, about 5 km for RTMA and 4 km for MRMS), so map readers like bombogenesis can colour it themselves and read values anywhere.
 
 **Model grids (`ecmwf-aifs`).** Model sources are data only, with no images. They download just the fields they need with HTTP byte ranges, crop to the region in `config/sources.yaml`, and save one compact JSON grid per run that the bombogenesis map reader draws. Each value is stored as an integer; divide by the field's `scale` to get real units. Grids run row by row from the north edge, west to east. ECMWF data is CC BY 4.0: graphics must credit ECMWF.
+
+**Max gust (`hrrr`, `rrfs`).** HRRR and RRFS only carry an instantaneous surface gust each hour, so every hourly file is read and the highest value so far is kept. Each step's `gust_max` field is the max gust from hour 1 up to that step, so the last step covers the whole run. The whole-run max is also written as its own layer: `gust_max.png` (0.025°, transparent, north-up lat/lon) and `grid_gust_max.json`, described under `gust_max` in `latest.json` (bounds, period, legend, max, values at `points`). Steps are hourly to 18 h, then every 3 h.
+
+**Wind colors.** `gust_max.png` and the `legend` on the `wind10`, `gust10` and `gust_max` fields use the noaa-rrfs gust color table, `config/colortable_gust_mph.csv` (`from_mph,to_mph,red,green,blue,alpha`; values over 100 mph use the top bin).
 
 The gridded sources crop to a bbox (default: Northeast US) and write
 transparent north-up PNGs in plain lat/lon. Each `latest.json` gives the

@@ -97,3 +97,36 @@ sources:
       fine_until: 48
       coarse_step_hours: 6
       max_hour: 264
+
+  # NOAA HRRR 3 km, regridded to 0.1° for the map reader, plus a run max-gust layer
+  # (gust_max.png / grid_gust_max.json, colored with config/colortable_gust_mph.csv).
+  # The 00/06/12/18z runs go to 48 h; f48 is posted ~2 h after the run time.
+  hrrr:
+    module: hrrr
+    cron: "15 2,8,14,20 * * *"
+    enabled: true
+    options: &cam_options
+      runs: [0, 6, 12, 18]
+      region: { south: 39.5, north: 48.5, west: -78.0, east: -65.0 }
+      res: 0.1
+      step_hours: 1          # hourly to fine_until, then every coarse_step_hours
+      fine_until: 18
+      coarse_step_hours: 3
+      png_res: 0.025         # max-gust layer resolution
+      grid_step: 2
+      colortable: config/colortable_gust_mph.csv   # wind colors from noaa-rrfs
+      points:
+        - {name: Burlington VT, lat: 44.48, lon: -73.21}
+        - {name: Montpelier VT, lat: 44.26, lon: -72.58}
+        - {name: Albany NY, lat: 42.65, lon: -73.75}
+        - {name: Boston MA, lat: 42.36, lon: -71.06}
+        - {name: Portland ME, lat: 43.66, lon: -70.26}
+        - {name: New York NY, lat: 40.71, lon: -74.01}
+
+  # NOAA RRFS v1 3 km (operational since fall 2026), same output as hrrr.
+  # The 00/06/12/18z runs go to 84 h; f084 is posted ~3 h 30 min after the run time.
+  rrfs:
+    module: rrfs
+    cron: "45 3,9,15,21 * * *"
+    enabled: true
+    options: *cam_options
