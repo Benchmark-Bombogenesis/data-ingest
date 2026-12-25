@@ -81,3 +81,19 @@ sources:
       aoi_pad_km: 1.0
       forecast_products: [rfc_5day_max, nwm_analysis]
       sites: [ARLV1, ASFN6, AUSN6, BETN3, BNTV1, BRAN6, BURV1, CENV1, CHAN6, COVV1, CZRN6, EBKV1, ESSV1, FTCN6, GEOV1, HEUN6, HGBN6, HVLN6, JONV1, JVLV1, MDBV1, MONV1, MOOV1, MSPN6, MSSN6, NFFV1, NTYV1, NWCN6, OGSN6, PARN6, PASV1, PBGN6, PIEN6, PLMN3, RKGV1, RUMN3, RYVN6, SCLN6, SWAV1, TOWV1, WATV1, WCLN3, WEHV1, WELV1, WLBN3, WLBN6, WLRV1, WOON3, WRSV1]
+
+  # NOAA National Blend of Models, CONUS 2.5 km, regridded to 0.1° for the map reader.
+  # Uses the 01/07/13/19z runs; files are posted ~1 h 45 min after the run time.
+  # (These runs carry the full field set to 48 h; the 00/06/12/18z runs go to 264 h.)
+  nbm:
+    module: nbm
+    cron: "50 2,8,14,20 * * *"
+    enabled: true
+    options:
+      runs: [1, 7, 13, 19]
+      region: { south: 39.5, north: 48.5, west: -78.0, east: -65.0 }
+      res: 0.1
+      step_hours: 3
+      fine_until: 48
+      coarse_step_hours: 6
+      max_hour: 264
