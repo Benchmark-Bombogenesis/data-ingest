@@ -5,6 +5,7 @@ updated hourly). For each period, grabs the latest file, crops to the bbox,
 and writes to data/<source>/:
 
   qpe_01h.png ... qpe_72h.png   transparent overlays (EPSG:4326, inches)
+  grid_01h.json ... grid_72h.json  the same totals as compact number grids (hundredths of an inch)
   latest.json                   valid times, bounds, legend, max, point values
 
 Options (config/sources.yaml):
@@ -69,12 +70,15 @@ def fetch(ctx):
             inches = _regrid(msg, vals, lats, lons) / MM_PER_IN
             fname = f"qpe_{key}.png"
             ctx.save_bytes(fname, g.png_bytes(g.colorize(inches, STOPS)))
+            # number grid (hundredths of an inch) for map readers that colour the data themselves
+            ctx.save_bytes(f"grid_{key}.json", g.grid_json(inches, lats, lons, 100, int(o.get("grid_step", 2)), "in"))
             valid = msg.validDate
             out["periods"][key] = {
                 "hours": int(hrs),
                 "product": name,
                 "valid": g.iso(valid),
                 "image": fname,
+                "grid": f"grid_{key}.json",
                 "max_in": round(float(np.nanmax(inches)), 2) if np.isfinite(inches).any() else None,
                 "points": g.sample_points(o.get("points"), lats, lons, inches),
             }
