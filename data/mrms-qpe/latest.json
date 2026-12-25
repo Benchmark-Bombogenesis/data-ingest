@@ -1,0 +1,387 @@
+{
+  "bounds": {
+    "east": -66.5,
+    "north": 47.5,
+    "south": 38.5,
+    "west": -80.5
+  },
+  "fetched": "2026-12-25T00:17:00Z",
+  "legend": {
+    "stops": [
+      {
+        "color": "#c8f0c8",
+        "min": 0.01
+      },
+      {
+        "color": "#78c878",
+        "min": 0.1
+      },
+      {
+        "color": "#3c9b3c",
+        "min": 0.25
+      },
+      {
+        "color": "#1e6e1e",
+        "min": 0.5
+      },
+      {
+        "color": "#f0f064",
+        "min": 0.75
+      },
+      {
+        "color": "#f0c832",
+        "min": 1.0
+      },
+      {
+        "color": "#f09632",
+        "min": 1.5
+      },
+      {
+        "color": "#f05a32",
+        "min": 2.0
+      },
+      {
+        "color": "#c8281e",
+        "min": 3.0
+      },
+      {
+        "color": "#a01e64",
+        "min": 4.0
+      },
+      {
+        "color": "#c864c8",
+        "min": 6.0
+      },
+      {
+        "color": "#f0b4f0",
+        "min": 8.0
+      },
+      {
+        "color": "#ffffff",
+        "min": 10.0
+      }
+    ],
+    "units": "in"
+  },
+  "periods": {
+    "01h": {
+      "hours": 1,
+      "image": "qpe_01h.png",
+      "max_in": 0.98,
+      "points": [
+        {
+          "lat": 44.48,
+          "lon": -73.21,
+          "name": "Burlington VT",
+          "value": 0.09
+        },
+        {
+          "lat": 44.26,
+          "lon": -72.58,
+          "name": "Montpelier VT",
+          "value": 0.11
+        },
+        {
+          "lat": 42.65,
+          "lon": -73.75,
+          "name": "Albany NY",
+          "value": 0.0
+        },
+        {
+          "lat": 42.36,
+          "lon": -71.06,
+          "name": "Boston MA",
+          "value": 0.23
+        },
+        {
+          "lat": 43.66,
+          "lon": -70.26,
+          "name": "Portland ME",
+          "value": 0.09
+        },
+        {
+          "lat": 40.71,
+          "lon": -74.01,
+          "name": "New York NY",
+          "value": 0.0
+        }
+      ],
+      "product": "MultiSensor_QPE_01H_Pass2",
+      "valid": "2026-12-24T23:00:00Z"
+    },
+    "03h": {
+      "hours": 3,
+      "image": "qpe_03h.png",
+      "max_in": 2.39,
+      "points": [
+        {
+          "lat": 44.48,
+          "lon": -73.21,
+          "name": "Burlington VT",
+          "value": 0.15
+        },
+        {
+          "lat": 44.26,
+          "lon": -72.58,
+          "name": "Montpelier VT",
+          "value": 0.29
+        },
+        {
+          "lat": 42.65,
+          "lon": -73.75,
+          "name": "Albany NY",
+          "value": 0.13
+        },
+        {
+          "lat": 42.36,
+          "lon": -71.06,
+          "name": "Boston MA",
+          "value": 0.49
+        },
+        {
+          "lat": 43.66,
+          "lon": -70.26,
+          "name": "Portland ME",
+          "value": 0.51
+        },
+        {
+          "lat": 40.71,
+          "lon": -74.01,
+          "name": "New York NY",
+          "value": 0.01
+        }
+      ],
+      "product": "MultiSensor_QPE_03H_Pass2",
+      "valid": "2026-12-24T23:00:00Z"
+    },
+    "06h": {
+      "hours": 6,
+      "image": "qpe_06h.png",
+      "max_in": 2.91,
+      "points": [
+        {
+          "lat": 44.48,
+          "lon": -73.21,
+          "name": "Burlington VT",
+          "value": 0.24
+        },
+        {
+          "lat": 44.26,
+          "lon": -72.58,
+          "name": "Montpelier VT",
+          "value": 0.67
+        },
+        {
+          "lat": 42.65,
+          "lon": -73.75,
+          "name": "Albany NY",
+          "value": 0.3
+        },
+        {
+          "lat": 42.36,
+          "lon": -71.06,
+          "name": "Boston MA",
+          "value": 1.0
+        },
+        {
+          "lat": 43.66,
+          "lon": -70.26,
+          "name": "Portland ME",
+          "value": 1.04
+        },
+        {
+          "lat": 40.71,
+          "lon": -74.01,
+          "name": "New York NY",
+          "value": 0.17
+        }
+      ],
+      "product": "MultiSensor_QPE_06H_Pass2",
+      "valid": "2026-12-24T23:00:00Z"
+    },
+    "12h": {
+      "hours": 12,
+      "image": "qpe_12h.png",
+      "max_in": 4.93,
+      "points": [
+        {
+          "lat": 44.48,
+          "lon": -73.21,
+          "name": "Burlington VT",
+          "value": 0.46
+        },
+        {
+          "lat": 44.26,
+          "lon": -72.58,
+          "name": "Montpelier VT",
+          "value": 0.91
+        },
+        {
+          "lat": 42.65,
+          "lon": -73.75,
+          "name": "Albany NY",
+          "value": 0.72
+        },
+        {
+          "lat": 42.36,
+          "lon": -71.06,
+          "name": "Boston MA",
+          "value": 1.04
+        },
+        {
+          "lat": 43.66,
+          "lon": -70.26,
+          "name": "Portland ME",
+          "value": 1.15
+        },
+        {
+          "lat": 40.71,
+          "lon": -74.01,
+          "name": "New York NY",
+          "value": 1.32
+        }
+      ],
+      "product": "MultiSensor_QPE_12H_Pass2",
+      "valid": "2026-12-24T23:00:00Z"
+    },
+    "24h": {
+      "hours": 24,
+      "image": "qpe_24h.png",
+      "max_in": 6.52,
+      "points": [
+        {
+          "lat": 44.48,
+          "lon": -73.21,
+          "name": "Burlington VT",
+          "value": 0.48
+        },
+        {
+          "lat": 44.26,
+          "lon": -72.58,
+          "name": "Montpelier VT",
+          "value": 1.0
+        },
+        {
+          "lat": 42.65,
+          "lon": -73.75,
+          "name": "Albany NY",
+          "value": 0.96
+        },
+        {
+          "lat": 42.36,
+          "lon": -71.06,
+          "name": "Boston MA",
+          "value": 1.04
+        },
+        {
+          "lat": 43.66,
+          "lon": -70.26,
+          "name": "Portland ME",
+          "value": 1.15
+        },
+        {
+          "lat": 40.71,
+          "lon": -74.01,
+          "name": "New York NY",
+          "value": 2.0
+        }
+      ],
+      "product": "MultiSensor_QPE_24H_Pass2",
+      "valid": "2026-12-24T23:00:00Z"
+    },
+    "48h": {
+      "hours": 48,
+      "image": "qpe_48h.png",
+      "max_in": 6.52,
+      "points": [
+        {
+          "lat": 44.48,
+          "lon": -73.21,
+          "name": "Burlington VT",
+          "value": 0.48
+        },
+        {
+          "lat": 44.26,
+          "lon": -72.58,
+          "name": "Montpelier VT",
+          "value": 1.0
+        },
+        {
+          "lat": 42.65,
+          "lon": -73.75,
+          "name": "Albany NY",
+          "value": 0.96
+        },
+        {
+          "lat": 42.36,
+          "lon": -71.06,
+          "name": "Boston MA",
+          "value": 1.04
+        },
+        {
+          "lat": 43.66,
+          "lon": -70.26,
+          "name": "Portland ME",
+          "value": 1.15
+        },
+        {
+          "lat": 40.71,
+          "lon": -74.01,
+          "name": "New York NY",
+          "value": 2.0
+        }
+      ],
+      "product": "MultiSensor_QPE_48H_Pass2",
+      "valid": "2026-12-24T23:00:00Z"
+    },
+    "72h": {
+      "hours": 72,
+      "image": "qpe_72h.png",
+      "max_in": 6.52,
+      "points": [
+        {
+          "lat": 44.48,
+          "lon": -73.21,
+          "name": "Burlington VT",
+          "value": 0.48
+        },
+        {
+          "lat": 44.26,
+          "lon": -72.58,
+          "name": "Montpelier VT",
+          "value": 1.0
+        },
+        {
+          "lat": 42.65,
+          "lon": -73.75,
+          "name": "Albany NY",
+          "value": 0.96
+        },
+        {
+          "lat": 42.36,
+          "lon": -71.06,
+          "name": "Boston MA",
+          "value": 1.04
+        },
+        {
+          "lat": 43.66,
+          "lon": -70.26,
+          "name": "Portland ME",
+          "value": 1.15
+        },
+        {
+          "lat": 40.71,
+          "lon": -74.01,
+          "name": "New York NY",
+          "value": 2.0
+        }
+      ],
+      "product": "MultiSensor_QPE_72H_Pass2",
+      "valid": "2026-12-24T23:00:00Z"
+    }
+  },
+  "product": "MultiSensor Pass 2",
+  "resolution_deg": 0.02,
+  "source": "NOAA MRMS (mrms.ncep.noaa.gov)",
+  "units": "in"
+}

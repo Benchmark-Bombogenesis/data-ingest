@@ -10,7 +10,8 @@ For the newest complete run it:
   2. decodes them with eccodes and crops to the region in config/sources.yaml,
   3. writes data/<source>/latest.json (see "Output" below).
 
-If latest.json already holds the newest run, it does nothing.
+If a local latest.json already holds the newest run, it does nothing. With R2 on,
+outputs aren't kept locally, so the schedule runs it just after each run is out.
 
 Output (latest.json):
   run, updated, model, attribution
@@ -27,7 +28,6 @@ from __future__ import annotations
 
 import datetime as dt
 import json
-import os
 import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -341,9 +341,8 @@ def fetch(ctx):
         "fields": {k: {"units": u, "scale": sc, "label": lb} for k, (u, sc, lb) in OUT_FIELDS.items()},
         "steps": steps,
     }
-    # compact JSON: this file is replaced every run, so keep it small for git history
-    tmp_path = latest.with_suffix(".part")
-    tmp_path.write_text(json.dumps(out, separators=(",", ":")) + "\n")
-    os.replace(tmp_path, latest)
-    print(f"  wrote {latest.name}: {grid['ny']}x{grid['nx']} grid, {len(steps)} hours, "
-          f"{latest.stat().st_size / 1e3:.0f} KB")
+    # compact JSON, written through the runner so it is stamped for retention and,
+    # when R2 is set up, uploaded there
+    path = ctx.save_bytes("latest.json", (json.dumps(out, separators=(",", ":")) + "\n").encode())
+    print(f"  wrote {path.name}: {grid['ny']}x{grid['nx']} grid, {len(steps)} hours, "
+          f"{path.stat().st_size / 1e3:.0f} KB")
