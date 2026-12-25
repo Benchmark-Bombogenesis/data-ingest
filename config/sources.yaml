@@ -66,3 +66,15 @@ sources:
         - {name: Boston MA, lat: 42.36, lon: -71.06}
         - {name: Portland ME, lat: 43.66, lon: -70.26}
         - {name: New York NY, lat: 40.71, lon: -74.01}
+
+  # River flood inundation (NOAA OWP FIM + NWPS gauges), data only, for the map reader.
+  # Sites: every CatFIM-mapped gauge in the NWS Burlington area (from flood-inundation-mapping).
+  flood-fim:
+    module: flood_fim
+    cron: "40 */3 * * *"     # every 3 hours; forecasts update hourly to a few times a day
+    enabled: true
+    options:
+      simplify_m: 5          # polygon detail (m)
+      aoi_pad_km: 1.0
+      forecast_products: [rfc_5day_max, nwm_analysis]
+      sites: [ASFN6, AUSN6, BRAN6, CARV1, CENV1, CHAN6, COVV1, CZRN6, EBKV1, ESSV1, GEOV1, HEUN6, HVLN6, JONV1, MDBV1, MONV1, MOOV1, NFFV1, NTYV1, NWCN6, PARN6, PASV1, PBGN6, PIEN6, RYVN6, SCLN6, SWAV1, WEHV1, WLBN6, WLRV1]
