@@ -9,6 +9,131 @@
   ],
   "features": [
     {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -71.89,
+              44.64
+            ],
+            [
+              -71.97,
+              44.51
+            ],
+            [
+              -71.99,
+              44.41
+            ],
+            [
+              -72.03,
+              44.42
+            ],
+            [
+              -72.02,
+              44.54
+            ],
+            [
+              -71.96,
+              44.6
+            ],
+            [
+              -71.92,
+              44.68
+            ],
+            [
+              -71.89,
+              44.67
+            ],
+            [
+              -71.91,
+              44.65
+            ],
+            [
+              -71.89,
+              44.64
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e8d2e7af8b24b34b6c44f716755450d870dff13e.001.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e8d2e7af8b24b34b6c44f716755450d870dff13e.001.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/county/VTC005"
+        ],
+        "areaDesc": "Caledonia, VT",
+        "category": "Met",
+        "certainty": "Likely",
+        "code": "IPAWSv1.0",
+        "description": "* WHAT...Flooding caused by excessive rainfall is expected.\n\n* WHERE...East Central Caledonia County in northeastern Vermont...\n\n* WHEN...Until 630 AM EST.\n\n* IMPACTS...Flooding of rivers, creeks, streams, and other low-lying\nand flood-prone locations is imminent or occurring.\n\n* ADDITIONAL DETAILS...\n- At 335 AM EST, Doppler radar and automated rain gauges indicated\nheavy rain. Flooding is ongoing or expected to begin shortly in\nthe warned area. Between 1.5 and 2.5 inches of rain have fallen.\n- Additional rainfall amounts of 0.25 to 0.5 inches are possible in\nthe warned area. Water may approach low lying areas of Route 5,\n114, 122, and Stevens Loop Road north of Lyndonville.\n- Some locations that will experience flooding include...\nLyndon, St. Johnsbury, Lyndonville Village, Burke, Lyndon Center,\nEast Burke, Burke Hollow and St. Johnsbury Center.\n- http://www.weather.gov/safety/flood",
+        "effective": "2026-12-25T03:40:00-05:00",
+        "ends": "2026-12-25T06:30:00-05:00",
+        "event": "Flood Warning",
+        "eventCode": {
+          "NationalWeatherService": [
+            "FAW"
+          ],
+          "SAME": [
+            "FLW"
+          ]
+        },
+        "expires": "2026-12-25T06:30:00-05:00",
+        "geocode": {
+          "SAME": [
+            "050005"
+          ],
+          "UGC": [
+            "VTC005"
+          ]
+        },
+        "headline": "Flood Warning issued December 25 at 3:40AM EST until December 25 at 6:30AM EST by NWS Burlington VT",
+        "id": "urn:oid:2.49.0.1.840.0.e8d2e7af8b24b34b6c44f716755450d870dff13e.001.1",
+        "instruction": "Turn around, don't drown when encountering flooded roads. Most flood\ndeaths occur in vehicles.",
+        "language": "en-US",
+        "messageType": "Alert",
+        "note": null,
+        "onset": "2026-12-25T03:40:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "FLWBTV"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "EAS-ORG": [
+            "WXR"
+          ],
+          "NWSheadline": [
+            "FLOOD WARNING IN EFFECT UNTIL 630 AM EST THIS MORNING"
+          ],
+          "VTEC": [
+            "/O.NEW.KBTV.FA.W.0013.261225T0840Z-261225T1130Z/"
+          ],
+          "WMOidentifier": [
+            "WGUS41 KBTV 250840"
+          ],
+          "eventEndingTime": [
+            "2026-12-25T06:30:00-05:00"
+          ]
+        },
+        "references": [],
+        "response": "Avoid",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Burlington VT",
+        "sent": "2026-12-25T03:40:00-05:00",
+        "severity": "Severe",
+        "status": "Actual",
+        "urgency": "Expected",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
       "geometry": null,
       "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ac03e52c9dc3699810090e4d1233c970bc9ef23f.001.1",
       "properties": {
@@ -500,177 +625,9 @@
         "web": "http://www.weather.gov"
       },
       "type": "Feature"
-    },
-    {
-      "geometry": null,
-      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fd1f8cd9e7ed4d304cb3562c3b6b168b78650412.001.1",
-      "properties": {
-        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fd1f8cd9e7ed4d304cb3562c3b6b168b78650412.001.1",
-        "@type": "wx:Alert",
-        "affectedZones": [
-          "https://api.weather.gov/zones/forecast/CTZ001",
-          "https://api.weather.gov/zones/forecast/CTZ013",
-          "https://api.weather.gov/zones/forecast/MAZ001",
-          "https://api.weather.gov/zones/forecast/MAZ025",
-          "https://api.weather.gov/zones/forecast/NYZ033",
-          "https://api.weather.gov/zones/forecast/NYZ039",
-          "https://api.weather.gov/zones/forecast/NYZ040",
-          "https://api.weather.gov/zones/forecast/NYZ041",
-          "https://api.weather.gov/zones/forecast/NYZ042",
-          "https://api.weather.gov/zones/forecast/NYZ043",
-          "https://api.weather.gov/zones/forecast/NYZ047",
-          "https://api.weather.gov/zones/forecast/NYZ048",
-          "https://api.weather.gov/zones/forecast/NYZ049",
-          "https://api.weather.gov/zones/forecast/NYZ050",
-          "https://api.weather.gov/zones/forecast/NYZ051",
-          "https://api.weather.gov/zones/forecast/NYZ052",
-          "https://api.weather.gov/zones/forecast/NYZ053",
-          "https://api.weather.gov/zones/forecast/NYZ054",
-          "https://api.weather.gov/zones/forecast/NYZ058",
-          "https://api.weather.gov/zones/forecast/NYZ059",
-          "https://api.weather.gov/zones/forecast/NYZ060",
-          "https://api.weather.gov/zones/forecast/NYZ061",
-          "https://api.weather.gov/zones/forecast/NYZ063",
-          "https://api.weather.gov/zones/forecast/NYZ064",
-          "https://api.weather.gov/zones/forecast/NYZ065",
-          "https://api.weather.gov/zones/forecast/NYZ066",
-          "https://api.weather.gov/zones/forecast/NYZ082",
-          "https://api.weather.gov/zones/forecast/NYZ083",
-          "https://api.weather.gov/zones/forecast/NYZ084",
-          "https://api.weather.gov/zones/forecast/VTZ013",
-          "https://api.weather.gov/zones/forecast/VTZ014",
-          "https://api.weather.gov/zones/forecast/VTZ015"
-        ],
-        "areaDesc": "Northern Litchfield; Southern Litchfield; Northern Berkshire; Southern Berkshire; Hamilton; Southern Fulton; Montgomery; Northern Saratoga; Northern Warren; Northern Washington; Schoharie; Western Schenectady; Eastern Schenectady; Southern Saratoga; Western Albany; Eastern Albany; Western Rensselaer; Eastern Rensselaer; Western Greene; Eastern Greene; Western Columbia; Eastern Columbia; Western Ulster; Eastern Ulster; Western Dutchess; Eastern Dutchess; Northern Fulton; Southeast Warren; Southern Washington; Bennington; Western Windham; Eastern Windham",
-        "category": "Met",
-        "certainty": "Possible",
-        "code": "IPAWSv1.0",
-        "description": "* WHAT...Flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...Portions of northwestern Connecticut, including the\nfollowing areas, Northern Litchfield and Southern Litchfield,\nwestern Massachusetts, including the following areas, Northern\nBerkshire and Southern Berkshire, New York, including the following\nareas, Eastern Albany, Eastern Columbia, Eastern Dutchess, Eastern\nGreene, Eastern Rensselaer, Eastern Schenectady, Eastern Ulster,\nHamilton, Montgomery, Northern Fulton, Northern Saratoga, Northern\nWarren, Northern Washington, Schoharie, Southeast Warren, Southern\nFulton, Southern Saratoga, Southern Washington, Western Albany,\nWestern Columbia, Western Dutchess, Western Greene, Western\nRensselaer, Western Schenectady and Western Ulster, and southern\nVermont, including the following areas, Bennington, Eastern Windham\nand Western Windham.\n\n* WHEN...Through Friday evening.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nFlooding may occur in poor drainage and urban areas.\n\n* ADDITIONAL DETAILS...\n- A strong storm system will continue to bring significant rainfall\nacross eastern New York and western New England into tonight with\nadditional rainfall amounts in the watch area will rage from a\nhalf an inch to an inch and a half with widespread total rainfall\namounts of 1-3 inches. In the eastern Catskills, higher terrain\nareas could see rainfall amount totals of 4-7 inches. Rainfall\nrates could briefly reach 0.25 to 0.5 inches per hour late this\nafternoon into early tonight.\n- http://www.weather.gov/safety/flood",
-        "effective": "2026-12-24T13:18:00-05:00",
-        "ends": "2026-12-25T19:00:00-05:00",
-        "event": "Flood Watch",
-        "eventCode": {
-          "NationalWeatherService": [
-            "FAA"
-          ],
-          "SAME": [
-            "FFA"
-          ]
-        },
-        "expires": "2026-12-25T04:15:00-05:00",
-        "geocode": {
-          "SAME": [
-            "009005",
-            "025003",
-            "036041",
-            "036035",
-            "036057",
-            "036091",
-            "036113",
-            "036115",
-            "036095",
-            "036093",
-            "036001",
-            "036083",
-            "036039",
-            "036021",
-            "036111",
-            "036027",
-            "050003",
-            "050025"
-          ],
-          "UGC": [
-            "CTZ001",
-            "CTZ013",
-            "MAZ001",
-            "MAZ025",
-            "NYZ033",
-            "NYZ039",
-            "NYZ040",
-            "NYZ041",
-            "NYZ042",
-            "NYZ043",
-            "NYZ047",
-            "NYZ048",
-            "NYZ049",
-            "NYZ050",
-            "NYZ051",
-            "NYZ052",
-            "NYZ053",
-            "NYZ054",
-            "NYZ058",
-            "NYZ059",
-            "NYZ060",
-            "NYZ061",
-            "NYZ063",
-            "NYZ064",
-            "NYZ065",
-            "NYZ066",
-            "NYZ082",
-            "NYZ083",
-            "NYZ084",
-            "VTZ013",
-            "VTZ014",
-            "VTZ015"
-          ]
-        },
-        "headline": "Flood Watch issued December 24 at 1:18PM EST until December 25 at 7:00PM EST by NWS Albany NY",
-        "id": "urn:oid:2.49.0.1.840.0.fd1f8cd9e7ed4d304cb3562c3b6b168b78650412.001.1",
-        "instruction": "You should monitor later forecasts and be alert for possible Flood\nWarnings. Those living in areas prone to flooding should be prepared\nto take action should flooding develop.",
-        "language": "en-US",
-        "messageType": "Update",
-        "note": null,
-        "onset": "2026-12-24T13:18:00-05:00",
-        "parameters": {
-          "AWIPSidentifier": [
-            "FFAALY"
-          ],
-          "BLOCKCHANNEL": [
-            "EAS",
-            "NWEM",
-            "CMAS"
-          ],
-          "EAS-ORG": [
-            "WXR"
-          ],
-          "NWSheadline": [
-            "FLOOD WATCH REMAINS IN EFFECT THROUGH FRIDAY EVENING"
-          ],
-          "VTEC": [
-            "/O.CON.KALY.FA.A.0007.000000T0000Z-261226T0000Z/"
-          ],
-          "WMOidentifier": [
-            "WGUS61 KALY 241818"
-          ],
-          "eventEndingTime": [
-            "2026-12-25T19:00:00-05:00"
-          ],
-          "expiredReferences": [
-            "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.afedfcced8669682c6826a7fbfc538d708800be9.001.1,2026-12-23T12:44:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.79012fe2e15481720a42fdeb612f7d6b01b84f38.001.1,2026-12-23T00:36:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e1ce66ed3df304692c3c3496e3c5f46a5b48b65b.002.1,2026-12-22T12:10:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e1ce66ed3df304692c3c3496e3c5f46a5b48b65b.001.1,2026-12-22T12:10:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.de42ea5008acfaf28abd4ff985b85b7b88f553d9.001.1,2026-12-22T00:00:00-05:00"
-          ]
-        },
-        "references": [
-          {
-            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e787956ffc6fa2e42b48297fcfff123162f9fb05.001.1",
-            "identifier": "urn:oid:2.49.0.1.840.0.e787956ffc6fa2e42b48297fcfff123162f9fb05.001.1",
-            "sender": "w-nws.webmaster@noaa.gov",
-            "sent": "2026-12-24T01:34:00-05:00"
-          }
-        ],
-        "response": "Prepare",
-        "scope": "Public",
-        "sender": "w-nws.webmaster@noaa.gov",
-        "senderName": "NWS Albany NY",
-        "sent": "2026-12-24T13:18:00-05:00",
-        "severity": "Severe",
-        "status": "Actual",
-        "urgency": "Future",
-        "web": "http://www.weather.gov"
-      },
-      "type": "Feature"
     }
   ],
   "title": "Current watches, warnings, and advisories for Vermont",
   "type": "FeatureCollection",
-  "updated": "2026-12-25T08:05:51+00:00"
+  "updated": "2026-12-25T09:08:10+00:00"
 }
