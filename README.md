@@ -17,6 +17,7 @@ Scheduled data ingest for Benchmark Bombogenesis. Each source has its own schedu
 | `nws-alerts-vt` | hourly | `latest.json` (active NWS alerts, VT) |
 | `mrms-qpe` | hourly at :10 | `qpe_01h.png` … `qpe_72h.png` + `latest.json`: MRMS multi-sensor accumulated precip for 1, 3, 6, 12, 24, 48 and 72 h |
 | `rtma` | hourly at :55 | `temp.png`, `dewpoint.png`, `wind.png`, `gust.png`, `pressure.png`, `visibility.png` + `latest.json`: RTMA 2.5 km surface analysis |
+| `flood-fim` | every 3 h at :40 | `latest.json` (every river gauge: flood stages, observed stage, RFC crest, category) + `<LID>.json` (that gauge's flood extents as compact polygons) |
 | `ecmwf-aifs` | 01:30, 07:30, 13:30, 19:30 | `latest.json`: newest ECMWF AIFS Single 0.25° run as a compact data grid (see below) |
 
 **Number grids.** `rtma` and `mrms-qpe` also write `grid_<field>.json` / `grid_<period>.json` next to each PNG (named in `latest.json` as `grid`): the same data as compact integers, averaged to `grid_step` x `res` degrees (default 2, about 5 km for RTMA and 4 km for MRMS), so map readers like bombogenesis can colour it themselves and read values anywhere.
