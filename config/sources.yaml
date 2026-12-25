@@ -98,6 +98,32 @@ sources:
       coarse_step_hours: 6
       max_hour: 264
 
+  # NBM snowfall percentiles (1-99th) and exceedance probabilities (0.1" to 48") for every
+  # 1, 6, 24, 48 and 72 h window of the 01/07/13/19z runs (to f125), regridded to 0.1°.
+  # One file per window plus a latest.json catalog; colours from config/color-tables.json.
+  nbm-snow:
+    module: nbm_snow
+    cron: "5 3,9,15,21 * * *"   # ~2 h after the run, once f125 is posted
+    enabled: true
+    options:
+      runs: [1, 7, 13, 19]
+      region: { south: 39.5, north: 48.5, west: -78.0, east: -65.0 }
+      res: 0.1
+      durations: [1, 6, 24, 48, 72]
+      max_hour: 125
+
+  # WPC probabilistic snowfall (Probabilistic Precipitation Portal): percentiles (5-95th) and
+  # probabilities (>= 0.1" to 18") for every 6, 12, 24, 36, 48, 66 and 72 h window of the
+  # newest complete issue of each duration. WPC updates hourly; issues land ~10 min after the hour.
+  wpc-snow:
+    module: wpc_snow
+    cron: "25 */3 * * *"     # every 3 hours
+    enabled: true
+    options:
+      region: { south: 39.5, north: 48.5, west: -78.0, east: -65.0 }
+      res: 0.1
+      durations: [6, 12, 24, 36, 48, 66, 72]
+
   # NOAA HRRR 3 km, regridded to 0.1° for the map reader, plus a run max-gust layer
   # (gust_max.png / grid_gust_max.json, colored with config/colortable_gust_mph.csv).
   # The 00/06/12/18z runs go to 48 h; f48 is posted ~2 h after the run time.
