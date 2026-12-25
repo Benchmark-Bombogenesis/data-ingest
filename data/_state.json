@@ -1,6 +1,6 @@
 {
   "_files": {
-    "ecmwf-aifs/latest.json": "2026-12-25T00:51:00+00:00",
+    "ecmwf-aifs/latest.json": "2026-12-25T07:38:00+00:00",
     "flood-fim/ARLV1.json": "2026-12-25T06:53:00+00:00",
     "flood-fim/ASFN6.json": "2026-12-25T06:53:00+00:00",
     "flood-fim/AUSN6.json": "2026-12-25T06:53:00+00:00",
@@ -90,7 +90,7 @@
     "rtma/wind.png": "2026-12-25T07:08:00+00:00"
   },
   "ecmwf-aifs": {
-    "last_success": "2026-12-25T02:50:00+00:00"
+    "last_success": "2026-12-25T07:38:00+00:00"
   },
   "flood-fim": {
     "last_success": "2026-12-25T06:53:00+00:00"
