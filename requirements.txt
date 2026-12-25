@@ -3,3 +3,7 @@ PyYAML>=6.0
 requests>=2.31
 numpy>=1.26
 eccodes>=2.38
+pygrib>=2.1.5
+pyproj>=3.6
+Pillow>=10.0
+boto3>=1.34

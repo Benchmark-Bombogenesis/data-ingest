@@ -7,7 +7,46 @@ Scheduled data ingest for Benchmark Bombogenesis. Each source has its own schedu
 - `config/sources.yaml` lists every source and its cron schedule (UTC).
 - A GitHub Actions workflow wakes every 15 minutes, runs any source whose scheduled time has passed since its last successful run, and commits the results to `data/<source>/`.
 - Because it compares against the last success rather than the current minute, a late or skipped Actions run catches up on the next wake-up instead of missing the slot.
-- `data/_state.json` records the last success and last error for each source.
+- `data/_state.json` records the last success and last error for each source, and when each output file was written.
+- Every run deletes output files written more than `retention_hours` ago (default 24), so a source that stops updating never serves stale data.
+
+## Sources
+
+| Source | Schedule (UTC) | Output in `data/<source>/` |
+|---|---|---|
+| `nws-alerts-vt` | hourly | `latest.json` (active NWS alerts, VT) |
+| `mrms-qpe` | hourly at :10 | `qpe_01h.png` … `qpe_72h.png` + `latest.json`: MRMS multi-sensor accumulated precip for 1, 3, 6, 12, 24, 48 and 72 h |
+| `rtma` | hourly at :55 | `temp.png`, `dewpoint.png`, `wind.png`, `gust.png`, `pressure.png`, `visibility.png` + `latest.json`: RTMA 2.5 km surface analysis |
+| `ecmwf-aifs` | 01:30, 07:30, 13:30, 19:30 | `latest.json`: newest ECMWF AIFS Single 0.25° run as a compact data grid (see below) |
+
+**Model grids (`ecmwf-aifs`).** Model sources are data only, with no images. They download just the fields they need with HTTP byte ranges, crop to the region in `config/sources.yaml`, and save one compact JSON grid per run that the bombogenesis map reader draws. Each value is stored as an integer; divide by the field's `scale` to get real units. Grids run row by row from the north edge, west to east. ECMWF data is CC BY 4.0: graphics must credit ECMWF.
+
+The gridded sources crop to a bbox (default: Northeast US) and write
+transparent north-up PNGs in plain lat/lon. Each `latest.json` gives the
+image `bounds`, valid time, a color `legend`, min/max and values at the
+configured `points`, so a web map can drop the PNG in as an image overlay:
+
+```js
+const m = await (await fetch(BASE + "/data/mrms-qpe/latest.json")).json();
+const b = m.bounds, p = m.periods["24h"];
+L.imageOverlay(BASE + "/data/mrms-qpe/" + p.image,
+  [[b.south, b.west], [b.north, b.east]], {opacity: 0.8}).addTo(map);
+```
+
+(`BASE` is the R2 public URL with `/data` dropped from the paths above, or `https://raw.githubusercontent.com/Benchmark-Bombogenesis/data-ingest/main` without R2.)
+
+## Publishing to Cloudflare R2
+
+When the R2 settings below exist, every output file is uploaded to R2
+(key `<source>/<file>`, e.g. `mrms-qpe/latest.json`) and **not** committed;
+git only keeps `data/_state.json`. Without them, files are committed as before.
+
+- Repository secrets: `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`
+- Repository variable: `R2_BUCKET`
+- On the bucket: a lifecycle rule deleting objects after 1 day. Files are
+  overwritten each hour, so only a source that stops updating gets deleted.
+- Public access via a custom domain (or the r2.dev URL for testing) and a
+  CORS rule allowing GET from the portal's origin.
 
 ## Add a source
 
@@ -36,15 +75,5 @@ On GitHub: Actions → ingest → Run workflow, optionally with source names.
 
 - This repo is **public**. Put API keys in repository secrets and read them from environment variables in the workflow. Never commit them.
 - Committed output suits small files such as JSON and CSV. Large model output like GRIB should go to external storage, with only an index committed here.
+- A weekly `clean-history` workflow (Sunday 07:23 UTC, or run it by hand) strips old copies of `data/` from git history and force-pushes `main`, keeping code history. This keeps the repo from growing and means deleted data really is gone. After it runs, re-clone or `git fetch && git reset --hard origin/main` any local copy.
 - GitHub pauses scheduled workflows in public repos after 60 days without repository activity. The data commits count as activity.
-
-## Sources
-
-| Source | Output | Schedule |
-|---|---|---|
-| `nws-alerts-vt` | `data/nws-alerts-vt/latest.json` | hourly |
-| `ecmwf-aifs` | `data/ecmwf-aifs/latest.json` | checks hourly, downloads only when a new run is out |
-
-Model sources are data only: no images or KMZ. They download the fields they need with HTTP byte ranges, crop to the region in `config/sources.yaml`, and save one compact JSON grid per model that the bombogenesis map reader draws. Each value is stored as an integer; divide by the field's `scale` to get real units. Grids run row by row from the north edge, west to east.
-
-ECMWF data is CC BY 4.0: graphics must credit ECMWF.
