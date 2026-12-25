@@ -2,7 +2,10 @@ name: ingest
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # wake up; config/sources.yaml decides what runs
+    # The main clock is the ingest-trigger Cloudflare Worker (in bombogenesis), which starts
+    # this workflow every 15 minutes; GitHub's own schedule skips most runs. This one is a
+    # backup in case the Worker stops. config/sources.yaml decides what runs.
+    - cron: "41 */2 * * *"
   workflow_dispatch:
     inputs:
       sources:
