@@ -21,7 +21,7 @@ Scheduled data ingest for Benchmark Bombogenesis. Each source has its own schedu
 | `ecmwf-aifs` | 01:30, 07:30, 13:30, 19:30 | `latest.json`: newest ECMWF AIFS Single 0.25° run as a compact data grid (see below) |
 | `nbm` | 02:50, 08:50, 14:50, 20:50 | `latest.json`: newest NBM 2.5 km run (01/07/13/19z) as a compact data grid |
 | `nbm-snow` | 03:05, 09:05, 15:05, 21:05 | `latest.json` + `snow_<DD>h_f<EEE>.json`: every NBM snowfall percentile and probability, for every 1, 6, 24, 48 and 72 h window of the newest 01/07/13/19z run (see below) |
-| `wpc-snow` | every 3 h at :25 | Same layout, for every WPC snowfall percentile and probability (6, 12, 24, 36, 48, 66 and 72 h windows) |
+| `wpc-snow` | hourly at :25 | Same layout, for every WPC snowfall percentile and probability (6, 12, 24, 36, 48, 66 and 72 h windows) of the 00/06/12/18z issues |
 | `hrrr` | 02:15, 08:15, 14:15, 20:15 | `latest.json`: newest HRRR 3 km 00/06/12/18z run to 48 h as a compact data grid, plus the max-gust layer (see below) |
 | `rrfs` | 03:45, 09:45, 15:45, 21:45 | Same as `hrrr`, for the newest RRFS v1 3 km 00/06/12/18z run to 84 h |
 
@@ -38,7 +38,7 @@ Scheduled data ingest for Benchmark Bombogenesis. Each source has its own schedu
 | NBM (01/07/13/19z core files, to f125) | 1 h (to f048), 6, 24, 48, 72 h | 1, 5, 10, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 95, 99 | 0.1" to 48" (8-11 per window) |
 | WPC ([Probabilistic Precipitation Portal](https://ftp-wpc.ncep.noaa.gov/prob_precip_portal/co/)) | 6, 12, 24, 36, 48, 66, 72 h | 5, 10, 25, 50, 75, 90, 95 | 0.1, 1, 2, 4, 6, 8, 12, 18" |
 
-WPC publishes each duration separately and updates hourly, so each duration uses its newest complete issue. Each window carries its own `run`, and `latest.json` has them all under `issues`. NBM windows end an hour before the synoptic time (f023, f047 ...), so an NBM window can start at hour -1.
+WPC updates hourly, but only the 00/06/12/18z issues are used. Durations are published separately (72 h only at 00/12z, 66 h only at 06/18z), so each duration uses its newest complete synoptic issue. The portal lists only the 4 newest folders per duration, so `wpc-snow` checks hourly, downloads only durations with a new issue, and keeps the saved windows of a duration whose synoptic folder is no longer listed. Each window carries its own `run`, and `latest.json` has them all under `issues`. NBM windows end an hour before the synoptic time (f023, f047 ...), so an NBM window can start at hour -1.
 
 **Colour tables.** `config/color-tables.json` is a copy of `dist/color-tables.json` from the [color-tables](https://github.com/Benchmark-Bombogenesis/color-tables) repo. That repo is private, so the scheduled workflow can't install the package. The snowfall sources take their `legends` from it: `wpc_snow_in` for percentiles (amounts) and `nbm_snow_probability_pct` for probabilities. After changing a table in color-tables, run `python tools/update_color_tables.py` (from a checkout beside this one, or `--github` with the gh CLI) and commit the copy.
 

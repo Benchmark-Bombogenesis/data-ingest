@@ -2,7 +2,8 @@
 
 Source: the WPC Probabilistic Precipitation Portal, CONUS
 (https://ftp-wpc.ncep.noaa.gov/prob_precip_portal/co/), the same files the noaa-wpc KMZ
-script reads. WPC updates it every hour. Each folder ppp_co_<DD>hr_<YYYYMMDDHH>/ holds one
+script reads. WPC updates it every hour, but only the synoptic 00/06/12/18z issues are used
+(option `issue_hours`). Each folder ppp_co_<DD>hr_<YYYYMMDDHH>/ holds one
 issue's DD-hour windows (6, 12, 24, 36, 48, 66 and 72 h, ending at 00/06/12/18Z), one
 GRIB2 file per field and window. The snowfall files are:
 
@@ -10,9 +11,14 @@ GRIB2 file per field and window. The snowfall files are:
   ndfd_co_pw<DD>ige<T>_<issue>f<EEE>.grib2     probability of >= T inches
                                                (0.1, 1, 2, 4, 6, 8, 12, 18)
 
-For each duration in `durations` the newest complete folder is used (durations are
-published separately, so their issue times can differ by an hour or two; each window
-records its own `run`). Every snowfall file in it is downloaded, resampled from the NDFD
+For each duration in `durations` the newest complete synoptic folder is used. Durations
+are published separately: 72 h windows come only with the 00/12z issues and 66 h only
+with 06/18z, and the portal lists just the 4 newest folders of each duration, so a
+synoptic folder drops off a few hours after it appears. The source therefore runs
+hourly, downloads only durations whose issue changed, and keeps the windows it saved
+before for a duration with no synoptic folder listed (with R2 on there are no local
+copies to keep, so such a duration is left out until its next issue). Each window
+records its own `run`. Every snowfall file is downloaded, resampled from the NDFD
 Lambert grid to a plain lat/lon grid over `region`, and written in the layout described
 in _snow.py:
 
@@ -25,7 +31,7 @@ Options:
   region        {south, north, west, east}
   res           output grid spacing in degrees
   durations     window lengths in hours (any of 6, 12, 24, 36, 48, 66, 72)
-  issue_hours   issue hours (UTC) to accept; default every hour
+  issue_hours   issue hours (UTC) to accept; default 0, 6, 12, 18
   lookback      how many folders per duration to walk back looking for a complete one
 """
 
@@ -48,7 +54,7 @@ DEFAULTS = {
     "region": {"south": 39.5, "north": 48.5, "west": -78.0, "east": -65.0},
     "res": 0.1,
     "durations": [6, 12, 24, 36, 48, 66, 72],
-    "issue_hours": list(range(24)),
+    "issue_hours": [0, 6, 12, 18],
     "lookback": 4,
     "connections": 8,
 }
@@ -158,29 +164,41 @@ def fetch(ctx):
         if m:
             folders.append((int(m.group(1)), m.group(2)))
 
-    chosen = {}
-    for hours in durations:
-        p = pick(hours, folders, issue_hours, int(o["lookback"]))
-        if p is None:
-            print(f"  {hours} h: no complete issue found")
-            continue
-        chosen[hours] = p
-    if not chosen:
-        raise RuntimeError("no complete WPC snowfall issue for any duration")
-    issues = {h: _snow.iso(p[0]) for h, p in chosen.items()}
-    print("  issues: " + ", ".join(f"{h} h {t}" for h, t in issues.items()))
-
+    old = {}
     latest = ctx.out_dir / "latest.json"
     if latest.exists():
         try:
-            if json.loads(latest.read_text()).get("issues") == {str(h): t for h, t in issues.items()}:
-                print("  these issues are already saved - nothing to do")
-                return
+            old = json.loads(latest.read_text())
         except ValueError:
             pass
+    old_issues = old.get("issues") or {}
+
+    # per duration: download its newest synoptic issue, or keep what was saved before when
+    # that issue is already saved or no synoptic folder of that duration is listed any more
+    fresh, kept, issues = {}, [], {}
+    for hours in durations:
+        p = pick(hours, folders, issue_hours, int(o["lookback"]))
+        prev = [w for w in old.get("windows", []) if w["hours"] == hours]
+        have = bool(prev) and str(hours) in old_issues and all((ctx.out_dir / w["file"]).exists() for w in prev)
+        if p is not None and not (have and old_issues[str(hours)] == _snow.iso(p[0])):
+            fresh[hours] = p
+            issues[hours] = _snow.iso(p[0])
+        elif have:
+            kept += prev
+            issues[hours] = old_issues[str(hours)]
+            if p is None:
+                print(f"  {hours} h: no synoptic issue listed; keeping {issues[hours]}")
+        else:
+            print(f"  {hours} h: no complete synoptic issue found")
+    if not issues:
+        raise RuntimeError(f"no complete WPC snowfall issue at {sorted(issue_hours)}z for any duration")
+    print("  issues: " + ", ".join(f"{h} h {t}" + ("" if h in fresh else " (saved)") for h, t in issues.items()))
+    if not fresh:
+        print("  nothing new - already saved")
+        return
 
     jobs = []
-    for hours, (issue, url, wins) in chosen.items():
+    for hours, (issue, url, wins) in fresh.items():
         for end, files in wins.items():
             for (kind, val), name in files.items():
                 jobs.append(((hours, end, kind, val), url + name))
@@ -214,13 +232,13 @@ def fetch(ctx):
     grid = _snow.grid_meta(lats, lons, res)
     model = "NOAA/NWS Weather Prediction Center probabilistic snowfall (PWPF) 2.5 km"
     attribution = "NOAA/NWS Weather Prediction Center"
-    catalog = []
+    catalog = list(kept)
     for (hours, end), w in sorted(windows.items()):
-        issue = chosen[hours][0]
+        issue = fresh[hours][0]
         head = _snow.header(model, attribution, issue, grid)
         catalog.append(_snow.write_window(ctx, head, issue, end - hours, end, w["pct"], w["prob"],
                                           exceed="at least"))
-    newest = max(p[0] for p in chosen.values())
+    newest = dt.datetime.strptime(max(issues.values()), "%Y-%m-%dT%H:%MZ")
     head = _snow.header(model, attribution, newest, grid, issues={str(h): t for h, t in issues.items()})
     path = _snow.write_catalog(ctx, head, catalog)
     total = sum((ctx.out_dir / c["file"]).stat().st_size for c in catalog if (ctx.out_dir / c["file"]).exists())
