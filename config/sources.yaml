@@ -19,6 +19,16 @@ sources:
     options:
       area: VT
 
+  ecmwf-aifs:
+    module: ecmwf_aifs
+    cron: "30 1,7,13,19 * * *"   # ~7.5 h after each 00/06/12/18Z run, when it's fully published
+    enabled: true
+    options:
+      region: { south: 39.5, north: 48.5, west: -78.0, east: -65.0 }   # New England, eastern NY, southern Quebec
+      first_hour: 6
+      max_hour: 144
+      step_hours: 6
+
   # MRMS multi-sensor QPE: accumulated precip over 1–72 h, Northeast US.
   # Pass 2 files land ~55 min after the hour, so run at :10 for the latest.
   mrms-qpe:
