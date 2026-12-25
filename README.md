@@ -29,7 +29,7 @@ Scheduled data ingest for Benchmark Bombogenesis. Each source has its own schedu
 
 **Max gust (`hrrr`, `rrfs`).** HRRR and RRFS only carry an instantaneous surface gust each hour, so every hourly file is read and the highest value so far is kept. Each step's `gust_max` field is the max gust from hour 1 up to that step, so the last step covers the whole run. The whole-run max is also written as its own layer: `gust_max.png` (0.025°, transparent, north-up lat/lon) and `grid_gust_max.json`, described under `gust_max` in `latest.json` (bounds, period, legend, max, values at `points`). Steps are hourly to 18 h, then every 3 h.
 
-**Wind colors.** `gust_max.png` and the `legend` on the `wind10`, `gust10` and `gust_max` fields use the noaa-rrfs gust color table, `config/colortable_gust_mph.csv` (`from_mph,to_mph,red,green,blue,alpha`; values over 100 mph use the top bin).
+**Wind colors.** The `rtma` `wind.png` and `gust.png`, `gust_max.png`, and the `legend` on the `wind10`, `gust10` and `gust_max` fields use the noaa-rrfs gust color table, `config/colortable_gust_mph.csv` (`from_mph,to_mph,red,green,blue,alpha`; values over 100 mph use the top bin).
 
 The gridded sources crop to a bbox (default: Northeast US) and write
 transparent north-up PNGs in plain lat/lon. Each `latest.json` gives the

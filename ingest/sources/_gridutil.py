@@ -5,6 +5,7 @@ lat/lon (EPSG:4326, ready for Leaflet/MapLibre image overlays) plus JSON
 metadata and point values. Raw GRIB never gets committed.
 """
 
+import csv
 import gzip
 import io
 import json
@@ -124,3 +125,27 @@ def grid_json(field, lats, lons, scale, step=2, units=""):
 
 def legend(stops, units):
     return {"units": units, "stops": [{"min": t, "color": c} for t, c in stops]}
+
+
+def read_colortable(path):
+    """noaa-rrfs color table -> [(from, to, r, g, b, a)], ascending."""
+    with open(path, newline="") as f:
+        rows = [(float(r["from_mph"]), float(r["to_mph"]), int(r["red"]), int(r["green"]),
+                 int(r["blue"]), int(r["alpha"])) for r in csv.DictReader(f)]
+    return sorted(rows)
+
+
+def colortable_legend(table, units="mph"):
+    return {"units": units, "stops": [
+        {"min": lo, "max": hi, "color": f"#{r:02x}{gg:02x}{b:02x}", "alpha": a}
+        for lo, hi, r, gg, b, a in table]}
+
+
+def colorize_table(field, table):
+    """RGBA image from the color table; values above the last bin use the top bin, NaN is clear."""
+    rgba = np.zeros(field.shape + (4,), dtype=np.uint8)
+    top = table[-1][1]
+    for n, (lo, hi, r, gg, b, a) in enumerate(table):
+        m = (field >= lo) & ((field < hi) | ((n == len(table) - 1) & (field >= top)))
+        rgba[m] = (r, gg, b, a)
+    return rgba
