@@ -114,15 +114,18 @@ sources:
 
   # WPC probabilistic snowfall (Probabilistic Precipitation Portal): percentiles (5-95th) and
   # probabilities (>= 0.1" to 18") for every 6, 12, 24, 36, 48, 66 and 72 h window of the
-  # newest complete issue of each duration. WPC updates hourly; issues land ~10 min after the hour.
+  # newest complete 00/06/12/18z issue of each duration (72 h only at 00/12z, 66 h at 06/18z).
+  # Runs hourly because the portal lists only the last 4 folders per duration, so a synoptic
+  # folder is gone a few hours after it appears; runs with nothing new just list folders.
   wpc-snow:
     module: wpc_snow
-    cron: "25 */3 * * *"     # every 3 hours
+    cron: "25 * * * *"       # hourly
     enabled: true
     options:
       region: { south: 39.5, north: 48.5, west: -78.0, east: -65.0 }
       res: 0.1
       durations: [6, 12, 24, 36, 48, 66, 72]
+      issue_hours: [0, 6, 12, 18]
 
   # NOAA HRRR 3 km, regridded to 0.1° for the map reader, plus a run max-gust layer
   # (gust_max.png / grid_gust_max.json, colored with config/colortable_gust_mph.csv).
