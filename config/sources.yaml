@@ -68,7 +68,10 @@ sources:
         - {name: New York NY, lat: 40.71, lon: -74.01}
 
   # River flood inundation (NOAA OWP FIM + NWPS gauges), data only, for the map reader.
-  # Sites: every CatFIM-mapped gauge in the NWS Burlington area (from flood-inundation-mapping).
+  # Sites: every NWS river gauge in the CatFIM library in the station's 20 counties: all of Vermont,
+  # Grafton and Sullivan NH, and Essex, Clinton, Franklin and St. Lawrence NY. Gauges without flood
+  # maps still get their stage, category and the RFC/NWM forecast extents. (CLTN6, JAMV1, LKGN6 and
+  # SAXV1 are in CatFIM but not in NWPS, so they're left out.)
   flood-fim:
     module: flood_fim
     cron: "40 */3 * * *"     # every 3 hours; forecasts update hourly to a few times a day
@@ -77,4 +80,4 @@ sources:
       simplify_m: 5          # polygon detail (m)
       aoi_pad_km: 1.0
       forecast_products: [rfc_5day_max, nwm_analysis]
-      sites: [ASFN6, AUSN6, BRAN6, CARV1, CENV1, CHAN6, COVV1, CZRN6, EBKV1, ESSV1, GEOV1, HEUN6, HVLN6, JONV1, MDBV1, MONV1, MOOV1, NFFV1, NTYV1, NWCN6, PARN6, PASV1, PBGN6, PIEN6, RYVN6, SCLN6, SWAV1, WEHV1, WLBN6, WLRV1]
+      sites: [ARLV1, ASFN6, AUSN6, BETN3, BNTV1, BRAN6, BURV1, CENV1, CHAN6, COVV1, CZRN6, EBKV1, ESSV1, FTCN6, GEOV1, HEUN6, HGBN6, HVLN6, JONV1, JVLV1, MDBV1, MONV1, MOOV1, MSPN6, MSSN6, NFFV1, NTYV1, NWCN6, OGSN6, PARN6, PASV1, PBGN6, PIEN6, PLMN3, RKGV1, RUMN3, RYVN6, SCLN6, SWAV1, TOWV1, WATV1, WCLN3, WEHV1, WELV1, WLBN3, WLBN6, WLRV1, WOON3, WRSV1]
