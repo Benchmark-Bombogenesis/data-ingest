@@ -19,6 +19,8 @@ Scheduled data ingest for Benchmark Bombogenesis. Each source has its own schedu
 | `rtma` | hourly at :55 | `temp.png`, `dewpoint.png`, `wind.png`, `gust.png`, `pressure.png`, `visibility.png` + `latest.json`: RTMA 2.5 km surface analysis |
 | `ecmwf-aifs` | 01:30, 07:30, 13:30, 19:30 | `latest.json`: newest ECMWF AIFS Single 0.25° run as a compact data grid (see below) |
 
+**Number grids.** `rtma` and `mrms-qpe` also write `grid_<field>.json` / `grid_<period>.json` next to each PNG (named in `latest.json` as `grid`): the same data as compact integers, averaged to `grid_step` x `res` degrees (default 2, about 5 km for RTMA and 4 km for MRMS), so map readers like bombogenesis can colour it themselves and read values anywhere.
+
 **Model grids (`ecmwf-aifs`).** Model sources are data only, with no images. They download just the fields they need with HTTP byte ranges, crop to the region in `config/sources.yaml`, and save one compact JSON grid per run that the bombogenesis map reader draws. Each value is stored as an integer; divide by the field's `scale` to get real units. Grids run row by row from the north edge, west to east. ECMWF data is CC BY 4.0: graphics must credit ECMWF.
 
 The gridded sources crop to a bbox (default: Northeast US) and write
