@@ -20,6 +20,8 @@ Scheduled data ingest for Benchmark Bombogenesis. Each source has its own schedu
 | `flood-fim` | every 3 h at :40 | `latest.json` (every river gauge: flood stages, observed stage, RFC crest, category) + `<LID>.json` (that gauge's flood extents as compact polygons) |
 | `ecmwf-aifs` | 01:30, 07:30, 13:30, 19:30 | `latest.json`: newest ECMWF AIFS Single 0.25° run as a compact data grid (see below) |
 | `nbm` | 02:50, 08:50, 14:50, 20:50 | `latest.json`: newest NBM 2.5 km run (01/07/13/19z) as a compact data grid |
+| `nbm-snow` | 03:05, 09:05, 15:05, 21:05 | `latest.json` + `snow_<DD>h_f<EEE>.json`: every NBM snowfall percentile and probability, for every 1, 6, 24, 48 and 72 h window of the newest 01/07/13/19z run (see below) |
+| `wpc-snow` | every 3 h at :25 | Same layout, for every WPC snowfall percentile and probability (6, 12, 24, 36, 48, 66 and 72 h windows) |
 | `hrrr` | 02:15, 08:15, 14:15, 20:15 | `latest.json`: newest HRRR 3 km 00/06/12/18z run to 48 h as a compact data grid, plus the max-gust layer (see below) |
 | `rrfs` | 03:45, 09:45, 15:45, 21:45 | Same as `hrrr`, for the newest RRFS v1 3 km 00/06/12/18z run to 84 h |
 
@@ -28,6 +30,17 @@ Scheduled data ingest for Benchmark Bombogenesis. Each source has its own schedu
 **Model grids (`ecmwf-aifs`).** Model sources are data only, with no images. They download just the fields they need with HTTP byte ranges, crop to the region in `config/sources.yaml`, and save one compact JSON grid per run that the bombogenesis map reader draws. Each value is stored as an integer; divide by the field's `scale` to get real units. Grids run row by row from the north edge, west to east. `latest.json` also carries `legends`: the colour tables from the ecmwf-aifs repo (the WSI total-precip table for `qpf6` / `qpf_total`, and the rain / mix / snow tables for `ptype`, with each dBZ step given as a `qpf6` amount), so the map can use the same colours as the KMZ files. ECMWF data is CC BY 4.0: graphics must credit ECMWF.
 
 **Max gust (`hrrr`, `rrfs`).** HRRR and RRFS only carry an instantaneous surface gust each hour, so every hourly file is read and the highest value so far is kept. Each step's `gust_max` field is the max gust from hour 1 up to that step, so the last step covers the whole run. The whole-run max is also written as its own layer: `gust_max.png` (0.025°, transparent, north-up lat/lon) and `grid_gust_max.json`, described under `gust_max` in `latest.json` (bounds, period, legend, max, values at `points`). Steps are hourly to 18 h, then every 3 h.
+
+**Snowfall percentiles and probabilities (`nbm-snow`, `wpc-snow`).** One file per accumulation window, `snow_<DD>h_f<EEE>.json` (DD hours ending at forecast hour EEE of its `run`), on the same 0.1° grid layout as `nbm`. Each holds `percentiles` (inches, `values` keyed by percentile, divide by `scale`) and `probabilities` (percent, keyed by threshold in inches; `comparison` is `>` for NBM and `>=` for WPC). `latest.json` lists every window (`windows`, and file names by length under `durations`) with its start, end, percentiles and thresholds, plus `legends`.
+
+| | Windows | Percentiles | Probability thresholds |
+|---|---|---|---|
+| NBM (01/07/13/19z core files, to f125) | 1 h (to f048), 6, 24, 48, 72 h | 1, 5, 10, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 95, 99 | 0.1" to 48" (8-11 per window) |
+| WPC ([Probabilistic Precipitation Portal](https://ftp-wpc.ncep.noaa.gov/prob_precip_portal/co/)) | 6, 12, 24, 36, 48, 66, 72 h | 5, 10, 25, 50, 75, 90, 95 | 0.1, 1, 2, 4, 6, 8, 12, 18" |
+
+WPC publishes each duration separately and updates hourly, so each duration uses its newest complete issue. Each window carries its own `run`, and `latest.json` has them all under `issues`. NBM windows end an hour before the synoptic time (f023, f047 ...), so an NBM window can start at hour -1.
+
+**Colour tables.** `config/color-tables.json` is a copy of `dist/color-tables.json` from the [color-tables](https://github.com/Benchmark-Bombogenesis/color-tables) repo. That repo is private, so the scheduled workflow can't install the package. The snowfall sources take their `legends` from it: `wpc_snow_in` for percentiles (amounts) and `nbm_snow_probability_pct` for probabilities. After changing a table in color-tables, run `python tools/update_color_tables.py` (from a checkout beside this one, or `--github` with the gh CLI) and commit the copy.
 
 **Wind colors.** The `rtma` `wind.png` and `gust.png`, `gust_max.png`, and the `legend` on the `wind10`, `gust10` and `gust_max` fields use the noaa-rrfs gust color table, `config/colortable_gust_mph.csv` (`from_mph,to_mph,red,green,blue,alpha`; values over 100 mph use the top bin).
 
