@@ -7,6 +7,7 @@ metadata and point values. Raw GRIB never gets committed.
 
 import gzip
 import io
+import json
 import tempfile
 from datetime import timezone
 
@@ -95,6 +96,30 @@ def sample_points(points, lats, lons, field, ndigits=2):
             val = None if not np.isfinite(v) else round(float(v), ndigits)
         out.append({**p, "value": val})
     return out
+
+
+def grid_json(field, lats, lons, scale, step=2, units=""):
+    """Compact number grid for the bombogenesis map reader (same layout as ecmwf-aifs).
+
+    The field is averaged over step x step blocks (NaNs ignored), stored as integers
+    (real value = int / scale), row-major from the north edge, west to east. null = no data.
+    """
+    ny, nx = (field.shape[0] // step) * step, (field.shape[1] // step) * step
+    f = field[:ny, :nx].reshape(ny // step, step, nx // step, step)
+    with np.errstate(all="ignore"):
+        f = np.nanmean(f, axis=(1, 3))
+    la = lats[:ny].reshape(-1, step).mean(axis=1)
+    lo = lons[:nx].reshape(-1, step).mean(axis=1)
+    vals = np.round(f * scale)
+    flat = [None if not np.isfinite(v) else int(v) for v in vals.ravel()]
+    out = {
+        "grid": {"north": round(float(la[0]), 4), "south": round(float(la[-1]), 4),
+                 "west": round(float(lo[0]), 4), "east": round(float(lo[-1]), 4),
+                 "dlat": round(float(la[0] - la[1]), 4), "dlon": round(float(lo[1] - lo[0]), 4),
+                 "ny": len(la), "nx": len(lo), "order": "row-major, north row first, west to east"},
+        "scale": scale, "units": units, "values": flat,
+    }
+    return (json.dumps(out, separators=(",", ":")) + "\n").encode()
 
 
 def legend(stops, units):

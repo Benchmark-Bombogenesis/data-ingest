@@ -6,6 +6,7 @@ resamples from the NDFD Lambert grid to plain lat/lon and writes to
 data/<source>/:
 
   <field>.png     transparent overlay per field (EPSG:4326)
+  grid_<field>.json  the same field as a compact number grid (grid_step x res degrees)
   latest.json     analysis time, bounds, legends, min/max, point values
 
 Options:
@@ -35,6 +36,9 @@ WIND_STOPS = [(0, "#e6f5ff"), (5, "#b4dcf5"), (10, "#78b4e6"), (15, "#3c8cd2"),
 VIS_STOPS = [(0, "#783c3c"), (0.25, "#b45050"), (1, "#dc8c50"), (3, "#e6c878"), (5, "#c8dcc8")]
 PRES_STOPS = [(950, "#6e3cb4"), (970, "#3c64dc"), (990, "#3cb4dc"), (1000, "#64c864"),
               (1010, "#dcdc64"), (1020, "#f0a03c"), (1030, "#dc503c"), (1040, "#a01e1e")]
+
+# integer scale for the grid_<field>.json files (value = int / scale)
+GRID_SCALE = {"temp": 1, "dewpoint": 1, "wind": 1, "gust": 1, "pressure": 10, "visibility": 10}
 
 FIELDS = {
     "temp":       (":TMP:2 m above ground:", "°F",  lambda k: (k - 273.15) * 9 / 5 + 32, TEMP_STOPS),
@@ -75,10 +79,13 @@ def fetch(ctx):
         _, units, conv, stops = FIELDS[f]
         field = conv(_apply(lookup, vals))
         ctx.save_bytes(f"{f}.png", g.png_bytes(g.colorize(field, stops, below_transparent=False)))
+        # number grid for map readers that colour the data themselves
+        ctx.save_bytes(f"grid_{f}.json", g.grid_json(field, lats, lons, GRID_SCALE.get(f, 10), int(o.get("grid_step", 2)), units))
         fin = np.isfinite(field)
         out["fields"][f] = {
             "units": units,
             "image": f"{f}.png",
+            "grid": f"grid_{f}.json",
             "min": round(float(np.nanmin(field)), 1) if fin.any() else None,
             "max": round(float(np.nanmax(field)), 1) if fin.any() else None,
             "legend": g.legend(stops, units),
