@@ -55,8 +55,25 @@ jobs:
           git add data
           if git diff --cached --quiet; then
             echo "No changes."
-          else
-            git commit -m "ingest: $(date -u +%Y-%m-%dT%H:%MZ)"
-            git pull --rebase
-            git push
+            exit 0
           fi
+          git commit -m "ingest: $(date -u +%Y-%m-%dT%H:%MZ)"
+          mine=$(git rev-parse HEAD)
+          # Another run (or a merge) may have pushed meanwhile. This run's data is the
+          # newest, so on a conflict keep its version of the files; retry a few times.
+          for attempt in 1 2 3 4; do
+            if git pull --rebase -X theirs origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push failed (attempt $attempt); laying this run's data on the latest main."
+            git fetch origin main
+            git reset --hard origin/main
+            git checkout "$mine" -- data
+            git add -A data
+            git diff --cached --quiet || git commit -m "ingest: $(date -u +%Y-%m-%dT%H:%MZ)"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 10))
+          done
+          echo "Could not push after 4 attempts."
+          exit 1
