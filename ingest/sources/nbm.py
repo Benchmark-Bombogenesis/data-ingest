@@ -9,9 +9,11 @@ reader handles both the same way.
 Runs: only the runs listed in `runs` are used (default 01/07/13/19z). The newest
 listed run that is fully posted is taken; nothing is written if it was saved already.
 
-Note: in the current NBM, the 01/07/13/19z runs carry the full set of fields to
-48 h; past that they only have hourly precipitation. The 00/06/12/18z runs carry
-everything to 264 h. Steps are kept as far as temperature exists.
+Output steps: every `step_hours` while the run has the full field set, then
+precipitation-only steps every `coarse_step_hours` out to the last hourly
+precipitation file, so 48 h, 72 h and longer totals are available. Precipitation
+totals are summed from the hourly amounts. A field a run doesn't have at an hour is
+written as null.
 
 Options:
   runs          run hours (UTC) to use
@@ -183,8 +185,15 @@ def fetch(ctx):
                (h > int(o["fine_until"]) and h % coarse == 0)]
     if not steps_h:
         raise RuntimeError("NBM run has no forecast hours with temperature")
+    last_full = steps_h[-1]
+    # precipitation goes on past the full fields (hourly files to 264 h in every run):
+    # add precipitation-only steps every `coarse_step_hours` so 48 h, 72 h ... totals exist
+    apcp_hours = [h for h in hours if ACC["apcp"] in idxs[h]]
+    last = max(apcp_hours) if apcp_hours else last_full
+    steps_h += [h for h in range(last_full + coarse, last + 1, coarse) if h in hours]
+    print(f"  {len(hours)} files posted; all fields to {last_full} h, precipitation to {steps_h[-1]} h "
+          f"({len(steps_h)} steps)")
     last = steps_h[-1]
-    print(f"  {len(hours)} files posted; output steps {steps_h[0]}-{last} h ({len(steps_h)})")
 
     bbox = {"west": region["west"], "east": region["east"], "south": region["south"], "north": region["north"]}
     res = float(o["res"])
@@ -239,17 +248,20 @@ def fetch(ctx):
         ks = [k for k in series if k <= h]
         return series[max(ks)] if ks else zero
 
+    snow_last = max([h for (k, h) in acc if k == "asnow"], default=0)
     steps = []
     for h in steps_h:
-        vals = {k: CONVERT[k](inst[(k, h)]) if (k, h) in inst else blank for k in INST}
+        vals = {k: CONVERT[k](inst[(k, h)]) if (k, h) in inst else None for k in INST}
         vals["qpf_total"] = before(qpf, h)
         vals["qpf6"] = before(qpf, h) - before(qpf, h - 6)
-        vals["snow_total"] = before(snow, h)
-        vals["snow6"] = before(snow, h) - before(snow, h - 6)
+        ok_snow = h <= snow_last
+        vals["snow_total"] = before(snow, h) if ok_snow else None
+        vals["snow6"] = before(snow, h) - before(snow, h - 6) if ok_snow else None
         steps.append({
             "hour": h,
             "valid": (run + dt.timedelta(hours=h)).strftime("%Y-%m-%dT%H:%MZ"),
-            **{k: pack(vals[k], OUT_FIELDS[k][1]) for k in OUT_FIELDS},
+            # null = this run has no such field at this hour (e.g. temperature past 48 h)
+            **{k: (pack(vals[k], OUT_FIELDS[k][1]) if vals[k] is not None else None) for k in OUT_FIELDS},
         })
 
     grid = {"north": float(lats[0]), "south": float(lats[-1]), "west": float(lons[0]), "east": float(lons[-1]),
