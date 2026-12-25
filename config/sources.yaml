@@ -8,6 +8,9 @@
 #   enabled  set false to pause a source without deleting it
 #   options  free-form settings passed to the module
 
+# Output files older than this are deleted on every run (all sources).
+retention_hours: 24
+
 sources:
   nws-alerts-vt:
     module: nws_alerts
@@ -15,3 +18,41 @@ sources:
     enabled: true
     options:
       area: VT
+
+  # MRMS multi-sensor QPE: accumulated precip over 1–72 h, Northeast US.
+  # Pass 2 files land ~55 min after the hour, so run at :10 for the latest.
+  mrms-qpe:
+    module: mrms_qpe
+    cron: "10 * * * *"       # hourly
+    enabled: true
+    options:
+      product: MultiSensor   # or RadarOnly (faster, no gauge correction)
+      pass: 2
+      periods: [1, 3, 6, 12, 24, 48, 72]
+      res: 0.02
+      bbox: {west: -80.5, south: 38.5, east: -66.5, north: 47.5}
+      points:
+        - {name: Burlington VT, lat: 44.48, lon: -73.21}
+        - {name: Montpelier VT, lat: 44.26, lon: -72.58}
+        - {name: Albany NY, lat: 42.65, lon: -73.75}
+        - {name: Boston MA, lat: 42.36, lon: -71.06}
+        - {name: Portland ME, lat: 43.66, lon: -70.26}
+        - {name: New York NY, lat: 40.71, lon: -74.01}
+
+  # RTMA 2.5 km surface analysis. Hourly files land ~30–50 min after the hour.
+  rtma:
+    module: rtma
+    cron: "55 * * * *"       # hourly
+    enabled: true
+    options:
+      fields: [temp, dewpoint, wind, gust, pressure, visibility]
+      res: 0.025
+      lookback: 4
+      bbox: {west: -80.5, south: 38.5, east: -66.5, north: 47.5}
+      points:
+        - {name: Burlington VT, lat: 44.48, lon: -73.21}
+        - {name: Montpelier VT, lat: 44.26, lon: -72.58}
+        - {name: Albany NY, lat: 42.65, lon: -73.75}
+        - {name: Boston MA, lat: 42.36, lon: -71.06}
+        - {name: Portland ME, lat: 43.66, lon: -70.26}
+        - {name: New York NY, lat: 40.71, lon: -74.01}

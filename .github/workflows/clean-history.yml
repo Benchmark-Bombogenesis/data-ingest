@@ -1,0 +1,51 @@
+name: clean-history
+
+# Removes old copies of data/ from git history so the repo doesn't grow.
+# Code history is kept; commits that only touched data/ disappear, and the
+# current data/ is re-added as one fresh commit. Rewrites main and
+# force-pushes it, so anyone with a local clone should re-clone or
+# `git fetch && git reset --hard origin/main` afterwards.
+
+on:
+  schedule:
+    - cron: "23 7 * * 0"     # weekly, Sunday 07:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Same group as the ingest workflow, so the two never run at once.
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - run: pip install git-filter-repo
+
+      - name: Rewrite history without data/
+        run: |
+          set -euo pipefail
+          git config user.name "data-ingest bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          before=$(git count-objects -vH | grep size-pack)
+          remote=$(git remote get-url origin)
+
+          cp -a data /tmp/data-now
+          git filter-repo --force --path data --invert-paths
+          cp -a /tmp/data-now data
+          git add data
+          git commit -m "data snapshot $(date -u +%Y-%m-%dT%H:%MZ) (history cleaned)"
+
+          git remote add origin "$remote"
+          git push --force origin HEAD:main
+          git gc --prune=now --quiet
+          echo "Before: $before"
+          echo "After:  $(git count-objects -vH | grep size-pack)"
