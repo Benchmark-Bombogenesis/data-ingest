@@ -9,6 +9,499 @@
   ],
   "features": [
     {
+      "geometry": null,
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ac03e52c9dc3699810090e4d1233c970bc9ef23f.001.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ac03e52c9dc3699810090e4d1233c970bc9ef23f.001.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/forecast/NYZ028",
+          "https://api.weather.gov/zones/forecast/NYZ031",
+          "https://api.weather.gov/zones/forecast/NYZ034",
+          "https://api.weather.gov/zones/forecast/NYZ035",
+          "https://api.weather.gov/zones/forecast/VTZ001",
+          "https://api.weather.gov/zones/forecast/VTZ002",
+          "https://api.weather.gov/zones/forecast/VTZ003",
+          "https://api.weather.gov/zones/forecast/VTZ004",
+          "https://api.weather.gov/zones/forecast/VTZ005",
+          "https://api.weather.gov/zones/forecast/VTZ006",
+          "https://api.weather.gov/zones/forecast/VTZ007",
+          "https://api.weather.gov/zones/forecast/VTZ008",
+          "https://api.weather.gov/zones/forecast/VTZ009",
+          "https://api.weather.gov/zones/forecast/VTZ010",
+          "https://api.weather.gov/zones/forecast/VTZ011",
+          "https://api.weather.gov/zones/forecast/VTZ016",
+          "https://api.weather.gov/zones/forecast/VTZ017",
+          "https://api.weather.gov/zones/forecast/VTZ018",
+          "https://api.weather.gov/zones/forecast/VTZ019",
+          "https://api.weather.gov/zones/forecast/VTZ020"
+        ],
+        "areaDesc": "Eastern Clinton; Western Clinton; Western Essex; Eastern Essex; Grand Isle; Western Franklin; Orleans; Essex; Western Chittenden; Lamoille; Caledonia; Washington; Western Addison; Orange; Western Rutland; Eastern Franklin; Eastern Chittenden; Eastern Addison; Eastern Rutland; Western Windsor",
+        "category": "Met",
+        "certainty": "Observed",
+        "code": "IPAWSv1.0",
+        "description": "Rain will transition to wet snow from west to east into Christmas\nmorning with total snow accumulations of a coating to 3 inches.\nTemperatures will also be falling into the 20s to low 30s by\ndaybreak, which could result in locally icy and snow covered\nroads, especially at higher elevations and mountain passes.",
+        "effective": "2026-12-25T01:10:00-05:00",
+        "ends": null,
+        "event": "Special Weather Statement",
+        "eventCode": {
+          "NationalWeatherService": [
+            "SPS"
+          ],
+          "SAME": [
+            "SPS"
+          ]
+        },
+        "expires": "2026-12-25T10:00:00-05:00",
+        "geocode": {
+          "SAME": [
+            "036019",
+            "036031",
+            "050013",
+            "050011",
+            "050019",
+            "050009",
+            "050007",
+            "050015",
+            "050005",
+            "050023",
+            "050001",
+            "050017",
+            "050021",
+            "050027"
+          ],
+          "UGC": [
+            "NYZ028",
+            "NYZ031",
+            "NYZ034",
+            "NYZ035",
+            "VTZ001",
+            "VTZ002",
+            "VTZ003",
+            "VTZ004",
+            "VTZ005",
+            "VTZ006",
+            "VTZ007",
+            "VTZ008",
+            "VTZ009",
+            "VTZ010",
+            "VTZ011",
+            "VTZ016",
+            "VTZ017",
+            "VTZ018",
+            "VTZ019",
+            "VTZ020"
+          ]
+        },
+        "headline": "Special Weather Statement issued December 25 at 1:10AM EST by NWS Burlington VT",
+        "id": "urn:oid:2.49.0.1.840.0.ac03e52c9dc3699810090e4d1233c970bc9ef23f.001.1",
+        "instruction": "Conditions can deteriorate rapidly in winter weather situations.\nBe prepared for snow or ice covered roads. Slow down and allow\nextra time when traveling this morning.",
+        "language": "en-US",
+        "messageType": "Alert",
+        "note": null,
+        "onset": "2026-12-25T01:10:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "SPSBTV"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "EAS-ORG": [
+            "WXR"
+          ],
+          "NWSheadline": [
+            "SLICK HOLIDAY TRAVEL CHRISTMAS MORNING"
+          ],
+          "WMOidentifier": [
+            "WWUS81 KBTV 250610"
+          ]
+        },
+        "references": [],
+        "response": "Execute",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Burlington VT",
+        "sent": "2026-12-25T01:10:00-05:00",
+        "severity": "Moderate",
+        "status": "Actual",
+        "urgency": "Expected",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -72.56,
+              43.54
+            ],
+            [
+              -72.86,
+              43.61
+            ],
+            [
+              -72.79,
+              43.69
+            ],
+            [
+              -72.46,
+              43.65
+            ],
+            [
+              -72.56,
+              43.54
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3f03eccdc63c2fa9ed6133421caf8d24cf60e1f8.001.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3f03eccdc63c2fa9ed6133421caf8d24cf60e1f8.001.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/county/VTC021",
+          "https://api.weather.gov/zones/county/VTC027"
+        ],
+        "areaDesc": "Rutland, VT; Windsor, VT",
+        "category": "Met",
+        "certainty": "Likely",
+        "code": "IPAWSv1.0",
+        "description": "* WHAT...Flooding caused by excessive rainfall continues.\n\n* WHERE...Eastern Rutland County in southern Vermont...\nCentral Windsor County in southern Vermont...\n\n* WHEN...Until 700 AM EST Friday.\n\n* IMPACTS...Flooding of rivers, creeks, streams, and other low-lying\nand flood-prone locations is imminent or occurring.\n\n* ADDITIONAL DETAILS...\n- At 1245 AM EST, Doppler radar and automated rain gauges indicated\nheavy rain has fallen. Flooding is ongoing in the warned area.\nBetween 1.5 and 2 inches of rain have fallen.\n- As of 1248 PM EST, the Ottauquechee River in West Bridgewater is\nat 8.07 feet. Minor flooding is expected to continue through the\nmorning. High water will impact low lying properties along the\nOttauquechee River near US 4 between Killington and Bridgewater.\nRiver Road in Bridgewater Corners will experience minor flooding.\n- Additional rainfall amounts up to 0.5 inch are possible in the\nwarned area.\n- Some locations that will experience flooding include...\nWoodstock, Bridgewater, Killington, Woodstock Village,\nBridgewater Center, Bridgewater Corners, West Bridgewater, South\nSherburne and West Woodstock.\n- http://www.weather.gov/safety/flood",
+        "effective": "2026-12-25T00:53:00-05:00",
+        "ends": "2026-12-25T07:00:00-05:00",
+        "event": "Flood Warning",
+        "eventCode": {
+          "NationalWeatherService": [
+            "FAW"
+          ],
+          "SAME": [
+            "FLW"
+          ]
+        },
+        "expires": "2026-12-25T07:00:00-05:00",
+        "geocode": {
+          "SAME": [
+            "050021",
+            "050027"
+          ],
+          "UGC": [
+            "VTC021",
+            "VTC027"
+          ]
+        },
+        "headline": "Flood Warning issued December 25 at 12:53AM EST until December 25 at 7:00AM EST by NWS Burlington VT",
+        "id": "urn:oid:2.49.0.1.840.0.3f03eccdc63c2fa9ed6133421caf8d24cf60e1f8.001.1",
+        "instruction": "Turn around, don't drown when encountering flooded roads. Most flood\ndeaths occur in vehicles.",
+        "language": "en-US",
+        "messageType": "Update",
+        "note": null,
+        "onset": "2026-12-25T00:53:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "FLWBTV"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "EAS-ORG": [
+            "WXR"
+          ],
+          "NWSheadline": [
+            "FLOOD WARNING NOW IN EFFECT UNTIL 7 AM EST THIS MORNING"
+          ],
+          "VTEC": [
+            "/O.EXT.KBTV.FA.W.0012.000000T0000Z-261225T1200Z/"
+          ],
+          "WMOidentifier": [
+            "WGUS41 KBTV 250553"
+          ],
+          "eventEndingTime": [
+            "2026-12-25T07:00:00-05:00"
+          ]
+        },
+        "references": [
+          {
+            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.951f97d47393e2a8e9df72936a0f9100975441f9.001.1",
+            "identifier": "urn:oid:2.49.0.1.840.0.951f97d47393e2a8e9df72936a0f9100975441f9.001.1",
+            "sender": "w-nws.webmaster@noaa.gov",
+            "sent": "2026-12-24T19:00:00-05:00"
+          }
+        ],
+        "response": "Avoid",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Burlington VT",
+        "sent": "2026-12-25T00:53:00-05:00",
+        "severity": "Severe",
+        "status": "Actual",
+        "urgency": "Expected",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": null,
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dfd4779f19c562ecbce615dac576ada4694b5a7a.001.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dfd4779f19c562ecbce615dac576ada4694b5a7a.001.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/forecast/NYZ034",
+          "https://api.weather.gov/zones/forecast/NYZ035",
+          "https://api.weather.gov/zones/forecast/VTZ009",
+          "https://api.weather.gov/zones/forecast/VTZ010",
+          "https://api.weather.gov/zones/forecast/VTZ011",
+          "https://api.weather.gov/zones/forecast/VTZ018",
+          "https://api.weather.gov/zones/forecast/VTZ019",
+          "https://api.weather.gov/zones/forecast/VTZ020",
+          "https://api.weather.gov/zones/forecast/VTZ021"
+        ],
+        "areaDesc": "Western Essex; Eastern Essex; Western Addison; Orange; Western Rutland; Eastern Addison; Eastern Rutland; Western Windsor; Eastern Windsor",
+        "category": "Met",
+        "certainty": "Possible",
+        "code": "IPAWSv1.0",
+        "description": "* WHAT...Flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...Essex County in northern New York and Addison, Orange,\nWindsor and Rutland Counties in Vermont.\n\n* WHEN...Through late tonight.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nCreeks and streams may rise out of their banks. Flooding may occur\nin poor drainage and urban areas. Low-water crossings may be\nflooded. Area creeks and streams are already running high and could\nflood with additional runoff.\n\n* ADDITIONAL DETAILS...\n- Rainfall amounts of 1.5 to 2.75 inches with localized higher\namounts have already fallen in Essex County, New York and Eastern\nRutland, Windsor, and Orange Counties in Vermont which will cause\nsharp rises on local streams and rivers.\n- The Ausable River has already reached Minor Flood stage, with the\nlatest River Forecast Center indicating the Otter Creek will\nreach Minor Flood stage by this morning.\n- http://www.weather.gov/safety/flood",
+        "effective": "2026-12-25T00:25:00-05:00",
+        "ends": "2026-12-26T04:00:00-05:00",
+        "event": "Flood Watch",
+        "eventCode": {
+          "NationalWeatherService": [
+            "FAA"
+          ],
+          "SAME": [
+            "FFA"
+          ]
+        },
+        "expires": "2026-12-25T15:15:00-05:00",
+        "geocode": {
+          "SAME": [
+            "036031",
+            "050001",
+            "050017",
+            "050021",
+            "050027"
+          ],
+          "UGC": [
+            "NYZ034",
+            "NYZ035",
+            "VTZ009",
+            "VTZ010",
+            "VTZ011",
+            "VTZ018",
+            "VTZ019",
+            "VTZ020",
+            "VTZ021"
+          ]
+        },
+        "headline": "Flood Watch issued December 25 at 12:25AM EST until December 26 at 4:00AM EST by NWS Burlington VT",
+        "id": "urn:oid:2.49.0.1.840.0.dfd4779f19c562ecbce615dac576ada4694b5a7a.001.1",
+        "instruction": "You should monitor later forecasts and be alert for possible Flood\nWarnings. Those living in areas prone to flooding should be prepared\nto take action should flooding develop.",
+        "language": "en-US",
+        "messageType": "Update",
+        "note": null,
+        "onset": "2026-12-25T00:25:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "FFABTV"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "EAS-ORG": [
+            "WXR"
+          ],
+          "NWSheadline": [
+            "FLOOD WATCH REMAINS IN EFFECT THROUGH LATE TONIGHT"
+          ],
+          "VTEC": [
+            "/O.CON.KBTV.FA.A.0004.000000T0000Z-261226T0900Z/"
+          ],
+          "WMOidentifier": [
+            "WGUS61 KBTV 250525"
+          ],
+          "eventEndingTime": [
+            "2026-12-26T04:00:00-05:00"
+          ],
+          "expiredReferences": [
+            "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.0b7488b0c89af93eafe4d98efdb998058ee5943c.001.1,2026-12-24T00:42:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.a0883c3249a12a61b96862816d55f44e8c7f8203.001.1,2026-12-23T12:56:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.82c5bffc78d6c280eac8a1ed189587183f1b7508.001.1,2026-12-23T01:09:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.a719f442c4905d7ad31b29a0ace99cd8a8f910b7.001.1,2026-12-22T11:39:00-05:00"
+          ]
+        },
+        "references": [
+          {
+            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.354421e319ec7b9193edcb225f5228f2964857ac.001.1",
+            "identifier": "urn:oid:2.49.0.1.840.0.354421e319ec7b9193edcb225f5228f2964857ac.001.1",
+            "sender": "w-nws.webmaster@noaa.gov",
+            "sent": "2026-12-24T13:34:00-05:00"
+          }
+        ],
+        "response": "Prepare",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Burlington VT",
+        "sent": "2026-12-25T00:25:00-05:00",
+        "severity": "Severe",
+        "status": "Actual",
+        "urgency": "Future",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": null,
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3590458daaccbb58c90e24d40c6af9f1fc705d0d.001.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3590458daaccbb58c90e24d40c6af9f1fc705d0d.001.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/forecast/MAZ001",
+          "https://api.weather.gov/zones/forecast/MAZ025",
+          "https://api.weather.gov/zones/forecast/NYZ032",
+          "https://api.weather.gov/zones/forecast/NYZ033",
+          "https://api.weather.gov/zones/forecast/NYZ038",
+          "https://api.weather.gov/zones/forecast/NYZ039",
+          "https://api.weather.gov/zones/forecast/NYZ040",
+          "https://api.weather.gov/zones/forecast/NYZ041",
+          "https://api.weather.gov/zones/forecast/NYZ042",
+          "https://api.weather.gov/zones/forecast/NYZ043",
+          "https://api.weather.gov/zones/forecast/NYZ047",
+          "https://api.weather.gov/zones/forecast/NYZ048",
+          "https://api.weather.gov/zones/forecast/NYZ049",
+          "https://api.weather.gov/zones/forecast/NYZ050",
+          "https://api.weather.gov/zones/forecast/NYZ051",
+          "https://api.weather.gov/zones/forecast/NYZ052",
+          "https://api.weather.gov/zones/forecast/NYZ053",
+          "https://api.weather.gov/zones/forecast/NYZ054",
+          "https://api.weather.gov/zones/forecast/NYZ058",
+          "https://api.weather.gov/zones/forecast/NYZ059",
+          "https://api.weather.gov/zones/forecast/NYZ060",
+          "https://api.weather.gov/zones/forecast/NYZ061",
+          "https://api.weather.gov/zones/forecast/NYZ063",
+          "https://api.weather.gov/zones/forecast/NYZ064",
+          "https://api.weather.gov/zones/forecast/NYZ082",
+          "https://api.weather.gov/zones/forecast/NYZ083",
+          "https://api.weather.gov/zones/forecast/NYZ084",
+          "https://api.weather.gov/zones/forecast/VTZ013",
+          "https://api.weather.gov/zones/forecast/VTZ014"
+        ],
+        "areaDesc": "Northern Berkshire; Southern Berkshire; Northern Herkimer; Hamilton; Southern Herkimer; Southern Fulton; Montgomery; Northern Saratoga; Northern Warren; Northern Washington; Schoharie; Western Schenectady; Eastern Schenectady; Southern Saratoga; Western Albany; Eastern Albany; Western Rensselaer; Eastern Rensselaer; Western Greene; Eastern Greene; Western Columbia; Eastern Columbia; Western Ulster; Eastern Ulster; Northern Fulton; Southeast Warren; Southern Washington; Bennington; Western Windham",
+        "category": "Met",
+        "certainty": "Observed",
+        "code": "IPAWSv1.0",
+        "description": "Rain will transition to wet snow from west to east into Christmas\nmorning before ending with accumulations of a coating to around 2\ninches. Temperatures will also be falling into the 20s to lower\n30s by daybreak, which could result in wet roads turning icy and\nsnow covered, especially at higher elevations.\n\nIf traveling Christmas morning, be alert for icy roadways,\nespecially on untreated surfaces and on bridges and overpasses.",
+        "effective": "2026-12-24T23:19:00-05:00",
+        "ends": null,
+        "event": "Special Weather Statement",
+        "eventCode": {
+          "NationalWeatherService": [
+            "SPS"
+          ],
+          "SAME": [
+            "SPS"
+          ]
+        },
+        "expires": "2026-12-25T09:00:00-05:00",
+        "geocode": {
+          "SAME": [
+            "025003",
+            "036043",
+            "036041",
+            "036035",
+            "036057",
+            "036091",
+            "036113",
+            "036115",
+            "036095",
+            "036093",
+            "036001",
+            "036083",
+            "036039",
+            "036021",
+            "036111",
+            "050003",
+            "050025"
+          ],
+          "UGC": [
+            "MAZ001",
+            "MAZ025",
+            "NYZ032",
+            "NYZ033",
+            "NYZ038",
+            "NYZ039",
+            "NYZ040",
+            "NYZ041",
+            "NYZ042",
+            "NYZ043",
+            "NYZ047",
+            "NYZ048",
+            "NYZ049",
+            "NYZ050",
+            "NYZ051",
+            "NYZ052",
+            "NYZ053",
+            "NYZ054",
+            "NYZ058",
+            "NYZ059",
+            "NYZ060",
+            "NYZ061",
+            "NYZ063",
+            "NYZ064",
+            "NYZ082",
+            "NYZ083",
+            "NYZ084",
+            "VTZ013",
+            "VTZ014"
+          ]
+        },
+        "headline": "Special Weather Statement issued December 24 at 11:19PM EST by NWS Albany NY",
+        "id": "urn:oid:2.49.0.1.840.0.3590458daaccbb58c90e24d40c6af9f1fc705d0d.001.1",
+        "instruction": null,
+        "language": "en-US",
+        "messageType": "Alert",
+        "note": null,
+        "onset": "2026-12-24T23:19:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "SPSALY"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "EAS-ORG": [
+            "WXR"
+          ],
+          "NWSheadline": [
+            "SLICK SPOTS DEVELOPING INTO CHRISTMAS MORNING"
+          ],
+          "WMOidentifier": [
+            "WWUS81 KALY 250419"
+          ]
+        },
+        "references": [],
+        "response": "Execute",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Albany NY",
+        "sent": "2026-12-24T23:19:00-05:00",
+        "severity": "Moderate",
+        "status": "Actual",
+        "urgency": "Expected",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
       "geometry": {
         "coordinates": [
           [
@@ -117,328 +610,6 @@
         "severity": "Severe",
         "status": "Actual",
         "urgency": "Expected",
-        "web": "http://www.weather.gov"
-      },
-      "type": "Feature"
-    },
-    {
-      "geometry": {
-        "coordinates": [
-          [
-            [
-              -72.56,
-              43.54
-            ],
-            [
-              -72.86,
-              43.61
-            ],
-            [
-              -72.79,
-              43.69
-            ],
-            [
-              -72.46,
-              43.65
-            ],
-            [
-              -72.56,
-              43.54
-            ]
-          ]
-        ],
-        "type": "Polygon"
-      },
-      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.951f97d47393e2a8e9df72936a0f9100975441f9.001.1",
-      "properties": {
-        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.951f97d47393e2a8e9df72936a0f9100975441f9.001.1",
-        "@type": "wx:Alert",
-        "affectedZones": [
-          "https://api.weather.gov/zones/county/VTC021",
-          "https://api.weather.gov/zones/county/VTC027"
-        ],
-        "areaDesc": "Rutland, VT; Windsor, VT",
-        "category": "Met",
-        "certainty": "Likely",
-        "code": "IPAWSv1.0",
-        "description": "* WHAT...Flooding caused by excessive rainfall is expected.\n\n* WHERE...Eastern Rutland County in southern Vermont...\nCentral Windsor County in southern Vermont...\n\n* WHEN...Until 100 AM EST.\n\n* IMPACTS...Flooding of rivers, creeks, streams, and other low-lying\nand flood-prone locations is imminent or occurring.\n\n* ADDITIONAL DETAILS...\n- At 653 PM EST, The Ottauquechee River in West Bridgewater is at\n6.4 feet and minor flood stage at 6.5 feet. Minor flooding is\nexpected to begin within the next hour in the warned area.\nBetween 1 and 2 inches of rain have fallen. High water will\nimpact low lying properties along the Ottauquechee River near US\n4 between Killington and Bridgewater. River Road in Bridgewater\nCorners will experience minor flooding.\n- Additional rainfall amounts up to 1 inch are possible in the\nwarned area.\n- Some locations that may experience flooding include...\nWoodstock, Bridgewater, Killington, Bridgewater Center, West\nBridgewater, South Sherburne and Bridgewater Corners.\n- http://www.weather.gov/safety/flood",
-        "effective": "2026-12-24T19:00:00-05:00",
-        "ends": "2026-12-25T01:00:00-05:00",
-        "event": "Flood Warning",
-        "eventCode": {
-          "NationalWeatherService": [
-            "FAW"
-          ],
-          "SAME": [
-            "FLW"
-          ]
-        },
-        "expires": "2026-12-25T01:00:00-05:00",
-        "geocode": {
-          "SAME": [
-            "050021",
-            "050027"
-          ],
-          "UGC": [
-            "VTC021",
-            "VTC027"
-          ]
-        },
-        "headline": "Flood Warning issued December 24 at 7:00PM EST until December 25 at 1:00AM EST by NWS Burlington VT",
-        "id": "urn:oid:2.49.0.1.840.0.951f97d47393e2a8e9df72936a0f9100975441f9.001.1",
-        "instruction": "Turn around, don't drown when encountering flooded roads. Most flood\ndeaths occur in vehicles.",
-        "language": "en-US",
-        "messageType": "Alert",
-        "note": null,
-        "onset": "2026-12-24T19:00:00-05:00",
-        "parameters": {
-          "AWIPSidentifier": [
-            "FLWBTV"
-          ],
-          "BLOCKCHANNEL": [
-            "EAS",
-            "NWEM",
-            "CMAS"
-          ],
-          "EAS-ORG": [
-            "WXR"
-          ],
-          "NWSheadline": [
-            "FLOOD WARNING IN EFFECT UNTIL 1 AM EST FRIDAY"
-          ],
-          "VTEC": [
-            "/O.NEW.KBTV.FA.W.0012.261225T0000Z-261225T0600Z/"
-          ],
-          "WMOidentifier": [
-            "WGUS41 KBTV 250000"
-          ],
-          "eventEndingTime": [
-            "2026-12-25T01:00:00-05:00"
-          ]
-        },
-        "references": [],
-        "response": "Avoid",
-        "scope": "Public",
-        "sender": "w-nws.webmaster@noaa.gov",
-        "senderName": "NWS Burlington VT",
-        "sent": "2026-12-24T19:00:00-05:00",
-        "severity": "Severe",
-        "status": "Actual",
-        "urgency": "Expected",
-        "web": "http://www.weather.gov"
-      },
-      "type": "Feature"
-    },
-    {
-      "geometry": {
-        "coordinates": [
-          [
-            [
-              -73.27,
-              42.99
-            ],
-            [
-              -73.15,
-              42.92
-            ],
-            [
-              -73.17,
-              42.84
-            ],
-            [
-              -73.27,
-              42.9
-            ],
-            [
-              -73.27,
-              42.99
-            ]
-          ]
-        ],
-        "type": "Polygon"
-      },
-      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d88780bf9751d003e1c12d3a30cb906a80c0c8af.001.1",
-      "properties": {
-        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d88780bf9751d003e1c12d3a30cb906a80c0c8af.001.1",
-        "@type": "wx:Alert",
-        "affectedZones": [
-          "https://api.weather.gov/zones/county/VTC003"
-        ],
-        "areaDesc": "Bennington, VT",
-        "category": "Met",
-        "certainty": "Likely",
-        "code": "IPAWSv1.0",
-        "description": "* WHAT...Minor flooding is forecast.\n\n* WHERE...Walloomsac River at Bennington.\n\n* WHEN...From this evening to Friday afternoon.\n\n* IMPACTS...At 7.0 feet, Water starts to flood near the Paper Mill\nVillage.\n\n* ADDITIONAL DETAILS...\n- At 2:15 PM EST Thursday the stage was 5.9 feet.\n- Bankfull stage is 7.0 feet.\n- Forecast...The river is expected to rise above flood stage late\nthis evening to a crest of 8.1 feet tomorrow morning. It will\nthen fall below flood stage late tomorrow morning.\n- Flood stage is 7.0 feet.\n- http://www.weather.gov/safety/flood",
-        "effective": "2026-12-24T14:29:00-05:00",
-        "ends": "2026-12-25T15:00:00-05:00",
-        "event": "Flood Warning",
-        "eventCode": {
-          "NationalWeatherService": [
-            "FLW"
-          ],
-          "SAME": [
-            "FLW"
-          ]
-        },
-        "expires": "2026-12-25T02:30:00-05:00",
-        "geocode": {
-          "SAME": [
-            "050003"
-          ],
-          "UGC": [
-            "VTC003"
-          ]
-        },
-        "headline": "Flood Warning issued December 24 at 2:29PM EST until December 25 at 3:00PM EST by NWS Albany NY",
-        "id": "urn:oid:2.49.0.1.840.0.d88780bf9751d003e1c12d3a30cb906a80c0c8af.001.1",
-        "instruction": null,
-        "language": "en-US",
-        "messageType": "Alert",
-        "note": null,
-        "onset": "2026-12-24T21:40:00-05:00",
-        "parameters": {
-          "AWIPSidentifier": [
-            "FLWALY"
-          ],
-          "BLOCKCHANNEL": [
-            "EAS",
-            "NWEM",
-            "CMAS"
-          ],
-          "EAS-ORG": [
-            "WXR"
-          ],
-          "NWSheadline": [
-            "FLOOD WARNING IN EFFECT FROM THIS EVENING TO FRIDAY AFTERNOON"
-          ],
-          "VTEC": [
-            "/O.NEW.KALY.FL.W.0035.261225T0240Z-261225T2000Z/"
-          ],
-          "WMOidentifier": [
-            "WGUS41 KALY 241929"
-          ],
-          "eventEndingTime": [
-            "2026-12-25T15:00:00-05:00"
-          ]
-        },
-        "references": [],
-        "response": "Avoid",
-        "scope": "Public",
-        "sender": "w-nws.webmaster@noaa.gov",
-        "senderName": "NWS Albany NY",
-        "sent": "2026-12-24T14:29:00-05:00",
-        "severity": "Severe",
-        "status": "Actual",
-        "urgency": "Expected",
-        "web": "http://www.weather.gov"
-      },
-      "type": "Feature"
-    },
-    {
-      "geometry": null,
-      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.354421e319ec7b9193edcb225f5228f2964857ac.001.1",
-      "properties": {
-        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.354421e319ec7b9193edcb225f5228f2964857ac.001.1",
-        "@type": "wx:Alert",
-        "affectedZones": [
-          "https://api.weather.gov/zones/forecast/NYZ034",
-          "https://api.weather.gov/zones/forecast/NYZ035",
-          "https://api.weather.gov/zones/forecast/VTZ009",
-          "https://api.weather.gov/zones/forecast/VTZ010",
-          "https://api.weather.gov/zones/forecast/VTZ011",
-          "https://api.weather.gov/zones/forecast/VTZ018",
-          "https://api.weather.gov/zones/forecast/VTZ019",
-          "https://api.weather.gov/zones/forecast/VTZ020",
-          "https://api.weather.gov/zones/forecast/VTZ021"
-        ],
-        "areaDesc": "Western Essex; Eastern Essex; Western Addison; Orange; Western Rutland; Eastern Addison; Eastern Rutland; Western Windsor; Eastern Windsor",
-        "category": "Met",
-        "certainty": "Possible",
-        "code": "IPAWSv1.0",
-        "description": "* WHAT...Flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...Essex County in northern New York and Addison, Orange,\nWindsor and Rutland Counties in Vermont.\n\n* WHEN...Through late Friday night.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nCreeks and streams may rise out of their banks. Flooding may occur\nin poor drainage and urban areas. Low-water crossings may be\nflooded. Area creeks and streams are running high and could flood\nwith more heavy rain.\n\n* ADDITIONAL DETAILS...\n- Rainfall amounts of 1.5 to 2.75 inches with localized higher\namounts in Essex County, New York and Eastern Rutland, Windsor,\nand Orange Counties in Vermont will cause sharp rises on local\nstreams and rivers.\n- http://www.weather.gov/safety/flood",
-        "effective": "2026-12-24T13:34:00-05:00",
-        "ends": "2026-12-26T04:00:00-05:00",
-        "event": "Flood Watch",
-        "eventCode": {
-          "NationalWeatherService": [
-            "FAA"
-          ],
-          "SAME": [
-            "FFA"
-          ]
-        },
-        "expires": "2026-12-25T04:00:00-05:00",
-        "geocode": {
-          "SAME": [
-            "036031",
-            "050001",
-            "050017",
-            "050021",
-            "050027"
-          ],
-          "UGC": [
-            "NYZ034",
-            "NYZ035",
-            "VTZ009",
-            "VTZ010",
-            "VTZ011",
-            "VTZ018",
-            "VTZ019",
-            "VTZ020",
-            "VTZ021"
-          ]
-        },
-        "headline": "Flood Watch issued December 24 at 1:34PM EST until December 26 at 4:00AM EST by NWS Burlington VT",
-        "id": "urn:oid:2.49.0.1.840.0.354421e319ec7b9193edcb225f5228f2964857ac.001.1",
-        "instruction": "You should monitor later forecasts and be alert for possible Flood\nWarnings. Those living in areas prone to flooding should be prepared\nto take action should flooding develop.",
-        "language": "en-US",
-        "messageType": "Update",
-        "note": null,
-        "onset": "2026-12-24T13:34:00-05:00",
-        "parameters": {
-          "AWIPSidentifier": [
-            "FFABTV"
-          ],
-          "BLOCKCHANNEL": [
-            "EAS",
-            "NWEM",
-            "CMAS"
-          ],
-          "EAS-ORG": [
-            "WXR"
-          ],
-          "NWSheadline": [
-            "FLOOD WATCH REMAINS IN EFFECT THROUGH LATE FRIDAY NIGHT"
-          ],
-          "VTEC": [
-            "/O.CON.KBTV.FA.A.0004.000000T0000Z-261226T0900Z/"
-          ],
-          "WMOidentifier": [
-            "WGUS61 KBTV 241834"
-          ],
-          "eventEndingTime": [
-            "2026-12-26T04:00:00-05:00"
-          ],
-          "expiredReferences": [
-            "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.a0883c3249a12a61b96862816d55f44e8c7f8203.001.1,2026-12-23T12:56:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.82c5bffc78d6c280eac8a1ed189587183f1b7508.001.1,2026-12-23T01:09:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.a719f442c4905d7ad31b29a0ace99cd8a8f910b7.001.1,2026-12-22T11:39:00-05:00"
-          ]
-        },
-        "references": [
-          {
-            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0b7488b0c89af93eafe4d98efdb998058ee5943c.001.1",
-            "identifier": "urn:oid:2.49.0.1.840.0.0b7488b0c89af93eafe4d98efdb998058ee5943c.001.1",
-            "sender": "w-nws.webmaster@noaa.gov",
-            "sent": "2026-12-24T00:42:00-05:00"
-          }
-        ],
-        "response": "Prepare",
-        "scope": "Public",
-        "sender": "w-nws.webmaster@noaa.gov",
-        "senderName": "NWS Burlington VT",
-        "sent": "2026-12-24T13:34:00-05:00",
-        "severity": "Severe",
-        "status": "Actual",
-        "urgency": "Future",
         "web": "http://www.weather.gov"
       },
       "type": "Feature"
@@ -614,5 +785,5 @@
   ],
   "title": "Current watches, warnings, and advisories for Vermont",
   "type": "FeatureCollection",
-  "updated": "2026-12-25T03:10:12+00:00"
+  "updated": "2026-12-25T06:23:01+00:00"
 }
