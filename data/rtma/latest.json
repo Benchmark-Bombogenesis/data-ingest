@@ -1,12 +1,12 @@
 {
-  "analysis_time": "2026-12-25T20:00:00Z",
+  "analysis_time": "2026-12-25T21:00:00Z",
   "bounds": {
     "east": -66.5,
     "north": 47.5,
     "south": 38.5,
     "west": -80.5
   },
-  "fetched": "2026-12-25T21:08:00Z",
+  "fetched": "2026-12-25T22:08:00Z",
   "fields": {
     "dewpoint": {
       "grid": "grid_dewpoint.json",
@@ -72,8 +72,8 @@
         ],
         "units": "\u00b0F"
       },
-      "max": 62.2,
-      "min": 6.8,
+      "max": 59.1,
+      "min": 8.3,
       "points": [
         {
           "lat": 44.48,
@@ -85,31 +85,31 @@
           "lat": 44.26,
           "lon": -72.58,
           "name": "Montpelier VT",
-          "value": 26.1
+          "value": 23.8
         },
         {
           "lat": 42.65,
           "lon": -73.75,
           "name": "Albany NY",
-          "value": 23.3
+          "value": 24.4
         },
         {
           "lat": 42.36,
           "lon": -71.06,
           "name": "Boston MA",
-          "value": 27.7
+          "value": 26.3
         },
         {
           "lat": 43.66,
           "lon": -70.26,
           "name": "Portland ME",
-          "value": 33.1
+          "value": 33.0
         },
         {
           "lat": 40.71,
           "lon": -74.01,
           "name": "New York NY",
-          "value": 17.6
+          "value": 19.7
         }
       ],
       "units": "\u00b0F"
@@ -374,44 +374,44 @@
         ],
         "units": "mph"
       },
-      "max": 59.4,
-      "min": 3.6,
+      "max": 56.3,
+      "min": 7.7,
       "points": [
         {
           "lat": 44.48,
           "lon": -73.21,
           "name": "Burlington VT",
-          "value": 29.2
+          "value": 19.5
         },
         {
           "lat": 44.26,
           "lon": -72.58,
           "name": "Montpelier VT",
-          "value": 15.5
+          "value": 23.2
         },
         {
           "lat": 42.65,
           "lon": -73.75,
           "name": "Albany NY",
-          "value": 23.0
+          "value": 21.5
         },
         {
           "lat": 42.36,
           "lon": -71.06,
           "name": "Boston MA",
-          "value": 31.0
+          "value": 27.7
         },
         {
           "lat": 43.66,
           "lon": -70.26,
           "name": "Portland ME",
-          "value": 26.1
+          "value": 25.2
         },
         {
           "lat": 40.71,
           "lon": -74.01,
           "name": "New York NY",
-          "value": 31.2
+          "value": 29.7
         }
       ],
       "units": "mph"
@@ -456,44 +456,44 @@
         ],
         "units": "hPa"
       },
-      "max": 1019.5,
-      "min": 807.5,
+      "max": 1020.6,
+      "min": 809.2,
       "points": [
         {
           "lat": 44.48,
           "lon": -73.21,
           "name": "Burlington VT",
-          "value": 1000.7
+          "value": 1001.5
         },
         {
           "lat": 44.26,
           "lon": -72.58,
           "name": "Montpelier VT",
-          "value": 980.8
+          "value": 982.2
         },
         {
           "lat": 42.65,
           "lon": -73.75,
           "name": "Albany NY",
-          "value": 1005.3
+          "value": 1006.3
         },
         {
           "lat": 42.36,
           "lon": -71.06,
           "name": "Boston MA",
-          "value": 1005.7
+          "value": 1006.9
         },
         {
           "lat": 43.66,
           "lon": -70.26,
           "name": "Portland ME",
-          "value": 1003.0
+          "value": 1004.4
         },
         {
           "lat": 40.71,
           "lon": -74.01,
           "name": "New York NY",
-          "value": 1013.8
+          "value": 1015.0
         }
       ],
       "units": "hPa"
@@ -562,44 +562,44 @@
         ],
         "units": "\u00b0F"
       },
-      "max": 63.3,
-      "min": 6.8,
+      "max": 59.1,
+      "min": 9.1,
       "points": [
         {
           "lat": 44.48,
           "lon": -73.21,
           "name": "Burlington VT",
-          "value": 35.7
+          "value": 35.2
         },
         {
           "lat": 44.26,
           "lon": -72.58,
           "name": "Montpelier VT",
-          "value": 32.3
+          "value": 32.7
         },
         {
           "lat": 42.65,
           "lon": -73.75,
           "name": "Albany NY",
-          "value": 35.4
+          "value": 35.0
         },
         {
           "lat": 42.36,
           "lon": -71.06,
           "name": "Boston MA",
-          "value": 38.4
+          "value": 37.7
         },
         {
           "lat": 43.66,
           "lon": -70.26,
           "name": "Portland ME",
-          "value": 37.8
+          "value": 39.6
         },
         {
           "lat": 40.71,
           "lon": -74.01,
           "name": "New York NY",
-          "value": 39.0
+          "value": 39.6
         }
       ],
       "units": "\u00b0F"
@@ -934,44 +934,44 @@
         ],
         "units": "mph"
       },
-      "max": 54.0,
+      "max": 47.1,
       "min": 0.0,
       "points": [
         {
           "lat": 44.48,
           "lon": -73.21,
           "name": "Burlington VT",
-          "value": 17.5
+          "value": 14.6
         },
         {
           "lat": 44.26,
           "lon": -72.58,
           "name": "Montpelier VT",
-          "value": 5.0
+          "value": 3.8
         },
         {
           "lat": 42.65,
           "lon": -73.75,
           "name": "Albany NY",
-          "value": 12.6
+          "value": 8.3
         },
         {
           "lat": 42.36,
           "lon": -71.06,
           "name": "Boston MA",
-          "value": 14.0
+          "value": 11.6
         },
         {
           "lat": 43.66,
           "lon": -70.26,
           "name": "Portland ME",
-          "value": 11.0
+          "value": 12.4
         },
         {
           "lat": 40.71,
           "lon": -74.01,
           "name": "New York NY",
-          "value": 21.7
+          "value": 23.7
         }
       ],
       "units": "mph"
