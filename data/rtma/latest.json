@@ -6,7 +6,7 @@
     "south": 38.5,
     "west": -80.5
   },
-  "fetched": "2026-12-25T02:50:00Z",
+  "fetched": "2026-12-25T03:10:00Z",
   "fields": {
     "dewpoint": {
       "grid": "grid_dewpoint.json",
