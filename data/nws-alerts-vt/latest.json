@@ -13,6 +13,124 @@
         "coordinates": [
           [
             [
+              -72.56,
+              43.54
+            ],
+            [
+              -72.86,
+              43.61
+            ],
+            [
+              -72.79,
+              43.69
+            ],
+            [
+              -72.46,
+              43.65
+            ],
+            [
+              -72.56,
+              43.54
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ea14d019fedc38c08cc5da2c6b59ff24b51fbf65.001.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ea14d019fedc38c08cc5da2c6b59ff24b51fbf65.001.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/county/VTC021",
+          "https://api.weather.gov/zones/county/VTC027"
+        ],
+        "areaDesc": "Rutland, VT; Windsor, VT",
+        "category": "Met",
+        "certainty": "Likely",
+        "code": "IPAWSv1.0",
+        "description": "* WHAT...Flooding caused by excessive rainfall continues.\n\n* WHERE...Eastern Rutland County in southern Vermont...\nCentral Windsor County in southern Vermont...\n\n* WHEN...Until 500 PM EST.\n\n* IMPACTS...Flooding of the Ottauquechee River is occurring.\n\n* ADDITIONAL DETAILS...\n- At 1238 PM EST, the Ottauquechee River is currently above minor\nflood stage, at 6.7 feet. It will fall below flood stage by this\nevening. High water will affect low-lying properties along the\nriver near Route 4 from Killington to Bridgewater. River Road in\nBridgewater Corners will experience minor flooding.\n- Flooding impacts will continue, but no additional rainfall is\nexpected.\n- http://www.weather.gov/safety/flood",
+        "effective": "2026-12-25T12:46:00-05:00",
+        "ends": "2026-12-25T17:00:00-05:00",
+        "event": "Flood Warning",
+        "eventCode": {
+          "NationalWeatherService": [
+            "FAW"
+          ],
+          "SAME": [
+            "FLW"
+          ]
+        },
+        "expires": "2026-12-25T17:00:00-05:00",
+        "geocode": {
+          "SAME": [
+            "050021",
+            "050027"
+          ],
+          "UGC": [
+            "VTC021",
+            "VTC027"
+          ]
+        },
+        "headline": "Flood Warning issued December 25 at 12:46PM EST until December 25 at 5:00PM EST by NWS Burlington VT",
+        "id": "urn:oid:2.49.0.1.840.0.ea14d019fedc38c08cc5da2c6b59ff24b51fbf65.001.1",
+        "instruction": "Turn around, don't drown when encountering flooded roads. Most flood\ndeaths occur in vehicles.",
+        "language": "en-US",
+        "messageType": "Update",
+        "note": null,
+        "onset": "2026-12-25T12:46:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "FLWBTV"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "EAS-ORG": [
+            "WXR"
+          ],
+          "NWSheadline": [
+            "FLOOD WARNING NOW IN EFFECT UNTIL 5 PM EST THIS AFTERNOON"
+          ],
+          "VTEC": [
+            "/O.EXT.KBTV.FA.W.0012.000000T0000Z-261225T2200Z/"
+          ],
+          "WMOidentifier": [
+            "WGUS41 KBTV 251746"
+          ],
+          "eventEndingTime": [
+            "2026-12-25T17:00:00-05:00"
+          ],
+          "expiredReferences": [
+            "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.3f03eccdc63c2fa9ed6133421caf8d24cf60e1f8.001.1,2026-12-25T00:53:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.951f97d47393e2a8e9df72936a0f9100975441f9.001.1,2026-12-24T19:00:00-05:00"
+          ]
+        },
+        "references": [
+          {
+            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a180bf51797d06d4d8aab8966f2fb36b98d64585.001.1",
+            "identifier": "urn:oid:2.49.0.1.840.0.a180bf51797d06d4d8aab8966f2fb36b98d64585.001.1",
+            "sender": "w-nws.webmaster@noaa.gov",
+            "sent": "2026-12-25T06:35:00-05:00"
+          }
+        ],
+        "response": "Avoid",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Burlington VT",
+        "sent": "2026-12-25T12:46:00-05:00",
+        "severity": "Severe",
+        "status": "Actual",
+        "urgency": "Expected",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
               -72.99,
               44.67
             ],
@@ -552,124 +670,6 @@
       "type": "Feature"
     },
     {
-      "geometry": {
-        "coordinates": [
-          [
-            [
-              -72.56,
-              43.54
-            ],
-            [
-              -72.86,
-              43.61
-            ],
-            [
-              -72.79,
-              43.69
-            ],
-            [
-              -72.46,
-              43.65
-            ],
-            [
-              -72.56,
-              43.54
-            ]
-          ]
-        ],
-        "type": "Polygon"
-      },
-      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a180bf51797d06d4d8aab8966f2fb36b98d64585.001.1",
-      "properties": {
-        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a180bf51797d06d4d8aab8966f2fb36b98d64585.001.1",
-        "@type": "wx:Alert",
-        "affectedZones": [
-          "https://api.weather.gov/zones/county/VTC021",
-          "https://api.weather.gov/zones/county/VTC027"
-        ],
-        "areaDesc": "Rutland, VT; Windsor, VT",
-        "category": "Met",
-        "certainty": "Likely",
-        "code": "IPAWSv1.0",
-        "description": "* WHAT...Flooding caused by excessive rainfall continues.\n\n* WHERE...Eastern Rutland County in southern Vermont...\nCentral Windsor County in southern Vermont...\n\n* WHEN...Until 100 PM EST Friday.\n\n* IMPACTS...Flooding of rivers, creeks, streams, and other low-lying\nand flood-prone locations is imminent or occurring.\n\n* ADDITIONAL DETAILS...\n- At 634 AM EST, Doppler radar and automated rain gauges indicated\nheavy rain has fallen. Flooding is ongoing in the warned area.\nBetween 1.5 and 2 inches of rain have fallen.\n- Flooding impacts will continue, but no additional rainfall is\nexpected.\n- Some locations that will experience flooding include...\nWoodstock, Bridgewater, Killington, Woodstock Village,\nBridgewater Center, Bridgewater Corners, West Bridgewater, South\nSherburne and West Woodstock.\n- http://www.weather.gov/safety/flood",
-        "effective": "2026-12-25T06:35:00-05:00",
-        "ends": "2026-12-25T13:00:00-05:00",
-        "event": "Flood Warning",
-        "eventCode": {
-          "NationalWeatherService": [
-            "FAW"
-          ],
-          "SAME": [
-            "FLW"
-          ]
-        },
-        "expires": "2026-12-25T13:00:00-05:00",
-        "geocode": {
-          "SAME": [
-            "050021",
-            "050027"
-          ],
-          "UGC": [
-            "VTC021",
-            "VTC027"
-          ]
-        },
-        "headline": "Flood Warning issued December 25 at 6:35AM EST until December 25 at 1:00PM EST by NWS Burlington VT",
-        "id": "urn:oid:2.49.0.1.840.0.a180bf51797d06d4d8aab8966f2fb36b98d64585.001.1",
-        "instruction": "Turn around, don't drown when encountering flooded roads. Most flood\ndeaths occur in vehicles.",
-        "language": "en-US",
-        "messageType": "Update",
-        "note": null,
-        "onset": "2026-12-25T06:35:00-05:00",
-        "parameters": {
-          "AWIPSidentifier": [
-            "FLWBTV"
-          ],
-          "BLOCKCHANNEL": [
-            "EAS",
-            "NWEM",
-            "CMAS"
-          ],
-          "EAS-ORG": [
-            "WXR"
-          ],
-          "NWSheadline": [
-            "FLOOD WARNING NOW IN EFFECT UNTIL 1 PM EST THIS AFTERNOON"
-          ],
-          "VTEC": [
-            "/O.EXT.KBTV.FA.W.0012.000000T0000Z-261225T1800Z/"
-          ],
-          "WMOidentifier": [
-            "WGUS41 KBTV 251135"
-          ],
-          "eventEndingTime": [
-            "2026-12-25T13:00:00-05:00"
-          ],
-          "expiredReferences": [
-            "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.951f97d47393e2a8e9df72936a0f9100975441f9.001.1,2026-12-24T19:00:00-05:00"
-          ]
-        },
-        "references": [
-          {
-            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3f03eccdc63c2fa9ed6133421caf8d24cf60e1f8.001.1",
-            "identifier": "urn:oid:2.49.0.1.840.0.3f03eccdc63c2fa9ed6133421caf8d24cf60e1f8.001.1",
-            "sender": "w-nws.webmaster@noaa.gov",
-            "sent": "2026-12-25T00:53:00-05:00"
-          }
-        ],
-        "response": "Avoid",
-        "scope": "Public",
-        "sender": "w-nws.webmaster@noaa.gov",
-        "senderName": "NWS Burlington VT",
-        "sent": "2026-12-25T06:35:00-05:00",
-        "severity": "Severe",
-        "status": "Actual",
-        "urgency": "Expected",
-        "web": "http://www.weather.gov"
-      },
-      "type": "Feature"
-    },
-    {
       "geometry": null,
       "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dfd4779f19c562ecbce615dac576ada4694b5a7a.001.1",
       "properties": {
@@ -781,5 +781,5 @@
   ],
   "title": "Current watches, warnings, and advisories for Vermont",
   "type": "FeatureCollection",
-  "updated": "2026-12-25T17:05:58+00:00"
+  "updated": "2026-12-25T18:07:46+00:00"
 }
