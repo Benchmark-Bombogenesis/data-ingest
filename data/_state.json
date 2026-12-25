@@ -71,23 +71,23 @@
     "mrms-qpe/qpe_48h.png": "2026-12-25T06:23:00+00:00",
     "mrms-qpe/qpe_72h.png": "2026-12-25T06:23:00+00:00",
     "nbm/latest.json": "2026-12-25T04:39:00+00:00",
-    "nws-alerts-vt/latest.json": "2026-12-25T06:23:00+00:00",
+    "nws-alerts-vt/latest.json": "2026-12-25T07:08:00+00:00",
     "rrfs/grid_gust_max.json": "2026-12-25T06:38:00+00:00",
     "rrfs/gust_max.png": "2026-12-25T06:38:00+00:00",
     "rrfs/latest.json": "2026-12-25T06:38:00+00:00",
-    "rtma/dewpoint.png": "2026-12-25T06:23:00+00:00",
-    "rtma/grid_dewpoint.json": "2026-12-25T06:23:00+00:00",
-    "rtma/grid_gust.json": "2026-12-25T06:23:00+00:00",
-    "rtma/grid_pressure.json": "2026-12-25T06:23:00+00:00",
-    "rtma/grid_temp.json": "2026-12-25T06:23:00+00:00",
-    "rtma/grid_visibility.json": "2026-12-25T06:23:00+00:00",
-    "rtma/grid_wind.json": "2026-12-25T06:23:00+00:00",
-    "rtma/gust.png": "2026-12-25T06:23:00+00:00",
-    "rtma/latest.json": "2026-12-25T06:23:00+00:00",
-    "rtma/pressure.png": "2026-12-25T06:23:00+00:00",
-    "rtma/temp.png": "2026-12-25T06:23:00+00:00",
-    "rtma/visibility.png": "2026-12-25T06:23:00+00:00",
-    "rtma/wind.png": "2026-12-25T06:23:00+00:00"
+    "rtma/dewpoint.png": "2026-12-25T07:08:00+00:00",
+    "rtma/grid_dewpoint.json": "2026-12-25T07:08:00+00:00",
+    "rtma/grid_gust.json": "2026-12-25T07:08:00+00:00",
+    "rtma/grid_pressure.json": "2026-12-25T07:08:00+00:00",
+    "rtma/grid_temp.json": "2026-12-25T07:08:00+00:00",
+    "rtma/grid_visibility.json": "2026-12-25T07:08:00+00:00",
+    "rtma/grid_wind.json": "2026-12-25T07:08:00+00:00",
+    "rtma/gust.png": "2026-12-25T07:08:00+00:00",
+    "rtma/latest.json": "2026-12-25T07:08:00+00:00",
+    "rtma/pressure.png": "2026-12-25T07:08:00+00:00",
+    "rtma/temp.png": "2026-12-25T07:08:00+00:00",
+    "rtma/visibility.png": "2026-12-25T07:08:00+00:00",
+    "rtma/wind.png": "2026-12-25T07:08:00+00:00"
   },
   "ecmwf-aifs": {
     "last_success": "2026-12-25T02:50:00+00:00"
@@ -105,12 +105,12 @@
     "last_success": "2026-12-25T04:39:00+00:00"
   },
   "nws-alerts-vt": {
-    "last_success": "2026-12-25T06:23:00+00:00"
+    "last_success": "2026-12-25T07:08:00+00:00"
   },
   "rrfs": {
     "last_success": "2026-12-25T06:38:00+00:00"
   },
   "rtma": {
-    "last_success": "2026-12-25T06:23:00+00:00"
+    "last_success": "2026-12-25T07:08:00+00:00"
   }
 }

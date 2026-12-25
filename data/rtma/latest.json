@@ -1,12 +1,12 @@
 {
-  "analysis_time": "2026-12-25T05:00:00Z",
+  "analysis_time": "2026-12-25T06:00:00Z",
   "bounds": {
     "east": -66.5,
     "north": 47.5,
     "south": 38.5,
     "west": -80.5
   },
-  "fetched": "2026-12-25T06:23:00Z",
+  "fetched": "2026-12-25T07:08:00Z",
   "fields": {
     "dewpoint": {
       "grid": "grid_dewpoint.json",
@@ -72,44 +72,44 @@
         ],
         "units": "\u00b0F"
       },
-      "max": 65.5,
-      "min": 13.7,
+      "max": 66.0,
+      "min": 11.5,
       "points": [
         {
           "lat": 44.48,
           "lon": -73.21,
           "name": "Burlington VT",
-          "value": 36.2
+          "value": 35.7
         },
         {
           "lat": 44.26,
           "lon": -72.58,
           "name": "Montpelier VT",
-          "value": 44.2
+          "value": 39.8
         },
         {
           "lat": 42.65,
           "lon": -73.75,
           "name": "Albany NY",
-          "value": 38.8
+          "value": 38.0
         },
         {
           "lat": 42.36,
           "lon": -71.06,
           "name": "Boston MA",
-          "value": 60.3
+          "value": 59.9
         },
         {
           "lat": 43.66,
           "lon": -70.26,
           "name": "Portland ME",
-          "value": 52.6
+          "value": 53.2
         },
         {
           "lat": 40.71,
           "lon": -74.01,
           "name": "New York NY",
-          "value": 50.5
+          "value": 47.1
         }
       ],
       "units": "\u00b0F"
@@ -120,86 +120,298 @@
       "legend": {
         "stops": [
           {
-            "color": "#e6f5ff",
-            "min": 0
+            "alpha": 0,
+            "color": "#efefef",
+            "max": 2.0,
+            "min": 0.0
           },
           {
-            "color": "#b4dcf5",
-            "min": 5
+            "alpha": 63,
+            "color": "#dbdbdb",
+            "max": 4.0,
+            "min": 2.0
           },
           {
-            "color": "#78b4e6",
-            "min": 10
+            "alpha": 128,
+            "color": "#c6c6c6",
+            "max": 6.0,
+            "min": 4.0
           },
           {
-            "color": "#3c8cd2",
-            "min": 15
+            "alpha": 191,
+            "color": "#9f9f9f",
+            "max": 8.0,
+            "min": 6.0
           },
           {
-            "color": "#50b450",
-            "min": 20
+            "alpha": 255,
+            "color": "#6e6e6e",
+            "max": 10.0,
+            "min": 8.0
           },
           {
-            "color": "#f0dc3c",
-            "min": 30
+            "alpha": 255,
+            "color": "#1f6ddb",
+            "max": 11.2,
+            "min": 10.0
           },
           {
-            "color": "#f09632",
-            "min": 40
+            "alpha": 255,
+            "color": "#2979f6",
+            "max": 12.4,
+            "min": 11.2
           },
           {
-            "color": "#dc3c28",
-            "min": 50
+            "alpha": 255,
+            "color": "#338dfa",
+            "max": 13.6,
+            "min": 12.4
           },
           {
-            "color": "#b41e78",
-            "min": 60
+            "alpha": 255,
+            "color": "#47a2ff",
+            "max": 14.8,
+            "min": 13.6
           },
           {
-            "color": "#7800a0",
-            "min": 75
+            "alpha": 255,
+            "color": "#5bb0ff",
+            "max": 16.0,
+            "min": 14.8
+          },
+          {
+            "alpha": 255,
+            "color": "#87c5ff",
+            "max": 17.2,
+            "min": 16.0
+          },
+          {
+            "alpha": 255,
+            "color": "#83c4ff",
+            "max": 18.4,
+            "min": 17.2
+          },
+          {
+            "alpha": 255,
+            "color": "#a2deff",
+            "max": 19.6,
+            "min": 18.4
+          },
+          {
+            "alpha": 255,
+            "color": "#bef8ff",
+            "max": 20.0,
+            "min": 19.6
+          },
+          {
+            "alpha": 255,
+            "color": "#1aaa1a",
+            "max": 23.1556,
+            "min": 20.0
+          },
+          {
+            "alpha": 255,
+            "color": "#27ba27",
+            "max": 25.5111,
+            "min": 23.1556
+          },
+          {
+            "alpha": 255,
+            "color": "#44db4a",
+            "max": 27.8667,
+            "min": 25.5111
+          },
+          {
+            "alpha": 255,
+            "color": "#5bfc5b",
+            "max": 30.2222,
+            "min": 27.8667
+          },
+          {
+            "alpha": 255,
+            "color": "#83ff7d",
+            "max": 32.5778,
+            "min": 30.2222
+          },
+          {
+            "alpha": 255,
+            "color": "#a2ff98",
+            "max": 34.9333,
+            "min": 32.5778
+          },
+          {
+            "alpha": 255,
+            "color": "#beffb4",
+            "max": 37.2889,
+            "min": 34.9333
+          },
+          {
+            "alpha": 255,
+            "color": "#d4ffca",
+            "max": 40.0,
+            "min": 37.2889
+          },
+          {
+            "alpha": 255,
+            "color": "#fff483",
+            "max": 42.0,
+            "min": 40.0
+          },
+          {
+            "alpha": 255,
+            "color": "#ffcc47",
+            "max": 45.68,
+            "min": 42.0
+          },
+          {
+            "alpha": 255,
+            "color": "#ffac0b",
+            "max": 48.6978,
+            "min": 45.68
+          },
+          {
+            "alpha": 255,
+            "color": "#ff6b0b",
+            "max": 51.7156,
+            "min": 48.6978
+          },
+          {
+            "alpha": 255,
+            "color": "#ff3d0b",
+            "max": 54.7333,
+            "min": 51.7156
+          },
+          {
+            "alpha": 255,
+            "color": "#ec1f0b",
+            "max": 57.7511,
+            "min": 54.7333
+          },
+          {
+            "alpha": 255,
+            "color": "#cc0b0b",
+            "max": 60.7689,
+            "min": 57.7511
+          },
+          {
+            "alpha": 255,
+            "color": "#af0d0b",
+            "max": 63.7867,
+            "min": 60.7689
+          },
+          {
+            "alpha": 255,
+            "color": "#6f473d",
+            "max": 66.8044,
+            "min": 63.7867
+          },
+          {
+            "alpha": 255,
+            "color": "#82594d",
+            "max": 69.8222,
+            "min": 66.8044
+          },
+          {
+            "alpha": 255,
+            "color": "#966f65",
+            "max": 72.84,
+            "min": 69.8222
+          },
+          {
+            "alpha": 255,
+            "color": "#ac8279",
+            "max": 75.8578,
+            "min": 72.84
+          },
+          {
+            "alpha": 255,
+            "color": "#c0998f",
+            "max": 78.8756,
+            "min": 75.8578
+          },
+          {
+            "alpha": 255,
+            "color": "#ebc9bf",
+            "max": 81.8933,
+            "min": 78.8756
+          },
+          {
+            "alpha": 255,
+            "color": "#fbe7dd",
+            "max": 84.9111,
+            "min": 81.8933
+          },
+          {
+            "alpha": 255,
+            "color": "#ffd3d3",
+            "max": 87.9289,
+            "min": 84.9111
+          },
+          {
+            "alpha": 255,
+            "color": "#ffabab",
+            "max": 90.9467,
+            "min": 87.9289
+          },
+          {
+            "alpha": 255,
+            "color": "#eb6e6e",
+            "max": 93.9644,
+            "min": 90.9467
+          },
+          {
+            "alpha": 255,
+            "color": "#d34848",
+            "max": 96.9822,
+            "min": 93.9644
+          },
+          {
+            "alpha": 255,
+            "color": "#ae2b28",
+            "max": 100.0,
+            "min": 96.9822
           }
         ],
         "units": "mph"
       },
-      "max": 71.6,
+      "max": 72.0,
       "min": 0.0,
       "points": [
         {
           "lat": 44.48,
           "lon": -73.21,
           "name": "Burlington VT",
-          "value": 25.1
+          "value": 19.7
         },
         {
           "lat": 44.26,
           "lon": -72.58,
           "name": "Montpelier VT",
-          "value": 19.1
+          "value": 18.2
         },
         {
           "lat": 42.65,
           "lon": -73.75,
           "name": "Albany NY",
-          "value": 20.1
+          "value": 9.5
         },
         {
           "lat": 42.36,
           "lon": -71.06,
           "name": "Boston MA",
-          "value": 17.5
+          "value": 19.7
         },
         {
           "lat": 43.66,
           "lon": -70.26,
           "name": "Portland ME",
-          "value": 30.6
+          "value": 36.4
         },
         {
           "lat": 40.71,
           "lon": -74.01,
           "name": "New York NY",
-          "value": 23.5
+          "value": 17.3
         }
       ],
       "units": "mph"
@@ -244,44 +456,44 @@
         ],
         "units": "hPa"
       },
-      "max": 1020.9,
-      "min": 815.4,
+      "max": 1020.7,
+      "min": 814.4,
       "points": [
         {
           "lat": 44.48,
           "lon": -73.21,
           "name": "Burlington VT",
-          "value": 997.3
+          "value": 996.8
         },
         {
           "lat": 44.26,
           "lon": -72.58,
           "name": "Montpelier VT",
-          "value": 975.4
+          "value": 976.2
         },
         {
           "lat": 42.65,
           "lon": -73.75,
           "name": "Albany NY",
-          "value": 997.4
+          "value": 998.3
         },
         {
           "lat": 42.36,
           "lon": -71.06,
           "name": "Boston MA",
-          "value": 998.2
+          "value": 996.5
         },
         {
           "lat": 43.66,
           "lon": -70.26,
           "name": "Portland ME",
-          "value": 1000.3
+          "value": 997.0
         },
         {
           "lat": 40.71,
           "lon": -74.01,
           "name": "New York NY",
-          "value": 1000.5
+          "value": 1000.9
         }
       ],
       "units": "hPa"
@@ -350,44 +562,44 @@
         ],
         "units": "\u00b0F"
       },
-      "max": 69.1,
-      "min": 14.8,
+      "max": 69.2,
+      "min": 14.3,
       "points": [
         {
           "lat": 44.48,
           "lon": -73.21,
           "name": "Burlington VT",
-          "value": 39.1
+          "value": 38.3
         },
         {
           "lat": 44.26,
           "lon": -72.58,
           "name": "Montpelier VT",
-          "value": 45.8
+          "value": 41.8
         },
         {
           "lat": 42.65,
           "lon": -73.75,
           "name": "Albany NY",
-          "value": 41.2
+          "value": 40.0
         },
         {
           "lat": 42.36,
           "lon": -71.06,
           "name": "Boston MA",
-          "value": 62.3
+          "value": 61.8
         },
         {
           "lat": 43.66,
           "lon": -70.26,
           "name": "Portland ME",
-          "value": 52.6
+          "value": 53.2
         },
         {
           "lat": 40.71,
           "lon": -74.01,
           "name": "New York NY",
-          "value": 52.1
+          "value": 49.0
         }
       ],
       "units": "\u00b0F"
@@ -427,37 +639,37 @@
           "lat": 44.48,
           "lon": -73.21,
           "name": "Burlington VT",
-          "value": 5.9
+          "value": 6.3
         },
         {
           "lat": 44.26,
           "lon": -72.58,
           "name": "Montpelier VT",
-          "value": 5.1
+          "value": 5.3
         },
         {
           "lat": 42.65,
           "lon": -73.75,
           "name": "Albany NY",
-          "value": 4.6
+          "value": 4.7
         },
         {
           "lat": 42.36,
           "lon": -71.06,
           "name": "Boston MA",
-          "value": 5.1
+          "value": 4.1
         },
         {
           "lat": 43.66,
           "lon": -70.26,
           "name": "Portland ME",
-          "value": 5.2
+          "value": 9.6
         },
         {
           "lat": 40.71,
           "lon": -74.01,
           "name": "New York NY",
-          "value": 8.0
+          "value": 9.9
         }
       ],
       "units": "mi"
@@ -468,86 +680,298 @@
       "legend": {
         "stops": [
           {
-            "color": "#e6f5ff",
-            "min": 0
+            "alpha": 0,
+            "color": "#efefef",
+            "max": 2.0,
+            "min": 0.0
           },
           {
-            "color": "#b4dcf5",
-            "min": 5
+            "alpha": 63,
+            "color": "#dbdbdb",
+            "max": 4.0,
+            "min": 2.0
           },
           {
-            "color": "#78b4e6",
-            "min": 10
+            "alpha": 128,
+            "color": "#c6c6c6",
+            "max": 6.0,
+            "min": 4.0
           },
           {
-            "color": "#3c8cd2",
-            "min": 15
+            "alpha": 191,
+            "color": "#9f9f9f",
+            "max": 8.0,
+            "min": 6.0
           },
           {
-            "color": "#50b450",
-            "min": 20
+            "alpha": 255,
+            "color": "#6e6e6e",
+            "max": 10.0,
+            "min": 8.0
           },
           {
-            "color": "#f0dc3c",
-            "min": 30
+            "alpha": 255,
+            "color": "#1f6ddb",
+            "max": 11.2,
+            "min": 10.0
           },
           {
-            "color": "#f09632",
-            "min": 40
+            "alpha": 255,
+            "color": "#2979f6",
+            "max": 12.4,
+            "min": 11.2
           },
           {
-            "color": "#dc3c28",
-            "min": 50
+            "alpha": 255,
+            "color": "#338dfa",
+            "max": 13.6,
+            "min": 12.4
           },
           {
-            "color": "#b41e78",
-            "min": 60
+            "alpha": 255,
+            "color": "#47a2ff",
+            "max": 14.8,
+            "min": 13.6
           },
           {
-            "color": "#7800a0",
-            "min": 75
+            "alpha": 255,
+            "color": "#5bb0ff",
+            "max": 16.0,
+            "min": 14.8
+          },
+          {
+            "alpha": 255,
+            "color": "#87c5ff",
+            "max": 17.2,
+            "min": 16.0
+          },
+          {
+            "alpha": 255,
+            "color": "#83c4ff",
+            "max": 18.4,
+            "min": 17.2
+          },
+          {
+            "alpha": 255,
+            "color": "#a2deff",
+            "max": 19.6,
+            "min": 18.4
+          },
+          {
+            "alpha": 255,
+            "color": "#bef8ff",
+            "max": 20.0,
+            "min": 19.6
+          },
+          {
+            "alpha": 255,
+            "color": "#1aaa1a",
+            "max": 23.1556,
+            "min": 20.0
+          },
+          {
+            "alpha": 255,
+            "color": "#27ba27",
+            "max": 25.5111,
+            "min": 23.1556
+          },
+          {
+            "alpha": 255,
+            "color": "#44db4a",
+            "max": 27.8667,
+            "min": 25.5111
+          },
+          {
+            "alpha": 255,
+            "color": "#5bfc5b",
+            "max": 30.2222,
+            "min": 27.8667
+          },
+          {
+            "alpha": 255,
+            "color": "#83ff7d",
+            "max": 32.5778,
+            "min": 30.2222
+          },
+          {
+            "alpha": 255,
+            "color": "#a2ff98",
+            "max": 34.9333,
+            "min": 32.5778
+          },
+          {
+            "alpha": 255,
+            "color": "#beffb4",
+            "max": 37.2889,
+            "min": 34.9333
+          },
+          {
+            "alpha": 255,
+            "color": "#d4ffca",
+            "max": 40.0,
+            "min": 37.2889
+          },
+          {
+            "alpha": 255,
+            "color": "#fff483",
+            "max": 42.0,
+            "min": 40.0
+          },
+          {
+            "alpha": 255,
+            "color": "#ffcc47",
+            "max": 45.68,
+            "min": 42.0
+          },
+          {
+            "alpha": 255,
+            "color": "#ffac0b",
+            "max": 48.6978,
+            "min": 45.68
+          },
+          {
+            "alpha": 255,
+            "color": "#ff6b0b",
+            "max": 51.7156,
+            "min": 48.6978
+          },
+          {
+            "alpha": 255,
+            "color": "#ff3d0b",
+            "max": 54.7333,
+            "min": 51.7156
+          },
+          {
+            "alpha": 255,
+            "color": "#ec1f0b",
+            "max": 57.7511,
+            "min": 54.7333
+          },
+          {
+            "alpha": 255,
+            "color": "#cc0b0b",
+            "max": 60.7689,
+            "min": 57.7511
+          },
+          {
+            "alpha": 255,
+            "color": "#af0d0b",
+            "max": 63.7867,
+            "min": 60.7689
+          },
+          {
+            "alpha": 255,
+            "color": "#6f473d",
+            "max": 66.8044,
+            "min": 63.7867
+          },
+          {
+            "alpha": 255,
+            "color": "#82594d",
+            "max": 69.8222,
+            "min": 66.8044
+          },
+          {
+            "alpha": 255,
+            "color": "#966f65",
+            "max": 72.84,
+            "min": 69.8222
+          },
+          {
+            "alpha": 255,
+            "color": "#ac8279",
+            "max": 75.8578,
+            "min": 72.84
+          },
+          {
+            "alpha": 255,
+            "color": "#c0998f",
+            "max": 78.8756,
+            "min": 75.8578
+          },
+          {
+            "alpha": 255,
+            "color": "#ebc9bf",
+            "max": 81.8933,
+            "min": 78.8756
+          },
+          {
+            "alpha": 255,
+            "color": "#fbe7dd",
+            "max": 84.9111,
+            "min": 81.8933
+          },
+          {
+            "alpha": 255,
+            "color": "#ffd3d3",
+            "max": 87.9289,
+            "min": 84.9111
+          },
+          {
+            "alpha": 255,
+            "color": "#ffabab",
+            "max": 90.9467,
+            "min": 87.9289
+          },
+          {
+            "alpha": 255,
+            "color": "#eb6e6e",
+            "max": 93.9644,
+            "min": 90.9467
+          },
+          {
+            "alpha": 255,
+            "color": "#d34848",
+            "max": 96.9822,
+            "min": 93.9644
+          },
+          {
+            "alpha": 255,
+            "color": "#ae2b28",
+            "max": 100.0,
+            "min": 96.9822
           }
         ],
         "units": "mph"
       },
-      "max": 53.6,
+      "max": 54.5,
       "min": 0.0,
       "points": [
         {
           "lat": 44.48,
           "lon": -73.21,
           "name": "Burlington VT",
-          "value": 12.6
+          "value": 14.0
         },
         {
           "lat": 44.26,
           "lon": -72.58,
           "name": "Montpelier VT",
-          "value": 7.0
+          "value": 7.3
         },
         {
           "lat": 42.65,
           "lon": -73.75,
           "name": "Albany NY",
-          "value": 8.0
+          "value": 3.4
         },
         {
           "lat": 42.36,
           "lon": -71.06,
           "name": "Boston MA",
-          "value": 10.4
+          "value": 11.4
         },
         {
           "lat": 43.66,
           "lon": -70.26,
           "name": "Portland ME",
-          "value": 20.0
+          "value": 22.4
         },
         {
           "lat": 40.71,
           "lon": -74.01,
           "name": "New York NY",
-          "value": 12.2
+          "value": 11.4
         }
       ],
       "units": "mph"
