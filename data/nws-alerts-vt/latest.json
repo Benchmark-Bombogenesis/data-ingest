@@ -13,6 +13,155 @@
         "coordinates": [
           [
             [
+              -72.04,
+              44.31
+            ],
+            [
+              -72.06,
+              44.36
+            ],
+            [
+              -72.04,
+              44.43
+            ],
+            [
+              -72.02,
+              44.53
+            ],
+            [
+              -72,
+              44.56
+            ],
+            [
+              -71.99,
+              44.6
+            ],
+            [
+              -71.96,
+              44.6
+            ],
+            [
+              -71.97,
+              44.57
+            ],
+            [
+              -71.95,
+              44.59
+            ],
+            [
+              -71.93,
+              44.59
+            ],
+            [
+              -71.96,
+              44.55
+            ],
+            [
+              -71.99,
+              44.49
+            ],
+            [
+              -71.99,
+              44.41
+            ],
+            [
+              -72.03,
+              44.36
+            ],
+            [
+              -72.02,
+              44.31
+            ],
+            [
+              -72.04,
+              44.31
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.379dc96367ecd6ec70a453324c68ae00b23ab37d.001.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.379dc96367ecd6ec70a453324c68ae00b23ab37d.001.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/county/VTC005"
+        ],
+        "areaDesc": "Caledonia, VT",
+        "category": "Met",
+        "certainty": "Likely",
+        "code": "IPAWSv1.0",
+        "description": "...The National Weather Service in Burlington has issued a Flood\nWarning for the following rivers in Vermont...\n\nPassumpsic River at Passumpsic affecting Caledonia County.\n\nFor the Passumpsic River...including Passumpsic...Minor flooding is\nforecast.\n\n* WHAT...Minor flooding is occurring and minor flooding is forecast.\n\n* WHERE...Passumpsic River at Passumpsic.\n\n* WHEN...From this afternoon to late tonight.\n\n* IMPACTS...At 14.0 feet, Low lying trailer homes near the river will\nsee some minor flooding.\n\n* ADDITIONAL DETAILS...\n- At 3:15 PM EST Friday the stage was 14.3 feet.\n- Recent Activity...The maximum river stage in the 24 hours ending\nat 3:15 PM EST Friday was 14.3 feet.\n- Forecast...The river will crest within the next few hours and\nthen is expected to fall below flood stage this evening and\ncontinue falling to 5.4 feet early Monday afternoon.\n- Flood stage is 14.0 feet.\n- http://www.weather.gov/safety/flood",
+        "effective": "2026-12-25T15:49:00-05:00",
+        "ends": "2026-12-26T02:00:00-05:00",
+        "event": "Flood Warning",
+        "eventCode": {
+          "NationalWeatherService": [
+            "FLW"
+          ],
+          "SAME": [
+            "FLW"
+          ]
+        },
+        "expires": "2026-12-26T02:00:00-05:00",
+        "geocode": {
+          "SAME": [
+            "050005"
+          ],
+          "UGC": [
+            "VTC005"
+          ]
+        },
+        "headline": "Flood Warning issued December 25 at 3:49PM EST until December 26 at 2:00AM EST by NWS Burlington VT",
+        "id": "urn:oid:2.49.0.1.840.0.379dc96367ecd6ec70a453324c68ae00b23ab37d.001.1",
+        "instruction": "Turn around, don't drown when encountering flooded roads. Most flood\ndeaths occur in vehicles.\n\nCaution is urged when walking near riverbanks.\n\nAdditional information is available at www.weather.gov.\n\nThe next statement will be issued late tonight at 200 AM EST.",
+        "language": "en-US",
+        "messageType": "Alert",
+        "note": null,
+        "onset": "2026-12-25T15:49:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "FLWBTV"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "EAS-ORG": [
+            "WXR"
+          ],
+          "NWSheadline": [
+            "FLOOD WARNING IN EFFECT FROM THIS AFTERNOON TO LATE TONIGHT"
+          ],
+          "VTEC": [
+            "/O.NEW.KBTV.FL.W.0013.261225T2049Z-261226T0700Z/"
+          ],
+          "WMOidentifier": [
+            "WGUS41 KBTV 252049"
+          ],
+          "eventEndingTime": [
+            "2026-12-26T02:00:00-05:00"
+          ]
+        },
+        "references": [],
+        "response": "Avoid",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Burlington VT",
+        "sent": "2026-12-25T15:49:00-05:00",
+        "severity": "Severe",
+        "status": "Actual",
+        "urgency": "Expected",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
               -72.99,
               44.67
             ],
@@ -437,5 +586,5 @@
   ],
   "title": "Current watches, warnings, and advisories for Vermont",
   "type": "FeatureCollection",
-  "updated": "2026-12-25T20:05:45+00:00"
+  "updated": "2026-12-25T21:05:49+00:00"
 }
