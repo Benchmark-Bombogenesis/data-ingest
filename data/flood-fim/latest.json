@@ -8,21 +8,19 @@
         44.33827
       ],
       "crest": {
-        "category": "action",
-        "issued": "2026-12-25T16:15:00Z",
-        "mapped_stage": 7.0,
-        "stage": 7.8,
-        "time": "2026-12-25T18:00:00Z"
+        "category": null,
+        "issued": "2026-12-26T02:18:00Z",
+        "stage": 4.7,
+        "time": "2026-12-26T06:00:00Z"
       },
       "file": "BETN3.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/betn3",
       "lat": 44.2268,
       "layers": [
         "action",
-        "crest",
         "major",
         "minor",
         "moderate",
@@ -34,8 +32,8 @@
       "name": "Ammonoosuc River at Bethlehem",
       "observed": {
         "category": null,
-        "stage": 5.71,
-        "time": "2026-12-25T23:30:00Z"
+        "stage": 5.27,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {
         "action": 6,
@@ -65,8 +63,8 @@
       "name": "Au Sable River below Au Sable Forks",
       "observed": {
         "category": null,
-        "stage": 5.36,
-        "time": "2026-12-25T23:15:00Z"
+        "stage": 5.04,
+        "time": "2026-12-26T02:15:00Z"
       },
       "thresholds": {
         "action": 7
@@ -87,8 +85,8 @@
       },
       "file": "RUMN3.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00",
-        "rfc_5day_max": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00",
+        "rfc_5day_max": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/rumn3",
       "lat": 43.7956,
@@ -106,8 +104,8 @@
       "name": "Baker River at Rumney",
       "observed": {
         "category": null,
-        "stage": 4.76,
-        "time": "2026-12-25T23:30:00Z"
+        "stage": 4.32,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {
         "action": 8,
@@ -125,12 +123,15 @@
       ],
       "crest": null,
       "file": "COVV1.json",
-      "forecast_reference": {},
+      "forecast_reference": {
+        "nwm_analysis": "2026-12-26 02:00:00"
+      },
       "hydrograph": "https://water.noaa.gov/gauges/covv1",
       "lat": 44.871388888889,
       "layers": [
         "action",
         "minor",
+        "nwm_analysis",
         "observed"
       ],
       "lid": "COVV1",
@@ -140,8 +141,8 @@
       "observed": {
         "category": "minor",
         "mapped_stage": 8.0,
-        "stage": 8.3,
-        "time": "2026-12-25T23:30:00Z"
+        "stage": 8.45,
+        "time": "2026-12-26T03:30:00Z"
       },
       "thresholds": {
         "action": 7,
@@ -158,7 +159,7 @@
       "crest": null,
       "file": "ARLV1.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/arlv1",
       "lat": 43.077222222222,
@@ -171,8 +172,8 @@
       "name": "Battenkill at Arlington",
       "observed": {
         "category": "moderate",
-        "stage": 7.3,
-        "time": "2026-12-25T23:00:00Z"
+        "stage": 7.17,
+        "time": "2026-12-26T03:00:00Z"
       },
       "thresholds": {
         "action": 5,
@@ -189,21 +190,19 @@
         45.01663
       ],
       "crest": {
-        "category": "minor",
-        "issued": "2026-12-25T23:07:00Z",
-        "mapped_stage": 8.0,
-        "stage": 8.2,
-        "time": "2026-12-26T00:00:00Z"
+        "category": null,
+        "issued": "2026-12-26T01:38:00Z",
+        "stage": 7.2,
+        "time": "2026-12-26T06:00:00Z"
       },
       "file": "WLBN6.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/wlbn6",
       "lat": 44.358333333333,
       "layers": [
         "action",
-        "crest",
         "major",
         "minor",
         "moderate",
@@ -215,10 +214,10 @@
       "mapped": true,
       "name": "Boquet River above Willsboro",
       "observed": {
-        "category": "minor",
-        "mapped_stage": 8.0,
-        "stage": 8.11,
-        "time": "2026-12-25T23:30:00Z"
+        "category": "action",
+        "mapped_stage": 7.5,
+        "stage": 7.56,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {
         "action": 7.5,
@@ -236,15 +235,15 @@
       ],
       "crest": {
         "category": "action",
-        "issued": "2026-12-25T16:15:00Z",
-        "mapped_stage": 10.0,
-        "stage": 10.3,
-        "time": "2026-12-25T18:00:00Z"
+        "issued": "2026-12-26T02:18:00Z",
+        "mapped_stage": 9.0,
+        "stage": 9.1,
+        "time": "2026-12-26T06:00:00Z"
       },
       "file": "WELV1.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00",
-        "rfc_5day_max": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00",
+        "rfc_5day_max": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/welv1",
       "lat": 44.1534,
@@ -263,8 +262,8 @@
       "name": "Connecticut River at Wells River",
       "observed": {
         "category": null,
-        "stage": 8.83,
-        "time": "2026-12-25T23:30:00Z"
+        "stage": 8.88,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {
         "action": 9,
@@ -282,14 +281,14 @@
       ],
       "crest": {
         "category": null,
-        "issued": "2026-12-25T16:15:00Z",
-        "stage": 18.5,
-        "time": "2026-12-26T00:00:00Z"
+        "issued": "2026-12-26T02:18:00Z",
+        "stage": 15.8,
+        "time": "2026-12-26T06:00:00Z"
       },
       "file": "WLBN3.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00",
-        "rfc_5day_max": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00",
+        "rfc_5day_max": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/wlbn3",
       "lat": 43.6462,
@@ -307,8 +306,8 @@
       "name": "Connecticut River at West Lebanon",
       "observed": {
         "category": null,
-        "stage": 16.36,
-        "time": "2026-12-25T23:30:00Z"
+        "stage": 16,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {
         "action": 20,
@@ -327,7 +326,7 @@
       "crest": null,
       "file": "NFFV1.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/nffv1",
       "lat": 44.1825,
@@ -344,8 +343,8 @@
       "name": "Dog River at Northfield Falls",
       "observed": {
         "category": null,
-        "stage": 3.04,
-        "time": "2026-12-25T23:30:00Z"
+        "stage": 2.78,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {
         "action": 7,
@@ -383,8 +382,8 @@
       "name": "East Branch of the Ausable River at Au Sable Forks",
       "observed": {
         "category": null,
-        "stage": 5.11,
-        "time": "2026-12-25T23:15:00Z"
+        "stage": 4.75,
+        "time": "2026-12-26T02:15:00Z"
       },
       "thresholds": {
         "action": 6,
@@ -419,8 +418,8 @@
       "name": "Grass River at Chase Mills",
       "observed": {
         "category": null,
-        "stage": 5.69,
-        "time": "2026-12-25T23:00:00Z"
+        "stage": 5.73,
+        "time": "2026-12-26T03:00:00Z"
       },
       "thresholds": {
         "action": 7
@@ -466,7 +465,7 @@
       },
       "file": "CZRN6.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/czrn6",
       "lat": 44.999722,
@@ -483,8 +482,8 @@
       "name": "Great Chazy River at Perry Mills",
       "observed": {
         "category": null,
-        "stage": 5.39,
-        "time": "2026-12-25T23:00:00Z"
+        "stage": 5.2,
+        "time": "2026-12-26T03:00:00Z"
       },
       "thresholds": {
         "action": 8,
@@ -503,8 +502,8 @@
       "crest": null,
       "file": "NWCN6.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00",
-        "rfc_5day_max": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00",
+        "rfc_5day_max": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/nwcn6",
       "lat": 43.966111,
@@ -520,8 +519,8 @@
       "name": "Hudson River near Newcomb",
       "observed": {
         "category": null,
-        "stage": 7.79,
-        "time": "2026-12-25T23:30:00Z"
+        "stage": 7.86,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {
         "action": 9,
@@ -538,12 +537,14 @@
       "crest": null,
       "file": "BURV1.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00",
+        "rfc_5day_max": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/burv1",
       "lat": 44.476111111111,
       "layers": [
-        "nwm_analysis"
+        "nwm_analysis",
+        "rfc_5day_max"
       ],
       "lid": "BURV1",
       "lon": -73.221944444444,
@@ -551,8 +552,8 @@
       "name": "Lake Champlain at Burlington",
       "observed": {
         "category": null,
-        "stage": 94.61,
-        "time": "2026-12-26T00:00:00Z"
+        "stage": 94.69,
+        "time": "2026-12-26T03:00:00Z"
       },
       "thresholds": {
         "action": 99,
@@ -576,8 +577,8 @@
       },
       "file": "GEOV1.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00",
-        "rfc_5day_max": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00",
+        "rfc_5day_max": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/geov1",
       "lat": 44.679166666667,
@@ -592,8 +593,8 @@
       "name": "Lamoille River at East Georgia",
       "observed": {
         "category": null,
-        "stage": 9.22,
-        "time": "2026-12-25T23:30:00Z"
+        "stage": 9.39,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {
         "action": 10
@@ -614,8 +615,8 @@
       },
       "file": "JVLV1.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00",
-        "rfc_5day_max": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00",
+        "rfc_5day_max": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/jvlv1",
       "lat": 44.644166666667,
@@ -628,9 +629,9 @@
       "mapped": false,
       "name": "Lamoille River at Jeffersonville",
       "observed": {
-        "category": "minor",
-        "stage": 450.35,
-        "time": "2026-12-25T23:15:00Z"
+        "category": "action",
+        "stage": 449.91,
+        "time": "2026-12-26T03:15:00Z"
       },
       "thresholds": {
         "action": 447,
@@ -647,27 +648,24 @@
         44.69941
       ],
       "crest": {
-        "category": "action",
-        "issued": "2026-12-25T23:07:00Z",
-        "mapped_stage": 10.0,
-        "stage": 10.8,
-        "time": "2026-12-26T00:00:00Z"
+        "category": null,
+        "issued": "2026-12-26T02:43:00Z",
+        "stage": 8.7,
+        "time": "2026-12-26T06:00:00Z"
       },
       "file": "JONV1.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00",
-        "rfc_5day_max": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00",
+        "rfc_5day_max": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/jonv1",
       "lat": 44.622777777778,
       "layers": [
         "action",
-        "crest",
         "major",
         "minor",
         "moderate",
         "nwm_analysis",
-        "observed",
         "rfc_5day_max"
       ],
       "lid": "JONV1",
@@ -675,10 +673,9 @@
       "mapped": true,
       "name": "Lamoille River at Johnson",
       "observed": {
-        "category": "action",
-        "mapped_stage": 10.0,
-        "stage": 10.66,
-        "time": "2026-12-25T23:30:00Z"
+        "category": null,
+        "stage": 9.35,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {
         "action": 10,
@@ -711,8 +708,8 @@
       "name": "Little River (Vermont) at Waterbury Reservoir",
       "observed": {
         "category": null,
-        "stage": 597.76,
-        "time": "2026-12-25T23:45:00Z"
+        "stage": 597.85,
+        "time": "2026-12-26T02:45:00Z"
       },
       "thresholds": {}
     },
@@ -745,8 +742,8 @@
       "name": "Mad River near Moretown",
       "observed": {
         "category": null,
-        "stage": 4.67,
-        "time": "2026-12-26T00:00:00Z"
+        "stage": 4.42,
+        "time": "2026-12-26T03:00:00Z"
       },
       "thresholds": {
         "action": 8,
@@ -784,8 +781,8 @@
       "name": "Missisquoi River at East Berkshire",
       "observed": {
         "category": null,
-        "stage": 8.45,
-        "time": "2026-12-25T23:45:00Z"
+        "stage": 8.57,
+        "time": "2026-12-26T02:45:00Z"
       },
       "thresholds": {
         "action": 11,
@@ -823,8 +820,8 @@
       "name": "Missisquoi River at North Troy",
       "observed": {
         "category": null,
-        "stage": 7.49,
-        "time": "2026-12-25T23:30:00Z"
+        "stage": 6.45,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {
         "action": 8,
@@ -848,7 +845,7 @@
       },
       "file": "SWAV1.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/swav1",
       "lat": 44.916666666667,
@@ -864,8 +861,8 @@
       "name": "Missisquoi River at Swanton",
       "observed": {
         "category": null,
-        "stage": 4.49,
-        "time": "2026-12-25T23:45:00Z"
+        "stage": 4.34,
+        "time": "2026-12-26T02:45:00Z"
       },
       "thresholds": {
         "action": 6,
@@ -900,8 +897,8 @@
       "name": "Oswegatchie River near Heuvelton",
       "observed": {
         "category": null,
-        "stage": 3.13,
-        "time": "2026-12-25T23:15:00Z"
+        "stage": 3.21,
+        "time": "2026-12-26T03:15:00Z"
       },
       "thresholds": {
         "action": 6.5,
@@ -923,7 +920,7 @@
       },
       "file": "OGSN6.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/ogsn6",
       "lat": 44.6319444444444,
@@ -946,15 +943,15 @@
       ],
       "crest": {
         "category": "moderate",
-        "issued": "2026-12-25T23:07:00Z",
+        "issued": "2026-12-26T02:43:00Z",
         "mapped_stage": 10.0,
-        "stage": 10.4,
-        "time": "2026-12-26T00:00:00Z"
+        "stage": 10,
+        "time": "2026-12-26T06:00:00Z"
       },
       "file": "CENV1.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00",
-        "rfc_5day_max": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00",
+        "rfc_5day_max": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/cenv1",
       "lat": 43.603611111111,
@@ -975,8 +972,8 @@
       "observed": {
         "category": "moderate",
         "mapped_stage": 10.0,
-        "stage": 10.7,
-        "time": "2026-12-25T23:45:00Z"
+        "stage": 10.4,
+        "time": "2026-12-26T02:45:00Z"
       },
       "thresholds": {
         "action": 6,
@@ -1000,8 +997,8 @@
       },
       "file": "MDBV1.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00",
-        "rfc_5day_max": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00",
+        "rfc_5day_max": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/mdbv1",
       "lat": 44.013055555556,
@@ -1017,8 +1014,8 @@
       "name": "Otter Creek at Middlebury",
       "observed": {
         "category": null,
-        "stage": 4.14,
-        "time": "2026-12-25T23:30:00Z"
+        "stage": 4.07,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {
         "action": 6,
@@ -1033,28 +1030,24 @@
         44.46393
       ],
       "crest": {
-        "category": "minor",
-        "issued": "2026-12-25T19:07:00Z",
-        "mapped_stage": 14.0,
-        "stage": 14.1,
-        "time": "2026-12-26T00:00:00Z"
+        "category": null,
+        "issued": "2026-12-26T02:18:00Z",
+        "stage": 11.3,
+        "time": "2026-12-26T06:00:00Z"
       },
       "file": "PASV1.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00",
-        "rfc_5day_max": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/pasv1",
       "lat": 44.365555555556,
       "layers": [
         "action",
-        "crest",
         "major",
         "minor",
         "moderate",
         "nwm_analysis",
-        "observed",
-        "rfc_5day_max"
+        "observed"
       ],
       "lid": "PASV1",
       "lon": -72.039722222222,
@@ -1062,9 +1055,9 @@
       "name": "Passumpsic River at Passumpsic",
       "observed": {
         "category": "action",
-        "mapped_stage": 13.0,
-        "stage": 13.93,
-        "time": "2026-12-25T23:15:00Z"
+        "mapped_stage": 12.0,
+        "stage": 12.92,
+        "time": "2026-12-26T02:15:00Z"
       },
       "thresholds": {
         "action": 12,
@@ -1081,16 +1074,16 @@
         43.77281
       ],
       "crest": {
-        "category": "moderate",
-        "issued": "2026-12-25T16:13:00Z",
-        "mapped_stage": 19.0,
-        "stage": 19.6,
-        "time": "2026-12-25T18:00:00Z"
+        "category": "minor",
+        "issued": "2026-12-26T01:33:00Z",
+        "mapped_stage": 15.0,
+        "stage": 15.4,
+        "time": "2026-12-26T06:00:00Z"
       },
       "file": "PLMN3.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00",
-        "rfc_5day_max": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00",
+        "rfc_5day_max": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/plmn3",
       "lat": 43.7592,
@@ -1109,10 +1102,10 @@
       "mapped": true,
       "name": "Pemigewasset River at Plymouth",
       "observed": {
-        "category": "moderate",
-        "mapped_stage": 18.0,
-        "stage": 18.17,
-        "time": "2026-12-25T23:30:00Z"
+        "category": "minor",
+        "mapped_stage": 16.0,
+        "stage": 16.65,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {
         "action": 10,
@@ -1130,15 +1123,15 @@
       ],
       "crest": {
         "category": "action",
-        "issued": "2026-12-25T22:41:00Z",
+        "issued": "2026-12-26T01:33:00Z",
         "mapped_stage": 6.0,
-        "stage": 6.6,
-        "time": "2026-12-26T00:00:00Z"
+        "stage": 6.2,
+        "time": "2026-12-26T06:00:00Z"
       },
       "file": "WOON3.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00",
-        "rfc_5day_max": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00",
+        "rfc_5day_max": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/woon3",
       "lat": 43.9762,
@@ -1158,9 +1151,9 @@
       "name": "Pemigewasset River at Woodstock",
       "observed": {
         "category": "action",
-        "mapped_stage": 7.0,
-        "stage": 7.47,
-        "time": "2026-12-25T23:30:00Z"
+        "mapped_stage": 6.0,
+        "stage": 6.96,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {
         "action": 6,
@@ -1222,8 +1215,8 @@
       "name": "Raquette River at Piercefield",
       "observed": {
         "category": null,
-        "stage": 6.63,
-        "time": "2026-12-25T23:45:00Z"
+        "stage": 6.76,
+        "time": "2026-12-26T02:45:00Z"
       },
       "thresholds": {
         "action": 9,
@@ -1255,8 +1248,8 @@
       "name": "Raquette River at Raymondville",
       "observed": {
         "category": null,
-        "stage": 3.74,
-        "time": "2026-12-25T23:30:00Z"
+        "stage": 3.75,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {}
     },
@@ -1274,13 +1267,16 @@
         "time": "2026-12-26T06:00:00Z"
       },
       "file": "SCLN6.json",
-      "forecast_reference": {},
+      "forecast_reference": {
+        "nwm_analysis": "2026-12-26 02:00:00"
+      },
       "hydrograph": "https://water.noaa.gov/gauges/scln6",
       "lat": 44.509722222222,
       "layers": [
         "action",
         "minor",
-        "moderate"
+        "moderate",
+        "nwm_analysis"
       ],
       "lid": "SCLN6",
       "lon": -74.883611111111,
@@ -1288,8 +1284,8 @@
       "name": "Raquette River at South Colton",
       "observed": {
         "category": null,
-        "stage": 5.45,
-        "time": "2026-12-25T23:30:00Z"
+        "stage": 5.23,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {
         "action": 8.5,
@@ -1351,8 +1347,8 @@
       "name": "Saranac River at Plattsburgh",
       "observed": {
         "category": null,
-        "stage": 5.23,
-        "time": "2026-12-25T23:30:00Z"
+        "stage": 4.93,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {
         "action": 8,
@@ -1389,8 +1385,8 @@
       "name": "St. Regis River at Brasher Center",
       "observed": {
         "category": null,
-        "stage": 7.7,
-        "time": "2026-12-25T23:30:00Z"
+        "stage": 7.68,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {
         "action": 10,
@@ -1431,21 +1427,19 @@
         43.47319
       ],
       "crest": {
-        "category": "action",
-        "issued": "2026-12-25T16:15:00Z",
-        "mapped_stage": 5.0,
-        "stage": 5.6,
-        "time": "2026-12-25T18:00:00Z"
+        "category": null,
+        "issued": "2026-12-26T02:18:00Z",
+        "stage": 4.9,
+        "time": "2026-12-26T06:00:00Z"
       },
       "file": "WCLN3.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/wcln3",
       "lat": 43.3876,
       "layers": [
         "action",
-        "crest",
         "major",
         "minor",
         "moderate",
@@ -1459,8 +1453,8 @@
       "observed": {
         "category": "action",
         "mapped_stage": 5.0,
-        "stage": 5.37,
-        "time": "2026-12-25T23:30:00Z"
+        "stage": 5.14,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {
         "action": 5,
@@ -1484,8 +1478,8 @@
       },
       "file": "BNTV1.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00",
-        "rfc_5day_max": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00",
+        "rfc_5day_max": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/bntv1",
       "lat": 42.912777777778,
@@ -1503,8 +1497,8 @@
       "name": "Walloomsac River near North Bennington",
       "observed": {
         "category": null,
-        "stage": 4.63,
-        "time": "2026-12-25T23:15:00Z"
+        "stage": 4.23,
+        "time": "2026-12-26T03:15:00Z"
       },
       "thresholds": {
         "action": 6,
@@ -1521,27 +1515,24 @@
         44.19868
       ],
       "crest": {
-        "category": "minor",
-        "issued": "2026-12-25T16:15:00Z",
-        "mapped_stage": 6.0,
-        "stage": 6.5,
-        "time": "2026-12-25T18:00:00Z"
+        "category": null,
+        "issued": "2026-12-26T02:18:00Z",
+        "stage": 4.5,
+        "time": "2026-12-26T06:00:00Z"
       },
       "file": "WLRV1.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00",
-        "rfc_5day_max": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00",
+        "rfc_5day_max": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/wlrv1",
       "lat": 44.150277777778,
       "layers": [
         "action",
-        "crest",
         "major",
         "minor",
         "moderate",
         "nwm_analysis",
-        "observed",
         "rfc_5day_max"
       ],
       "lid": "WLRV1",
@@ -1549,10 +1540,9 @@
       "mapped": true,
       "name": "Wells River at Wells River",
       "observed": {
-        "category": "action",
-        "mapped_stage": 5.0,
-        "stage": 5.22,
-        "time": "2026-12-25T23:45:00Z"
+        "category": null,
+        "stage": 4.84,
+        "time": "2026-12-26T02:45:00Z"
       },
       "thresholds": {
         "action": 5,
@@ -1585,8 +1575,8 @@
       "name": "West Branch Oswegatchie River near Harrisville",
       "observed": {
         "category": null,
-        "stage": 3.78,
-        "time": "2026-12-25T23:30:00Z"
+        "stage": 3.91,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {}
     },
@@ -1616,8 +1606,8 @@
       "name": "West Branch of the St. Regis River near Parishville",
       "observed": {
         "category": null,
-        "stage": 2.78,
-        "time": "2026-12-25T23:45:00Z"
+        "stage": 2.75,
+        "time": "2026-12-26T02:45:00Z"
       },
       "thresholds": {
         "action": 6
@@ -1633,7 +1623,7 @@
       "crest": null,
       "file": "TOWV1.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/towv1",
       "lat": 43.051111111111,
@@ -1647,7 +1637,7 @@
       "observed": {
         "category": null,
         "stage": 5.08,
-        "time": "2026-12-25T23:30:00Z"
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {}
     },
@@ -1660,14 +1650,14 @@
       ],
       "crest": {
         "category": null,
-        "issued": "2026-12-25T16:15:00Z",
-        "stage": 11.9,
-        "time": "2026-12-25T18:00:00Z"
+        "issued": "2026-12-26T02:18:00Z",
+        "stage": 8.4,
+        "time": "2026-12-26T06:00:00Z"
       },
       "file": "WEHV1.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00",
-        "rfc_5day_max": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00",
+        "rfc_5day_max": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/wehv1",
       "lat": 43.714166666667,
@@ -1685,8 +1675,8 @@
       "name": "White River at West Hartford",
       "observed": {
         "category": null,
-        "stage": 9.59,
-        "time": "2026-12-25T23:30:00Z"
+        "stage": 8.94,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {
         "action": 16,
@@ -1705,7 +1695,7 @@
       "crest": null,
       "file": "RKGV1.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/rkgv1",
       "lat": 43.191666666667,
@@ -1722,8 +1712,8 @@
       "name": "Williams River near Rockingham",
       "observed": {
         "category": null,
-        "stage": 5.25,
-        "time": "2026-12-25T23:45:00Z"
+        "stage": 4.96,
+        "time": "2026-12-26T02:45:00Z"
       },
       "thresholds": {
         "action": 6,
@@ -1740,15 +1730,16 @@
         44.51195
       ],
       "crest": {
-        "category": "minor",
-        "issued": "2026-12-25T15:57:00Z",
-        "mapped_stage": 13.0,
-        "stage": 13.16,
-        "time": "2026-12-25T18:00:00Z"
+        "category": "action",
+        "issued": "2026-12-26T02:43:00Z",
+        "mapped_stage": 10.0,
+        "stage": 10.1,
+        "time": "2026-12-26T06:00:00Z"
       },
       "file": "ESSV1.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00",
+        "rfc_5day_max": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/essv1",
       "lat": 44.478888888889,
@@ -1759,17 +1750,18 @@
         "minor",
         "moderate",
         "nwm_analysis",
-        "observed"
+        "observed",
+        "rfc_5day_max"
       ],
       "lid": "ESSV1",
       "lon": -73.139166666667,
       "mapped": true,
       "name": "Winooski River at Essex Junction",
       "observed": {
-        "category": "minor",
-        "mapped_stage": 12.0,
-        "stage": 12.69,
-        "time": "2026-12-25T23:30:00Z"
+        "category": "action",
+        "mapped_stage": 11.0,
+        "stage": 11.34,
+        "time": "2026-12-26T02:30:00Z"
       },
       "thresholds": {
         "action": 10,
@@ -1793,7 +1785,8 @@
       },
       "file": "MONV1.json",
       "forecast_reference": {
-        "nwm_analysis": "2026-12-25 23:00:00"
+        "nwm_analysis": "2026-12-26 02:00:00",
+        "rfc_5day_max": "2026-12-26 02:00:00"
       },
       "hydrograph": "https://water.noaa.gov/gauges/monv1",
       "lat": 44.256666666667,
@@ -1802,7 +1795,8 @@
         "major",
         "minor",
         "moderate",
-        "nwm_analysis"
+        "nwm_analysis",
+        "rfc_5day_max"
       ],
       "lid": "MONV1",
       "lon": -72.593888888889,
@@ -1810,8 +1804,8 @@
       "name": "Winooski River at Montpelier",
       "observed": {
         "category": null,
-        "stage": 7.23,
-        "time": "2026-12-25T23:45:00Z"
+        "stage": 7.05,
+        "time": "2026-12-26T02:45:00Z"
       },
       "thresholds": {
         "action": 11,
@@ -1844,8 +1838,8 @@
       "name": "Winooski River at Waterbury",
       "observed": {
         "category": null,
-        "stage": 413.66,
-        "time": "2026-12-26T00:00:00Z"
+        "stage": 413.17,
+        "time": "2026-12-26T03:00:00Z"
       },
       "thresholds": {
         "action": 417,
@@ -1856,5 +1850,5 @@
     }
   ],
   "source": "NOAA/NWS OWP flood inundation mapping (CatFIM, RFC and NWM) and NWPS gauges",
-  "updated": "2026-12-26T00:42:00Z"
+  "updated": "2026-12-26T03:53:00Z"
 }
