@@ -16,7 +16,7 @@ Wind colors: wind10, gust10 and gust_max carry a `legend` taken from the noaa-rr
 (config/colortable_gust_mph.csv: from_mph, to_mph, red, green, blue, alpha). gust_max.png
 uses the same table.
 
-Precip type (models with `ptype = True`, i.e. RRFS): `ptype` at a step is the main type of the
+Precip type (models with `ptype = True`: HRRR and RRFS): `ptype` at a step is the main type of the
 6 h precipitation in `qpf6` (0 rain, 1 mix, 2 snow), the same codes as ecmwf-aifs. Every
 hour's precipitation (the difference of the 0-h APCP totals) is split by that hour's
 categorical flags (CRAIN, CSNOW, CFRZR, CICEP), and the shares are summed over the window:
