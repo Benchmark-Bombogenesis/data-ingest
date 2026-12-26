@@ -16,6 +16,15 @@ Wind colors: wind10, gust10 and gust_max carry a `legend` taken from the noaa-rr
 (config/colortable_gust_mph.csv: from_mph, to_mph, red, green, blue, alpha). gust_max.png
 uses the same table.
 
+Precip type (models with `ptype = True`, i.e. RRFS): `ptype` at a step is the main type of the
+6 h precipitation in `qpf6` (0 rain, 1 mix, 2 snow), the same codes as ecmwf-aifs. Every
+hour's precipitation (the difference of the 0-h APCP totals) is split by that hour's
+categorical flags (CRAIN, CSNOW, CFRZR, CICEP), and the shares are summed over the window:
+snow at 70 % or more is snow, rain at 70 % or more is rain, and anything else, or 20 % or
+more freezing rain / sleet, is mix. Where no flag was set in any hour of the window (very
+light amounts) the 2 m temperature at the step decides: 34 F or warmer rain, 30 F or colder
+snow, between them mix. The map draws qpf6 in the colours of that type.
+
 Options (all sources using this module):
   runs          run hours (UTC) to use (the 00/06/12/18z runs go furthest out)
   region        {south, north, west, east}
@@ -72,6 +81,19 @@ INST = {
     "asnow": ":ASNOW:surface:0-{h} hour acc fcst:",
 }
 
+# categorical precip-type flags (1 where that type is falling), read every hour with the
+# 0-h APCP total when the model has `ptype`
+PTYPE_INST = {
+    "crain": ":CRAIN:surface:{h} hour fcst:",
+    "csnow": ":CSNOW:surface:{h} hour fcst:",
+    "cfrzr": ":CFRZR:surface:{h} hour fcst:",
+    "cicep": ":CICEP:surface:{h} hour fcst:",
+}
+RAIN, MIX, SNOW = 0, 1, 2
+PTYPE_RULES = {"snow_share": 0.70, "rain_share": 0.70, "ice_share": 0.20,
+               "fallback_rain_f": 34.0, "fallback_snow_f": 30.0}
+PTYPE_FIELD = ("class", 1, "Precip type of qpf6: 0 rain, 1 mix, 2 snow (only meaningful where qpf6 > 0)")
+
 OUT_FIELDS = {
     "t2m":        ("F", 1, "2 m temperature"),
     "td2m":       ("F", 1, "2 m dew point"),
@@ -100,6 +122,7 @@ class Model:
     name = ""
     attribution = ""
     inst = INST
+    ptype = False   # True: read the categorical precip-type flags and write `ptype`
 
     def url(self, run, h):
         raise NotImplementedError
@@ -161,6 +184,52 @@ def _earth_relative(msg, u, v, lons):
     return c * u + s * v, -s * u + c * v
 
 
+def precip_type(data, hours, steps_h, total, zero):
+    """Rain, snow and ice (freezing rain + sleet) liquid amounts of the 6 h before each step.
+
+    Each hour's precipitation goes to the types flagged at the end of that hour, split evenly
+    when several are flagged; an hour with precipitation but no flag counts towards none.
+    Returns {step hour: (rain, snow, ice)} in inches.
+    """
+    cum = {0: (zero, zero, zero)}
+    rain, snow, ice = zero, zero, zero
+    prev = zero
+    for h in hours:
+        a = total("apcp", h, lambda mm: mm / 25.4)
+        if a is None:   # hour missing APCP: its precipitation lands in the next hour that has it
+            cum[h] = (rain, snow, ice)
+            continue
+        amt = np.maximum(np.nan_to_num(a) - np.nan_to_num(prev), 0)
+        prev = a
+        flag = lambda k: np.nan_to_num(data.get((k, h), zero)) > 0.5
+        r, s = flag("crain"), flag("csnow")
+        i = flag("cfrzr") | flag("cicep")
+        n = r.astype(float) + s + i
+        share = np.divide(amt, n, out=np.zeros_like(amt), where=n > 0)
+        rain, snow, ice = rain + share * r, snow + share * s, ice + share * i
+        cum[h] = (rain, snow, ice)
+    out = {}
+    for h in steps_h:
+        p = max(h - 6, 0)
+        out[h] = tuple(np.maximum(a - b, 0) for a, b in zip(cum[h], cum[p]))
+    return out
+
+
+def ptype_class(rain, snow, ice, t2m_f, pr=PTYPE_RULES):
+    """0 rain, 1 mix, 2 snow from the window's rain / snow / ice amounts (see the module doc)."""
+    known = rain + snow + ice
+    cls = np.full(known.shape, float(MIX))
+    has = known > 0
+    cls[has & (snow >= pr["snow_share"] * known)] = SNOW
+    cls[has & (rain >= pr["rain_share"] * known)] = RAIN
+    cls[has & (ice >= pr["ice_share"] * known)] = MIX
+    if t2m_f is not None:
+        none = ~has & np.isfinite(t2m_f)
+        cls[none & (t2m_f >= pr["fallback_rain_f"])] = RAIN
+        cls[none & (t2m_f <= pr["fallback_snow_f"])] = SNOW
+    return cls
+
+
 def fetch(ctx, model, defaults):
     o = {**DEFAULTS, **defaults, **(ctx.options or {})}
     region = {**DEFAULTS["region"], **(o.get("region") or {})}
@@ -193,7 +262,9 @@ def fetch(ctx, model, defaults):
     # jobs: every field at output steps, GUST at every hour (for the running max)
     jobs = []
     for h in hours:
-        keys = model.inst if h in steps_h else {"gust10": model.inst["gust10"]}
+        keys = dict(model.inst) if h in steps_h else {"gust10": model.inst["gust10"]}
+        if model.ptype:
+            keys.update(apcp=model.inst["apcp"], **PTYPE_INST)
         for k, pat in keys.items():
             r = _find(idxs[h], pat, h)
             if r:
@@ -243,6 +314,12 @@ def fetch(ctx, model, defaults):
         v = data.get((key, h))
         return None if v is None else np.maximum(conv(v), 0)
 
+    out_fields = dict(OUT_FIELDS)
+    ptype_at = {}
+    if model.ptype:
+        out_fields["ptype"] = PTYPE_FIELD
+        ptype_at = precip_type(data, hours, steps_h, total, zero)
+
     steps = []
     for h in steps_h:
         f = lambda k: data.get((k, h))
@@ -275,10 +352,12 @@ def fetch(ctx, model, defaults):
             vals["snow_total"] = s
             if s0 is not None:
                 vals["snow6"] = np.maximum(s - s0, 0)
+        if model.ptype:
+            vals["ptype"] = ptype_class(*ptype_at[h], vals["t2m"])
         steps.append({
             "hour": h,
             "valid": (run + dt.timedelta(hours=h)).strftime("%Y-%m-%dT%H:%MZ"),
-            **{k: (pack(vals[k], OUT_FIELDS[k][1]) if vals[k] is not None else None) for k in OUT_FIELDS},
+            **{k: (pack(vals[k], out_fields[k][1]) if vals.get(k) is not None else None) for k in out_fields},
         })
 
     # run max gust layer: PNG overlay + number grid, colored with the noaa-rrfs table
@@ -302,7 +381,7 @@ def fetch(ctx, model, defaults):
         "points": g.sample_points(o.get("points"), plats, plons, gmax_png, 1),
     }
 
-    fields = {k: {"units": u, "scale": sc, "label": lb} for k, (u, sc, lb) in OUT_FIELDS.items()}
+    fields = {k: {"units": u, "scale": sc, "label": lb} for k, (u, sc, lb) in out_fields.items()}
     for k in WIND_FIELDS:
         fields[k]["legend"] = legend
     grid = {"north": float(lats[0]), "south": float(lats[-1]), "west": float(lons[0]), "east": float(lons[-1]),

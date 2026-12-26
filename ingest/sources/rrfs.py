@@ -17,6 +17,7 @@ class RRFS(_cam.Model):
     inst = {**_cam.INST,
             "tcc": ":TCDC:entire atmosphere (considered as a single layer):{h} hour fcst:",
             "mslp": ":MSLET:mean sea level:{h} hour fcst:"}
+    ptype = True   # writes `ptype` from the hourly CRAIN / CSNOW / CFRZR / CICEP flags
 
     def url(self, run, h):
         return f"{BASE}/rrfs.{run:%Y%m%d}/{run:%H}/rrfs.t{run:%H}z.2dfld.3km.f{h:03d}.conus.grib2"

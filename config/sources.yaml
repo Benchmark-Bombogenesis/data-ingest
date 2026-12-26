@@ -152,7 +152,8 @@ sources:
         - {name: Portland ME, lat: 43.66, lon: -70.26}
         - {name: New York NY, lat: 40.71, lon: -74.01}
 
-  # NOAA RRFS v1 3 km (operational since fall 2026), same output as hrrr.
+  # NOAA RRFS v1 3 km (operational since fall 2026), same output as hrrr, plus precip type
+  # (ptype, from the hourly categorical CRAIN / CSNOW / CFRZR / CICEP flags).
   # The 00/06/12/18z runs go to 84 h; f084 is posted ~3 h 30 min after the run time.
   rrfs:
     module: rrfs
