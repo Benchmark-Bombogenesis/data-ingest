@@ -1,6 +1,6 @@
 {
   "_files": {
-    "ecmwf-aifs/latest.json": "2026-12-25T19:38:00+00:00",
+    "ecmwf-aifs/latest.json": "2026-12-26T01:38:00+00:00",
     "flood-fim/ARLV1.json": "2026-12-26T00:42:00+00:00",
     "flood-fim/ASFN6.json": "2026-12-26T00:42:00+00:00",
     "flood-fim/AUSN6.json": "2026-12-26T00:42:00+00:00",
@@ -249,7 +249,7 @@
     "wpc-snow/snow_72h_f072.json": "2026-12-26T00:42:00+00:00"
   },
   "ecmwf-aifs": {
-    "last_success": "2026-12-25T19:38:00+00:00"
+    "last_success": "2026-12-26T01:38:00+00:00"
   },
   "flood-fim": {
     "last_success": "2026-12-26T00:42:00+00:00"
@@ -276,6 +276,6 @@
     "last_success": "2026-12-26T01:08:00+00:00"
   },
   "wpc-snow": {
-    "last_success": "2026-12-26T00:42:00+00:00"
+    "last_success": "2026-12-26T01:38:00+00:00"
   }
 }
