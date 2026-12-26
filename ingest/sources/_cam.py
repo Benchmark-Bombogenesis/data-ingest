@@ -240,24 +240,30 @@ def fetch(ctx, model, defaults):
     if run is None:
         raise RuntimeError(f"no complete {model.name} run among {runs}z in the last {o['lookback_runs']} runs")
     run_iso = run.strftime("%Y-%m-%dT%H:%MZ")
+    hours = list(range(1, max_hour + 1))
+    fine, coarse, fine_until = int(o["step_hours"]), int(o["coarse_step_hours"]), int(o["fine_until"])
+    steps_h = [h for h in hours if (h <= fine_until and h % fine == 0) or (h > fine_until and h % coarse == 0)]
+    want_fields = set(OUT_FIELDS) | ({"ptype"} if model.ptype else set())
+
+    # Skip a run that is already saved, unless the saved file was written with other
+    # fields or steps (the code or options changed since): then rebuild it.
     latest = ctx.out_dir / "latest.json"
     if latest.exists():
         try:
-            if json.loads(latest.read_text()).get("run") == run_iso:
+            old = json.loads(latest.read_text())
+            if (old.get("run") == run_iso and set(old.get("fields", {})) == want_fields
+                    and [st.get("hour") for st in old.get("steps", [])] == steps_h):
                 print(f"  {run_iso} already saved - nothing to do")
                 return
         except ValueError:
             pass
     print(f"  {model.name} run {run_iso}")
 
-    hours = list(range(1, max_hour + 1))
     with ThreadPoolExecutor(int(o["connections"])) as ex:
         idxs = dict(zip(hours, ex.map(lambda h: model.idx(run, h), hours)))
     missing = [h for h, i in idxs.items() if not i]
     if missing:
         raise RuntimeError(f"{model.name} {run_iso} is missing hours {missing}")
-    fine, coarse, fine_until = int(o["step_hours"]), int(o["coarse_step_hours"]), int(o["fine_until"])
-    steps_h = [h for h in hours if (h <= fine_until and h % fine == 0) or (h > fine_until and h % coarse == 0)]
 
     # jobs: every field at output steps, GUST at every hour (for the running max)
     jobs = []
