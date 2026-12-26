@@ -123,7 +123,7 @@ sources:
     enabled: true
     options:
       region: { south: 39.5, north: 48.5, west: -78.0, east: -65.0 }
-      res: 0.1
+      res: 0.05               # 2.5 km source; window files about 2.4 MB each
       durations: [6, 12, 24, 36, 48, 66, 72]
       issue_hours: [0, 6, 12, 18]
 
