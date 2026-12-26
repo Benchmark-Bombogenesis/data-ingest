@@ -84,9 +84,9 @@
         ],
         "type": "Polygon"
       },
-      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1a6aca2f15a2d0d88a53f52caf64dd11cdb71104.001.1",
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.05039ae5bdb3e1ba76fff5034a8ef6dce4c040df.001.1",
       "properties": {
-        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1a6aca2f15a2d0d88a53f52caf64dd11cdb71104.001.1",
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.05039ae5bdb3e1ba76fff5034a8ef6dce4c040df.001.1",
         "@type": "wx:Alert",
         "affectedZones": [
           "https://api.weather.gov/zones/county/VTC021"
@@ -95,9 +95,9 @@
         "category": "Met",
         "certainty": "Observed",
         "code": "IPAWSv1.0",
-        "description": "...Observed flooding changed from Minor to Moderate severity and\nincreased in duration for the following rivers in Vermont...\n\nOtter Creek At Center Rutland affecting Rutland County.\n\nFor the Otter Creek...including Center Rutland...Minor flooding is\nforecast.\n\n* WHAT...Moderate flooding is occurring and minor flooding is\nforecast.\n\n* WHERE...Otter Creek at Center Rutland.\n\n* WHEN...Until Saturday evening.\n\n* IMPACTS...At 11.0 feet, Water will come near homes and businesses\nin Rutland along Otter Creek on Dorr Dr., Park St., Meadow St.,\nClement Rd., and along the confluence of Otter Creek and the\nClarendon River at West Proctor Rd. and Rte 4. Low lying roads in\nClarendon and Wallingford will flood. Downstream in Proctor and\nPittsford, numerous roads will be inundated, including Elm St.,\nWillow St. and Depot Hill Road. Route 73 west of Brandon will\nflood.\n\n* ADDITIONAL DETAILS...\n- At 6:45 PM EST Friday the stage was 10.7 feet and it looks like\nit was cresting, so a slow recession should begin tonight.\n- Bankfull stage is 6.0 feet.\n- Forecast...The river is expected to fall below its flood stage of\n8 feet by Saturday evening and continue falling to below 6 feet\nby Monday afternoon.\n- Flood stage is 8.0 feet.\n- http://www.weather.gov/safety/flood",
-        "effective": "2026-12-25T19:48:00-05:00",
-        "ends": "2026-12-26T20:30:00-05:00",
+        "description": "...The Flood Warning is extended for the following rivers in\nVermont...\n\nOtter Creek At Center Rutland affecting Rutland County.\n\nFor the Otter Creek...including Center Rutland...Minor flooding is\nforecast.\n\n* WHAT...Minor flooding is occurring and minor flooding is forecast.\n\n* WHERE...Otter Creek at Center Rutland.\n\n* WHEN...Until this evening.\n\n* IMPACTS...At 9.0 feet, In Clarendon, low lying portions of South\nCreek Rd. will flood between Walker Mountain Rd. and Wallingford,\nand water will approach Alfrecha Rd. In Pittsford, Elm St. and\nDepot Hill Rd. will begin to flood. Field flooding will occur along\nDorr Dr. in Rutland, along with lowland flooding upstream to\nWallingford and downstream to Pittsford.\n\n* ADDITIONAL DETAILS...\n- At 1:45 AM EST Saturday the stage was 9.8 feet.\n- Bankfull stage is 6.0 feet.\n- Recent Activity...The maximum river stage in the 24 hours ending\nat 1:45 AM EST Saturday was 10.8 feet.\n- Forecast...The river is expected to fall below flood stage late\nthis afternoon and continue falling to 5.5 feet Monday evening.\n- Flood stage is 8.0 feet.\n- Flood History...This crest compares to a previous crest of 9.8\nfeet on 03/27/1953.\n- http://www.weather.gov/safety/flood",
+        "effective": "2026-12-26T02:01:00-05:00",
+        "ends": "2026-12-26T23:30:00-05:00",
         "event": "Flood Warning",
         "eventCode": {
           "NationalWeatherService": [
@@ -107,7 +107,7 @@
             "FLS"
           ]
         },
-        "expires": "2026-12-26T08:00:00-05:00",
+        "expires": "2026-12-26T17:15:00-05:00",
         "geocode": {
           "SAME": [
             "050021"
@@ -116,13 +116,13 @@
             "VTC021"
           ]
         },
-        "headline": "Flood Warning issued December 25 at 7:48PM EST until December 26 at 8:30PM EST by NWS Burlington VT",
-        "id": "urn:oid:2.49.0.1.840.0.1a6aca2f15a2d0d88a53f52caf64dd11cdb71104.001.1",
-        "instruction": "Turn around, don't drown when encountering flooded roads. Most flood\ndeaths occur in vehicles.\n\nMotorists should not attempt to drive around barricades or drive cars\nthrough flooded areas.\n\nAdditional information is available at www.weather.gov.\n\nThe next statement will be issued Saturday morning at 800 AM EST.",
+        "headline": "Flood Warning issued December 26 at 2:01AM EST until December 26 at 11:30PM EST by NWS Burlington VT",
+        "id": "urn:oid:2.49.0.1.840.0.05039ae5bdb3e1ba76fff5034a8ef6dce4c040df.001.1",
+        "instruction": "Turn around, don't drown when encountering flooded roads. Most flood\ndeaths occur in vehicles.\n\nMotorists should not attempt to drive around barricades or drive cars\nthrough flooded areas.\n\nAdditional information is available at www.weather.gov.\n\nThe next statement will be issued this afternoon at 515 PM EST.",
         "language": "en-US",
         "messageType": "Update",
         "note": null,
-        "onset": "2026-12-25T19:48:00-05:00",
+        "onset": "2026-12-26T02:01:00-05:00",
         "parameters": {
           "AWIPSidentifier": [
             "FLSBTV"
@@ -136,37 +136,254 @@
             "WXR"
           ],
           "NWSheadline": [
-            "FLOOD WARNING NOW IN EFFECT UNTIL SATURDAY EVENING"
+            "FLOOD WARNING NOW IN EFFECT UNTIL THIS EVENING"
           ],
           "VTEC": [
-            "/O.EXT.KBTV.FL.W.0009.000000T0000Z-261227T0130Z/"
+            "/O.EXT.KBTV.FL.W.0009.000000T0000Z-261227T0430Z/"
           ],
           "WMOidentifier": [
-            "WGUS81 KBTV 260048"
+            "WGUS81 KBTV 260701"
           ],
           "eventEndingTime": [
-            "2026-12-26T20:30:00-05:00"
+            "2026-12-26T23:30:00-05:00"
           ],
           "expiredReferences": [
-            "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.c0d71195174178e821553dc1a02240ae06ec294b.001.1,2026-12-25T05:11:00-05:00"
+            "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.bfb42b495f775bda4f79ff7440c108b30be387e5.001.1,2026-12-25T10:09:00-05:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.c0d71195174178e821553dc1a02240ae06ec294b.001.1,2026-12-25T05:11:00-05:00"
           ]
         },
         "references": [
           {
-            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bfb42b495f775bda4f79ff7440c108b30be387e5.001.1",
-            "identifier": "urn:oid:2.49.0.1.840.0.bfb42b495f775bda4f79ff7440c108b30be387e5.001.1",
+            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1a6aca2f15a2d0d88a53f52caf64dd11cdb71104.001.1",
+            "identifier": "urn:oid:2.49.0.1.840.0.1a6aca2f15a2d0d88a53f52caf64dd11cdb71104.001.1",
             "sender": "w-nws.webmaster@noaa.gov",
-            "sent": "2026-12-25T10:09:00-05:00"
+            "sent": "2026-12-25T19:48:00-05:00"
           }
         ],
         "response": "Avoid",
         "scope": "Public",
         "sender": "w-nws.webmaster@noaa.gov",
         "senderName": "NWS Burlington VT",
-        "sent": "2026-12-25T19:48:00-05:00",
+        "sent": "2026-12-26T02:01:00-05:00",
         "severity": "Severe",
         "status": "Actual",
         "urgency": "Immediate",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": null,
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4afc11289997f4e892cd4995c50ab6416ba138eb.001.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4afc11289997f4e892cd4995c50ab6416ba138eb.001.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/forecast/NYZ032",
+          "https://api.weather.gov/zones/forecast/NYZ033",
+          "https://api.weather.gov/zones/forecast/NYZ042",
+          "https://api.weather.gov/zones/forecast/NYZ047",
+          "https://api.weather.gov/zones/forecast/NYZ051",
+          "https://api.weather.gov/zones/forecast/NYZ058",
+          "https://api.weather.gov/zones/forecast/NYZ063",
+          "https://api.weather.gov/zones/forecast/VTZ013",
+          "https://api.weather.gov/zones/forecast/VTZ014"
+        ],
+        "areaDesc": "Northern Herkimer; Hamilton; Northern Warren; Schoharie; Western Albany; Western Greene; Western Ulster; Bennington; Western Windham",
+        "category": "Met",
+        "certainty": "Possible",
+        "code": "IPAWSv1.0",
+        "description": "* WHAT...Heavy snow possible. Total snow accumulations of 7 or more\ninches possible. Winds could gust between 35 and 45 mph.\n\n* WHERE...The southern Adirondacks, eastern Catskills and Schoharie\nCounty in eastern New York and the southern Green Mountains in\nVermont.\n\n* WHEN...From late Sunday night through Tuesday afternoon.\n\n* IMPACTS...Travel could be very difficult to impossible. The strong\nwinds and weight of snow on tree limbs may down power lines and\ncould cause sporadic power outages.",
+        "effective": "2026-12-26T01:59:00-05:00",
+        "ends": "2026-12-29T13:00:00-05:00",
+        "event": "Winter Storm Watch",
+        "eventCode": {
+          "NationalWeatherService": [
+            "WSA"
+          ],
+          "SAME": [
+            "WSA"
+          ]
+        },
+        "expires": "2026-12-26T15:00:00-05:00",
+        "geocode": {
+          "SAME": [
+            "036043",
+            "036041",
+            "036113",
+            "036095",
+            "036001",
+            "036039",
+            "036111",
+            "050003",
+            "050025"
+          ],
+          "UGC": [
+            "NYZ032",
+            "NYZ033",
+            "NYZ042",
+            "NYZ047",
+            "NYZ051",
+            "NYZ058",
+            "NYZ063",
+            "VTZ013",
+            "VTZ014"
+          ]
+        },
+        "headline": "Winter Storm Watch issued December 26 at 1:59AM EST until December 29 at 1:00PM EST by NWS Albany NY",
+        "id": "urn:oid:2.49.0.1.840.0.4afc11289997f4e892cd4995c50ab6416ba138eb.001.1",
+        "instruction": "Monitor the latest forecasts for updates on this situation.",
+        "language": "en-US",
+        "messageType": "Alert",
+        "note": null,
+        "onset": "2026-12-28T01:00:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "WSWALY"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "EAS-ORG": [
+            "WXR"
+          ],
+          "NWSheadline": [
+            "WINTER STORM WATCH IN EFFECT FROM LATE SUNDAY NIGHT THROUGH TUESDAY AFTERNOON"
+          ],
+          "VTEC": [
+            "/O.NEW.KALY.WS.A.0008.261228T0600Z-261229T1800Z/"
+          ],
+          "WMOidentifier": [
+            "WWUS41 KALY 260659"
+          ],
+          "eventEndingTime": [
+            "2026-12-29T13:00:00-05:00"
+          ]
+        },
+        "references": [],
+        "response": "Prepare",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Albany NY",
+        "sent": "2026-12-26T01:59:00-05:00",
+        "severity": "Severe",
+        "status": "Actual",
+        "urgency": "Future",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": null,
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8c3fa623ddcfaff37498a78119a96150d97c21ad.001.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8c3fa623ddcfaff37498a78119a96150d97c21ad.001.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/forecast/NYZ026",
+          "https://api.weather.gov/zones/forecast/NYZ027",
+          "https://api.weather.gov/zones/forecast/NYZ028",
+          "https://api.weather.gov/zones/forecast/NYZ029",
+          "https://api.weather.gov/zones/forecast/NYZ030",
+          "https://api.weather.gov/zones/forecast/NYZ031",
+          "https://api.weather.gov/zones/forecast/NYZ034",
+          "https://api.weather.gov/zones/forecast/NYZ035",
+          "https://api.weather.gov/zones/forecast/VTZ006",
+          "https://api.weather.gov/zones/forecast/VTZ016",
+          "https://api.weather.gov/zones/forecast/VTZ017",
+          "https://api.weather.gov/zones/forecast/VTZ018",
+          "https://api.weather.gov/zones/forecast/VTZ019",
+          "https://api.weather.gov/zones/forecast/VTZ020"
+        ],
+        "areaDesc": "Northern St. Lawrence; Northern Franklin; Eastern Clinton; Southeastern St. Lawrence; Southern Franklin; Western Clinton; Western Essex; Eastern Essex; Lamoille; Eastern Franklin; Eastern Chittenden; Eastern Addison; Eastern Rutland; Western Windsor",
+        "category": "Met",
+        "certainty": "Possible",
+        "code": "IPAWSv1.0",
+        "description": "* WHAT...Heavy wet snow possible. Total snow accumulations between 6\nand 16 inches possible. Winds could gust between 30 and 40 mph,\nmainly in the Champlain Valley and higher terrain.\n\n* WHERE...The northern St. Lawrence Valley, Adirondacks, and\nChamplain Valley in New York, and along the spine of the Green\nMountains in Vermont.\n\n* WHEN...From late Sunday night through Tuesday afternoon.\n\n* IMPACTS...Travel could be very difficult. The hazardous conditions\ncould impact commutes Monday through Tuesday. Roads, and especially\nbridges and overpasses, will likely become slick and hazardous.\nStrong winds combined with snow could lead to scattered power\noutages and downed trees.\n\n* ADDITIONAL DETAILS...The highest probabilities for greater than 12\ninches of snow, between 50 and 70 percent, will be along the\neastern slopes of the Adirondacks. Strong winds could also lead to\nreduced visibilities at times, especially in the higher terrain.",
+        "effective": "2026-12-26T01:55:00-05:00",
+        "ends": "2026-12-29T13:00:00-05:00",
+        "event": "Winter Storm Watch",
+        "eventCode": {
+          "NationalWeatherService": [
+            "WSA"
+          ],
+          "SAME": [
+            "WSA"
+          ]
+        },
+        "expires": "2026-12-26T15:00:00-05:00",
+        "geocode": {
+          "SAME": [
+            "036089",
+            "036033",
+            "036019",
+            "036031",
+            "050015",
+            "050011",
+            "050007",
+            "050001",
+            "050021",
+            "050027"
+          ],
+          "UGC": [
+            "NYZ026",
+            "NYZ027",
+            "NYZ028",
+            "NYZ029",
+            "NYZ030",
+            "NYZ031",
+            "NYZ034",
+            "NYZ035",
+            "VTZ006",
+            "VTZ016",
+            "VTZ017",
+            "VTZ018",
+            "VTZ019",
+            "VTZ020"
+          ]
+        },
+        "headline": "Winter Storm Watch issued December 26 at 1:55AM EST until December 29 at 1:00PM EST by NWS Burlington VT",
+        "id": "urn:oid:2.49.0.1.840.0.8c3fa623ddcfaff37498a78119a96150d97c21ad.001.1",
+        "instruction": "Monitor the latest forecasts for updates on this situation.",
+        "language": "en-US",
+        "messageType": "Alert",
+        "note": null,
+        "onset": "2026-12-28T01:00:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "WSWBTV"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "EAS-ORG": [
+            "WXR"
+          ],
+          "NWSheadline": [
+            "WINTER STORM WATCH IN EFFECT FROM LATE SUNDAY NIGHT THROUGH TUESDAY AFTERNOON"
+          ],
+          "VTEC": [
+            "/O.NEW.KBTV.WS.A.0003.261228T0600Z-261229T1800Z/"
+          ],
+          "WMOidentifier": [
+            "WWUS41 KBTV 260655"
+          ],
+          "eventEndingTime": [
+            "2026-12-29T13:00:00-05:00"
+          ]
+        },
+        "references": [],
+        "response": "Prepare",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Burlington VT",
+        "sent": "2026-12-26T01:55:00-05:00",
+        "severity": "Severe",
+        "status": "Actual",
+        "urgency": "Future",
         "web": "http://www.weather.gov"
       },
       "type": "Feature"
@@ -280,5 +497,5 @@
   ],
   "title": "Current watches, warnings, and advisories for Vermont",
   "type": "FeatureCollection",
-  "updated": "2026-12-26T06:07:55+00:00"
+  "updated": "2026-12-26T07:07:01+00:00"
 }
