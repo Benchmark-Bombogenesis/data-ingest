@@ -29,7 +29,7 @@ Colours: see _snow.py (color-tables repo).
 
 Options:
   region        {south, north, west, east}
-  res           output grid spacing in degrees
+  res           output grid spacing in degrees; changing it (or region) re-downloads every window
   durations     window lengths in hours (any of 6, 12, 24, 36, 48, 66, 72)
   issue_hours   issue hours (UTC) to accept; default 0, 6, 12, 18
   lookback      how many folders per duration to walk back looking for a complete one
@@ -173,6 +173,14 @@ def fetch(ctx):
             pass
     old_issues = old.get("issues") or {}
 
+    res = float(o["res"])
+    lats, lons = g.target_grid(region, res)
+    grid = _snow.grid_meta(lats, lons, res)
+    if old and old.get("grid") != grid:
+        # region or res changed: saved windows are on the old grid, so download everything again
+        print("  grid changed; not keeping saved windows")
+        old, old_issues = {}, {}
+
     # per duration: download its newest synoptic issue, or keep what was saved before when
     # that issue is already saved or no synoptic folder of that duration is listed any more
     fresh, kept, issues = {}, [], {}
@@ -204,8 +212,6 @@ def fetch(ctx):
                 jobs.append(((hours, end, kind, val), url + name))
     print(f"  {len(jobs)} snowfall percentile/probability files")
 
-    res = float(o["res"])
-    lats, lons = g.target_grid(region, res)
     lookup = None
 
     def work(job):
@@ -229,7 +235,6 @@ def fetch(ctx):
         w = windows.setdefault((hours, end), {"pct": {}, "prob": {}})
         w[kind][val] = v
 
-    grid = _snow.grid_meta(lats, lons, res)
     model = "NOAA/NWS Weather Prediction Center probabilistic snowfall (PWPF) 2.5 km"
     attribution = "NOAA/NWS Weather Prediction Center"
     catalog = list(kept)
