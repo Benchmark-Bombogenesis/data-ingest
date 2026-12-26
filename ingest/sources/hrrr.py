@@ -14,6 +14,7 @@ class HRRR(_cam.Model):
     name = "NOAA HRRR 3 km"
     attribution = "NOAA/NCEP High-Resolution Rapid Refresh (HRRR)"
     inst = _cam.INST
+    ptype = True   # writes `ptype` from the hourly CRAIN / CSNOW / CFRZR / CICEP flags
 
     def url(self, run, h):
         return f"{BASE}/hrrr.{run:%Y%m%d}/conus/hrrr.t{run:%H}z.wrfsfcf{h:02d}.grib2"
