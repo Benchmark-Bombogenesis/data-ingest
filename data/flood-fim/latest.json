@@ -150,8 +150,8 @@
       "observed": {
         "category": "minor",
         "mapped_stage": 8.0,
-        "stage": 8.36,
-        "time": "2026-12-26T05:30:00Z"
+        "stage": 8.31,
+        "time": "2026-12-26T06:30:00Z"
       },
       "thresholds": {
         "action": 7,
@@ -635,8 +635,8 @@
       "name": "Lamoille River at Jeffersonville",
       "observed": {
         "category": "action",
-        "stage": 449.56,
-        "time": "2026-12-26T05:15:00Z"
+        "stage": 449.3,
+        "time": "2026-12-26T06:15:00Z"
       },
       "thresholds": {
         "action": 447,
@@ -902,8 +902,8 @@
       "name": "Oswegatchie River near Heuvelton",
       "observed": {
         "category": null,
-        "stage": 3.25,
-        "time": "2026-12-26T05:15:00Z"
+        "stage": 3.26,
+        "time": "2026-12-26T06:15:00Z"
       },
       "thresholds": {
         "action": 6.5,
@@ -1059,8 +1059,8 @@
       "name": "Passumpsic River at Passumpsic",
       "observed": {
         "category": null,
-        "stage": 11.83,
-        "time": "2026-12-26T05:15:00Z"
+        "stage": 11.47,
+        "time": "2026-12-26T06:15:00Z"
       },
       "thresholds": {
         "action": 12,
@@ -1106,9 +1106,9 @@
       "name": "Pemigewasset River at Plymouth",
       "observed": {
         "category": "minor",
-        "mapped_stage": 15.0,
-        "stage": 15.03,
-        "time": "2026-12-26T05:30:00Z"
+        "mapped_stage": 14.0,
+        "stage": 14.62,
+        "time": "2026-12-26T06:15:00Z"
       },
       "thresholds": {
         "action": 10,
@@ -1829,8 +1829,8 @@
       "name": "Winooski River at Waterbury",
       "observed": {
         "category": null,
-        "stage": 412.76,
-        "time": "2026-12-26T06:00:00Z"
+        "stage": 412.73,
+        "time": "2026-12-26T06:15:00Z"
       },
       "thresholds": {
         "action": 417,
@@ -1841,5 +1841,5 @@
     }
   ],
   "source": "NOAA/NWS OWP flood inundation mapping (CatFIM, RFC and NWM) and NWPS gauges",
-  "updated": "2026-12-26T06:45:00Z"
+  "updated": "2026-12-26T06:55:00Z"
 }
