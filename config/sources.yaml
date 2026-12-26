@@ -140,7 +140,7 @@ sources:
       region: { south: 39.5, north: 48.5, west: -78.0, east: -65.0 }
       res: 0.1
       step_hours: 1          # hourly to fine_until, then every coarse_step_hours
-      fine_until: 18
+      fine_until: 84         # hourly to the last hour of both models (HRRR 48 h, RRFS 84 h)
       coarse_step_hours: 3
       png_res: 0.025         # max-gust layer resolution
       grid_step: 2
