@@ -51,9 +51,9 @@
     "flood-fim/WOON3.json": "2026-12-26T03:53:00+00:00",
     "flood-fim/WRSV1.json": "2026-12-26T03:53:00+00:00",
     "flood-fim/latest.json": "2026-12-26T03:53:00+00:00",
-    "hrrr/grid_gust_max.json": "2026-12-26T02:23:00+00:00",
-    "hrrr/gust_max.png": "2026-12-26T02:23:00+00:00",
-    "hrrr/latest.json": "2026-12-26T02:23:00+00:00",
+    "hrrr/grid_gust_max.json": "2026-12-26T05:03:00+00:00",
+    "hrrr/gust_max.png": "2026-12-26T05:03:00+00:00",
+    "hrrr/latest.json": "2026-12-26T05:03:00+00:00",
     "mrms-qpe/grid_01h.json": "2026-12-26T04:23:00+00:00",
     "mrms-qpe/grid_03h.json": "2026-12-26T04:23:00+00:00",
     "mrms-qpe/grid_06h.json": "2026-12-26T04:23:00+00:00",
@@ -183,9 +183,9 @@
     "nbm-snow/snow_72h_f125.json": "2026-12-25T21:08:00+00:00",
     "nbm/latest.json": "2026-12-26T02:53:00+00:00",
     "nws-alerts-vt/latest.json": "2026-12-26T04:08:00+00:00",
-    "rrfs/grid_gust_max.json": "2026-12-26T03:53:00+00:00",
-    "rrfs/gust_max.png": "2026-12-26T03:53:00+00:00",
-    "rrfs/latest.json": "2026-12-26T03:53:00+00:00",
+    "rrfs/grid_gust_max.json": "2026-12-26T05:03:00+00:00",
+    "rrfs/gust_max.png": "2026-12-26T05:03:00+00:00",
+    "rrfs/latest.json": "2026-12-26T05:03:00+00:00",
     "rtma/dewpoint.png": "2026-12-26T04:08:00+00:00",
     "rtma/grid_dewpoint.json": "2026-12-26T04:08:00+00:00",
     "rtma/grid_gust.json": "2026-12-26T04:08:00+00:00",
@@ -254,7 +254,7 @@
     "last_success": "2026-12-26T03:53:00+00:00"
   },
   "hrrr": {
-    "last_success": "2026-12-26T02:23:00+00:00"
+    "last_success": "2026-12-26T05:03:00+00:00"
   },
   "mrms-qpe": {
     "last_success": "2026-12-26T04:23:00+00:00"
@@ -269,7 +269,7 @@
     "last_success": "2026-12-26T04:08:00+00:00"
   },
   "rrfs": {
-    "last_success": "2026-12-26T03:53:00+00:00"
+    "last_success": "2026-12-26T05:03:00+00:00"
   },
   "rtma": {
     "last_success": "2026-12-26T04:08:00+00:00"
