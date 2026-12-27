@@ -10,6 +10,101 @@
   "features": [
     {
       "geometry": null,
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.56c75582f02fc2459be8372c74670bbe4f2b6a82.002.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.56c75582f02fc2459be8372c74670bbe4f2b6a82.002.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/forecast/NYZ054",
+          "https://api.weather.gov/zones/forecast/NYZ061",
+          "https://api.weather.gov/zones/forecast/NYZ063",
+          "https://api.weather.gov/zones/forecast/NYZ064",
+          "https://api.weather.gov/zones/forecast/NYZ065",
+          "https://api.weather.gov/zones/forecast/NYZ066",
+          "https://api.weather.gov/zones/forecast/VTZ013",
+          "https://api.weather.gov/zones/forecast/VTZ014"
+        ],
+        "areaDesc": "Eastern Rensselaer; Eastern Columbia; Western Ulster; Eastern Ulster; Western Dutchess; Eastern Dutchess; Bennington; Western Windham",
+        "category": "Met",
+        "certainty": "Likely",
+        "code": "IPAWSv1.0",
+        "description": "* WHAT...North winds 15 to 25 mph with gusts up to 45 mph expected.\n\n* WHERE...In New York, Eastern Columbia, Eastern Rensselaer, Ulster,\nand Dutchess Counties. In Vermont, Bennington and Western Windham\nCounties.\n\n* WHEN...From 7 AM to 10 PM EST Monday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result.",
+        "effective": "2026-12-27T12:20:00-05:00",
+        "ends": "2026-12-28T22:00:00-05:00",
+        "event": "Wind Advisory",
+        "eventCode": {
+          "NationalWeatherService": [
+            "WIY"
+          ],
+          "SAME": [
+            "NWS"
+          ]
+        },
+        "expires": "2026-12-28T07:15:00-05:00",
+        "geocode": {
+          "SAME": [
+            "036083",
+            "036021",
+            "036111",
+            "036027",
+            "050003",
+            "050025"
+          ],
+          "UGC": [
+            "NYZ054",
+            "NYZ061",
+            "NYZ063",
+            "NYZ064",
+            "NYZ065",
+            "NYZ066",
+            "VTZ013",
+            "VTZ014"
+          ]
+        },
+        "headline": "Wind Advisory issued December 27 at 12:20PM EST until December 28 at 10:00PM EST by NWS Albany NY",
+        "id": "urn:oid:2.49.0.1.840.0.56c75582f02fc2459be8372c74670bbe4f2b6a82.002.1",
+        "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.",
+        "language": "en-US",
+        "messageType": "Alert",
+        "note": null,
+        "onset": "2026-12-28T07:00:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "NPWALY"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "NWSheadline": [
+            "WIND ADVISORY IN EFFECT FROM 7 AM TO 10 PM EST MONDAY"
+          ],
+          "VTEC": [
+            "/O.NEW.KALY.WI.Y.0012.261228T1200Z-261229T0300Z/"
+          ],
+          "WMOidentifier": [
+            "WWUS71 KALY 271720"
+          ],
+          "eventEndingTime": [
+            "2026-12-28T22:00:00-05:00"
+          ]
+        },
+        "references": [],
+        "response": "Execute",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Albany NY",
+        "sent": "2026-12-27T12:20:00-05:00",
+        "severity": "Moderate",
+        "status": "Actual",
+        "urgency": "Expected",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": null,
       "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e63f38491cd7893af3e7499f9498a0fd6bc76ff7.003.1",
       "properties": {
         "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e63f38491cd7893af3e7499f9498a0fd6bc76ff7.003.1",
@@ -221,5 +316,5 @@
   ],
   "title": "Current watches, warnings, and advisories for Vermont",
   "type": "FeatureCollection",
-  "updated": "2026-12-27T17:08:00+00:00"
+  "updated": "2026-12-27T18:05:47+00:00"
 }
