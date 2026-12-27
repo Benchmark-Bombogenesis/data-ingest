@@ -2,9 +2,16 @@
 
 Source: NBM on AWS Open Data, s3://noaa-nbm-grib2-pds (public HTTPS).
 Only the needed fields are downloaded (byte ranges from each file's .idx), resampled
-from the NDFD Lambert grid to a plain lat/lon grid over the region, and written as
-one compact latest.json in the same layout as the ECMWF AIFS source, so the map
-reader handles both the same way.
+from the NDFD Lambert grid to a plain lat/lon grid over the region (nearest 2.5 km cell),
+and written as one file per output step plus a catalog, so a page loads only the step
+it shows:
+
+  latest.json        run, grid, fields (units, scale) and steps: [{hour, valid, file,
+                     fields: [names this step has]}]
+  step_f<HHH>.json   one step: {run, hour, valid, grid, <field>: [ints]} (divide by scale)
+
+The step files are named by forecast hour and overwritten each run; each carries its
+`run`, so a reader can tell a file from a newer run than its latest.json.
 
 Runs: only the runs listed in `runs` are used (default 01/07/13/19z). The newest
 listed run that is fully posted is taken; nothing is written if it was saved already.
@@ -40,7 +47,7 @@ UTC = dt.timezone.utc
 DEFAULTS = {
     "runs": [1, 7, 13, 19],
     "region": {"south": 39.5, "north": 48.5, "west": -78.0, "east": -65.0},
-    "res": 0.1,
+    "res": 0.05,
     "step_hours": 3,
     "fine_until": 48,
     "coarse_step_hours": 6,
@@ -85,6 +92,10 @@ CONVERT = {
 def pack(a, scale):
     out = np.round(np.asarray(a, dtype=np.float64) * scale)
     return [None if not np.isfinite(v) else int(v) for v in out.ravel()]
+
+
+def step_name(h):
+    return f"step_f{h:03d}.json"
 
 
 def _url(run, h):
@@ -167,7 +178,9 @@ def fetch(ctx):
     latest = ctx.out_dir / "latest.json"
     if latest.exists():
         try:
-            if json.loads(latest.read_text()).get("run") == run_iso:
+            saved = json.loads(latest.read_text())
+            # a changed `res` writes the same run again on the new grid
+            if saved.get("run") == run_iso and saved.get("grid", {}).get("dlat") == float(o["res"]):
                 print(f"  {run_iso} already saved - nothing to do")
                 return
         except ValueError:
@@ -249,7 +262,11 @@ def fetch(ctx):
         return series[max(ks)] if ks else zero
 
     snow_last = max([h for (k, h) in acc if k == "asnow"], default=0)
-    steps = []
+    grid = {"north": float(lats[0]), "south": float(lats[-1]), "west": float(lons[0]), "east": float(lons[-1]),
+            "dlat": res, "dlon": res, "ny": len(lats), "nx": len(lons),
+            "order": "row-major, north row first, west to east"}
+    run_label = run.strftime("%Y-%m-%dT%H:%MZ")
+    catalog, total = [], 0
     for h in steps_h:
         vals = {k: CONVERT[k](inst[(k, h)]) if (k, h) in inst else None for k in INST}
         vals["qpf_total"] = before(qpf, h)
@@ -257,16 +274,16 @@ def fetch(ctx):
         ok_snow = h <= snow_last
         vals["snow_total"] = before(snow, h) if ok_snow else None
         vals["snow6"] = before(snow, h) - before(snow, h - 6) if ok_snow else None
-        steps.append({
-            "hour": h,
-            "valid": (run + dt.timedelta(hours=h)).strftime("%Y-%m-%dT%H:%MZ"),
-            # null = this run has no such field at this hour (e.g. temperature past 48 h)
-            **{k: (pack(vals[k], OUT_FIELDS[k][1]) if vals[k] is not None else None) for k in OUT_FIELDS},
-        })
+        valid = (run + dt.timedelta(hours=h)).strftime("%Y-%m-%dT%H:%MZ")
+        # fields this run has at this hour (e.g. no temperature past 48 h)
+        has = [k for k in OUT_FIELDS if vals[k] is not None]
+        name = step_name(h)
+        body = {"run": run_label, "hour": h, "valid": valid, "grid": grid,
+                **{k: pack(vals[k], OUT_FIELDS[k][1]) for k in has}}
+        path = ctx.save_bytes(name, (json.dumps(body, separators=(",", ":")) + "\n").encode())
+        total += path.stat().st_size
+        catalog.append({"hour": h, "valid": valid, "file": name, "fields": has})
 
-    grid = {"north": float(lats[0]), "south": float(lats[-1]), "west": float(lons[0]), "east": float(lons[-1]),
-            "dlat": res, "dlon": res, "ny": len(lats), "nx": len(lons),
-            "order": "row-major, north row first, west to east"}
     out = {
         "model": "NOAA National Blend of Models (NBM) 2.5 km",
         "attribution": "NOAA/NWS National Blend of Models",
@@ -274,8 +291,8 @@ def fetch(ctx):
         "updated": dt.datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "grid": grid,
         "fields": {k: {"units": u, "scale": sc, "label": lb} for k, (u, sc, lb) in OUT_FIELDS.items()},
-        "steps": steps,
+        "steps": catalog,
     }
     path = ctx.save_bytes("latest.json", (json.dumps(out, separators=(",", ":")) + "\n").encode())
-    print(f"  wrote {path.name}: {grid['ny']}x{grid['nx']} grid, {len(steps)} steps, "
-          f"{path.stat().st_size / 1e3:.0f} KB")
+    print(f"  wrote {path.name} + {len(catalog)} step files: {grid['ny']}x{grid['nx']} grid, "
+          f"{total / 1e6:.1f} MB")

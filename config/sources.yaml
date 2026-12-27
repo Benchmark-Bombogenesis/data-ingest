@@ -82,7 +82,7 @@ sources:
       forecast_products: [rfc_5day_max, nwm_analysis]
       sites: [ARLV1, ASFN6, AUSN6, BETN3, BNTV1, BRAN6, BURV1, CENV1, CHAN6, COVV1, CZRN6, EBKV1, ESSV1, FTCN6, GEOV1, HEUN6, HGBN6, HVLN6, JONV1, JVLV1, MDBV1, MONV1, MOOV1, MSPN6, MSSN6, NFFV1, NTYV1, NWCN6, OGSN6, PARN6, PASV1, PBGN6, PIEN6, PLMN3, RKGV1, RUMN3, RYVN6, SCLN6, SWAV1, TOWV1, WATV1, WCLN3, WEHV1, WELV1, WLBN3, WLBN6, WLRV1, WOON3, WRSV1]
 
-  # NOAA National Blend of Models, CONUS 2.5 km, regridded to 0.1° for the map reader.
+  # NOAA National Blend of Models, CONUS 2.5 km, regridded to 0.05° for the map reader.
   # Uses the 01/07/13/19z runs; files are posted ~1 h 45 min after the run time.
   # (These runs carry the full field set to 48 h; the 00/06/12/18z runs go to 264 h.)
   nbm:
@@ -92,14 +92,14 @@ sources:
     options:
       runs: [1, 7, 13, 19]
       region: { south: 39.5, north: 48.5, west: -78.0, east: -65.0 }
-      res: 0.1
+      res: 0.05               # 2.5 km source; one file per step, about 0.3-1.4 MB each
       step_hours: 3
       fine_until: 48
       coarse_step_hours: 6
       max_hour: 264
 
   # NBM snowfall percentiles (1-99th) and exceedance probabilities (0.1" to 48") for every
-  # 1, 6, 24, 48 and 72 h window of the 01/07/13/19z runs (to f125), regridded to 0.1°.
+  # 1, 6, 24, 48 and 72 h window of the 01/07/13/19z runs (to f125), regridded to 0.05°.
   # One file per window plus a latest.json catalog; colours from config/color-tables.json.
   nbm-snow:
     module: nbm_snow
@@ -108,7 +108,7 @@ sources:
     options:
       runs: [1, 7, 13, 19]
       region: { south: 39.5, north: 48.5, west: -78.0, east: -65.0 }
-      res: 0.1
+      res: 0.05               # 2.5 km source; window files about 2.4 MB each
       durations: [1, 6, 24, 48, 72]
       max_hour: 125
 
@@ -127,7 +127,7 @@ sources:
       durations: [6, 12, 24, 36, 48, 66, 72]
       issue_hours: [0, 6, 12, 18]
 
-  # NOAA HRRR 3 km, regridded to 0.1° for the map reader, plus a run max-gust layer
+  # NOAA HRRR 3 km, regridded to 0.05° for the map reader. plus a run max-gust layer
   # (gust_max.png / grid_gust_max.json, colored with config/colortable_gust_mph.csv), and
   # precip type (ptype, from the hourly categorical CRAIN / CSNOW / CFRZR / CICEP flags).
   # The 00/06/12/18z runs go to 48 h; f48 is posted ~2 h after the run time.
