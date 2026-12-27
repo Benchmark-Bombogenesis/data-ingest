@@ -1,0 +1,225 @@
+{
+  "@context": [
+    "https://geojson.org/geojson-ld/geojson-context.jsonld",
+    {
+      "@version": "1.1",
+      "@vocab": "https://api.weather.gov/ontology#",
+      "wx": "https://api.weather.gov/ontology#"
+    }
+  ],
+  "features": [
+    {
+      "geometry": null,
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e63f38491cd7893af3e7499f9498a0fd6bc76ff7.003.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e63f38491cd7893af3e7499f9498a0fd6bc76ff7.003.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/forecast/NYZ032",
+          "https://api.weather.gov/zones/forecast/VTZ013",
+          "https://api.weather.gov/zones/forecast/VTZ014"
+        ],
+        "areaDesc": "Northern Herkimer; Bennington; Western Windham",
+        "category": "Met",
+        "certainty": "Possible",
+        "code": "IPAWSv1.0",
+        "description": "* WHAT...Heavy snow possible. Total snow accumulations of 7 or more\ninches possible. Winds could gust between 35 and 45 mph.\n\n* WHERE...Northern Herkimer County in eastern New York and the\nsouthern Green Mountains in Vermont.\n\n* WHEN...From Monday morning through Tuesday afternoon.\n\n* IMPACTS...Travel could be very difficult to impossible. The strong\nwinds and weight of snow on tree limbs may down power lines and\ncould cause power outages.",
+        "effective": "2026-12-27T01:30:00-05:00",
+        "ends": "2026-12-29T13:00:00-05:00",
+        "event": "Winter Storm Watch",
+        "eventCode": {
+          "NationalWeatherService": [
+            "WSA"
+          ],
+          "SAME": [
+            "WSA"
+          ]
+        },
+        "expires": "2026-12-27T17:00:00-05:00",
+        "geocode": {
+          "SAME": [
+            "036043",
+            "050003",
+            "050025"
+          ],
+          "UGC": [
+            "NYZ032",
+            "VTZ013",
+            "VTZ014"
+          ]
+        },
+        "headline": "Winter Storm Watch issued December 27 at 1:30AM EST until December 29 at 1:00PM EST by NWS Albany NY",
+        "id": "urn:oid:2.49.0.1.840.0.e63f38491cd7893af3e7499f9498a0fd6bc76ff7.003.1",
+        "instruction": "Monitor the latest forecasts for updates on this situation.",
+        "language": "en-US",
+        "messageType": "Update",
+        "note": null,
+        "onset": "2026-12-28T07:00:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "WSWALY"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "EAS-ORG": [
+            "WXR"
+          ],
+          "NWSheadline": [
+            "WINTER STORM WATCH NOW IN EFFECT FROM MONDAY MORNING THROUGH TUESDAY AFTERNOON"
+          ],
+          "VTEC": [
+            "/O.EXT.KALY.WS.A.0008.261228T1200Z-261229T1800Z/"
+          ],
+          "WMOidentifier": [
+            "WWUS41 KALY 270630"
+          ],
+          "eventEndingTime": [
+            "2026-12-29T13:00:00-05:00"
+          ],
+          "expiredReferences": [
+            "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.4afc11289997f4e892cd4995c50ab6416ba138eb.001.1,2026-12-26T01:59:00-05:00"
+          ]
+        },
+        "references": [
+          {
+            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.df69b3dd410eff5563281b224c7d243eea92d853.001.1",
+            "identifier": "urn:oid:2.49.0.1.840.0.df69b3dd410eff5563281b224c7d243eea92d853.001.1",
+            "sender": "w-nws.webmaster@noaa.gov",
+            "sent": "2026-12-26T12:26:00-05:00"
+          }
+        ],
+        "response": "Prepare",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Albany NY",
+        "sent": "2026-12-27T01:30:00-05:00",
+        "severity": "Severe",
+        "status": "Actual",
+        "urgency": "Future",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": null,
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8e31d59ebd5d9ef23cf0114ff80065456923187d.002.1",
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8e31d59ebd5d9ef23cf0114ff80065456923187d.002.1",
+        "@type": "wx:Alert",
+        "affectedZones": [
+          "https://api.weather.gov/zones/forecast/NYZ026",
+          "https://api.weather.gov/zones/forecast/NYZ028",
+          "https://api.weather.gov/zones/forecast/NYZ029",
+          "https://api.weather.gov/zones/forecast/NYZ035",
+          "https://api.weather.gov/zones/forecast/VTZ006",
+          "https://api.weather.gov/zones/forecast/VTZ016",
+          "https://api.weather.gov/zones/forecast/VTZ017",
+          "https://api.weather.gov/zones/forecast/VTZ018",
+          "https://api.weather.gov/zones/forecast/VTZ019",
+          "https://api.weather.gov/zones/forecast/VTZ020"
+        ],
+        "areaDesc": "Northern St. Lawrence; Eastern Clinton; Southeastern St. Lawrence; Eastern Essex; Lamoille; Eastern Franklin; Eastern Chittenden; Eastern Addison; Eastern Rutland; Western Windsor",
+        "category": "Met",
+        "certainty": "Possible",
+        "code": "IPAWSv1.0",
+        "description": "* WHAT...Heavy wet snow possible. Total snow accumulations between 4\nand 16 inches possible. Winds could gust between 25 and 35 mph,\nmainly in the Champlain Valley and higher terrain.\n\n* WHERE...The northern St. Lawrence Valley, and Champlain Valley in\nNew York, and along the spine of the Green Mountains in Vermont.\n\n* WHEN...From late tonight through Tuesday afternoon.\n\n* IMPACTS...Travel could be very difficult. The hazardous conditions\ncould impact commutes Monday through Tuesday. Roads, and especially\nbridges and overpasses, will likely become slick and hazardous.\nStrong winds combined with snow could lead to scattered power\noutages and downed trees.\n\n* ADDITIONAL DETAILS...Strong winds could also lead to reduced\nvisibilities at times, especially in the higher terrain.",
+        "effective": "2026-12-27T01:26:00-05:00",
+        "ends": "2026-12-29T13:00:00-05:00",
+        "event": "Winter Storm Watch",
+        "eventCode": {
+          "NationalWeatherService": [
+            "WSA"
+          ],
+          "SAME": [
+            "WSA"
+          ]
+        },
+        "expires": "2026-12-27T15:00:00-05:00",
+        "geocode": {
+          "SAME": [
+            "036089",
+            "036019",
+            "036031",
+            "050015",
+            "050011",
+            "050007",
+            "050001",
+            "050021",
+            "050027"
+          ],
+          "UGC": [
+            "NYZ026",
+            "NYZ028",
+            "NYZ029",
+            "NYZ035",
+            "VTZ006",
+            "VTZ016",
+            "VTZ017",
+            "VTZ018",
+            "VTZ019",
+            "VTZ020"
+          ]
+        },
+        "headline": "Winter Storm Watch issued December 27 at 1:26AM EST until December 29 at 1:00PM EST by NWS Burlington VT",
+        "id": "urn:oid:2.49.0.1.840.0.8e31d59ebd5d9ef23cf0114ff80065456923187d.002.1",
+        "instruction": "Monitor the latest forecasts for updates on this situation.",
+        "language": "en-US",
+        "messageType": "Update",
+        "note": null,
+        "onset": "2026-12-28T01:00:00-05:00",
+        "parameters": {
+          "AWIPSidentifier": [
+            "WSWBTV"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "EAS-ORG": [
+            "WXR"
+          ],
+          "NWSheadline": [
+            "WINTER STORM WATCH REMAINS IN EFFECT FROM LATE TONIGHT THROUGH TUESDAY AFTERNOON"
+          ],
+          "VTEC": [
+            "/O.CON.KBTV.WS.A.0003.261228T0600Z-261229T1800Z/"
+          ],
+          "WMOidentifier": [
+            "WWUS41 KBTV 270626"
+          ],
+          "eventEndingTime": [
+            "2026-12-29T13:00:00-05:00"
+          ],
+          "expiredReferences": [
+            "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.8c3fa623ddcfaff37498a78119a96150d97c21ad.001.1,2026-12-26T01:55:00-05:00"
+          ]
+        },
+        "references": [
+          {
+            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4282fe0f642006ee3bae9094e41900115602e922.001.1",
+            "identifier": "urn:oid:2.49.0.1.840.0.4282fe0f642006ee3bae9094e41900115602e922.001.1",
+            "sender": "w-nws.webmaster@noaa.gov",
+            "sent": "2026-12-26T13:38:00-05:00"
+          }
+        ],
+        "response": "Prepare",
+        "scope": "Public",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Burlington VT",
+        "sent": "2026-12-27T01:26:00-05:00",
+        "severity": "Severe",
+        "status": "Actual",
+        "urgency": "Future",
+        "web": "http://www.weather.gov"
+      },
+      "type": "Feature"
+    }
+  ],
+  "title": "Current watches, warnings, and advisories for Vermont",
+  "type": "FeatureCollection",
+  "updated": "2026-12-27T14:05:58+00:00"
+}
