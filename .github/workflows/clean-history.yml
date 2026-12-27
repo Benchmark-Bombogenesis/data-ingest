@@ -8,7 +8,7 @@ name: clean-history
 
 on:
   schedule:
-    - cron: "23 7 * * 0"     # weekly, Sunday 07:23 UTC
+    - cron: "23 7 * * *"     # daily, 07:23 UTC (2:23 AM ET in winter)
   workflow_dispatch:
 
 permissions:
