@@ -41,7 +41,7 @@ UTC = dt.timezone.utc
 DEFAULTS = {
     "runs": [1, 7, 13, 19],
     "region": {"south": 39.5, "north": 48.5, "west": -78.0, "east": -65.0},
-    "res": 0.05,
+    "res": 0.025,
     "durations": [1, 6, 24, 48, 72],
     "max_hour": 125,
     "lookback_runs": 3,
