@@ -127,7 +127,7 @@ sources:
       durations: [6, 12, 24, 36, 48, 66, 72]
       issue_hours: [0, 6, 12, 18]
 
-  # NOAA HRRR 3 km, regridded to 0.05° for the map reader. plus a run max-gust layer
+  # NOAA HRRR 3 km, regridded to 0.05° for the map reader, plus a run max-gust layer
   # (gust_max.png / grid_gust_max.json, colored with config/colortable_gust_mph.csv), and
   # precip type (ptype, from the hourly categorical CRAIN / CSNOW / CFRZR / CICEP flags).
   # The 00/06/12/18z runs go to 48 h; f48 is posted ~2 h after the run time.
@@ -138,7 +138,7 @@ sources:
     options: &cam_options
       runs: [0, 6, 12, 18]
       region: { south: 39.5, north: 48.5, west: -78.0, east: -65.0 }
-      res: 0.1
+      res: 0.05              # 3 km source; one file per step
       step_hours: 1          # hourly to fine_until, then every coarse_step_hours
       fine_until: 84         # hourly to the last hour of both models (HRRR 48 h, RRFS 84 h)
       coarse_step_hours: 3
