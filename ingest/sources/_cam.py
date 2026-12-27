@@ -5,8 +5,9 @@ NCEP Lambert grid (1799 x 1059, 3 km). For the newest complete run in `runs` thi
 
   1. reads every forecast hour's .idx and downloads only the records it needs (byte ranges),
   2. resamples them from the Lambert grid to a plain lat/lon grid over `region`,
-  3. writes data/<source>/latest.json in the same layout as the nbm and ecmwf-aifs sources,
-     plus gust_max.png / grid_gust_max.json: the max gust over the whole run.
+  3. writes one step_f<HHH>.json per output step and a latest.json catalog, the same split
+     layout as the nbm source (a page loads only the step it shows), plus gust_max.png /
+     grid_gust_max.json: the max gust over the whole run.
 
 Max gust: the models only carry an instantaneous surface GUST each hour, so `gust_max` at a
 step is the highest hourly GUST from hour 1 up to that step (every hourly file is read for
@@ -28,7 +29,7 @@ snow, between them mix. The map draws qpf6 in the colours of that type.
 Options (all sources using this module):
   runs          run hours (UTC) to use (the 00/06/12/18z runs go furthest out)
   region        {south, north, west, east}
-  res           output grid spacing in degrees for latest.json
+  res           output grid spacing in degrees for the step files
   step_hours    spacing of output steps up to `fine_until` h, then `coarse_step_hours`
   max_hour      last forecast hour of the runs in `runs`
   png_res       grid spacing in degrees of gust_max.png (native is ~0.03)
@@ -55,7 +56,7 @@ MS_TO_MPH = 2.23694
 DEFAULTS = {
     "runs": [0, 6, 12, 18],
     "region": {"south": 39.5, "north": 48.5, "west": -78.0, "east": -65.0},
-    "res": 0.1,
+    "res": 0.05,
     "step_hours": 1,
     "fine_until": 18,
     "coarse_step_hours": 3,
@@ -110,6 +111,10 @@ OUT_FIELDS = {
     "snow_total": ("in", 10, "Total snowfall since the run started (model snow depth accumulation)"),
 }
 WIND_FIELDS = ("wind10", "gust10", "gust_max")
+
+
+def step_name(h):
+    return f"step_f{h:03d}.json"
 
 
 def pack(a, scale):
@@ -252,7 +257,9 @@ def fetch(ctx, model, defaults):
         try:
             old = json.loads(latest.read_text())
             if (old.get("run") == run_iso and set(old.get("fields", {})) == want_fields
-                    and [st.get("hour") for st in old.get("steps", [])] == steps_h):
+                    and [st.get("hour") for st in old.get("steps", [])] == steps_h
+                    and old.get("grid", {}).get("dlat") == float(o["res"])
+                    and all("file" in st for st in old.get("steps", []))):
                 print(f"  {run_iso} already saved - nothing to do")
                 return
         except ValueError:
@@ -326,7 +333,10 @@ def fetch(ctx, model, defaults):
         out_fields["ptype"] = PTYPE_FIELD
         ptype_at = precip_type(data, hours, steps_h, total, zero)
 
-    steps = []
+    grid = {"north": float(lats[0]), "south": float(lats[-1]), "west": float(lons[0]), "east": float(lons[-1]),
+            "dlat": res, "dlon": res, "ny": len(lats), "nx": len(lons),
+            "order": "row-major, north row first, west to east"}
+    steps, step_bytes = [], 0
     for h in steps_h:
         f = lambda k: data.get((k, h))
         vals = {k: None for k in OUT_FIELDS}
@@ -360,11 +370,13 @@ def fetch(ctx, model, defaults):
                 vals["snow6"] = np.maximum(s - s0, 0)
         if model.ptype:
             vals["ptype"] = ptype_class(*ptype_at[h], vals["t2m"])
-        steps.append({
-            "hour": h,
-            "valid": (run + dt.timedelta(hours=h)).strftime("%Y-%m-%dT%H:%MZ"),
-            **{k: (pack(vals[k], out_fields[k][1]) if vals.get(k) is not None else None) for k in out_fields},
-        })
+        valid = (run + dt.timedelta(hours=h)).strftime("%Y-%m-%dT%H:%MZ")
+        has = [k for k in out_fields if vals.get(k) is not None]
+        name = step_name(h)
+        body = {"run": run_iso, "hour": h, "valid": valid, "grid": grid,
+                **{k: pack(vals[k], out_fields[k][1]) for k in has}}
+        step_bytes += ctx.save_bytes(name, (json.dumps(body, separators=(",", ":")) + "\n").encode()).stat().st_size
+        steps.append({"hour": h, "valid": valid, "file": name, "fields": has})
 
     # run max gust layer: PNG overlay + number grid, colored with the noaa-rrfs table
     table = g.read_colortable(ROOT / o["colortable"])
@@ -390,9 +402,6 @@ def fetch(ctx, model, defaults):
     fields = {k: {"units": u, "scale": sc, "label": lb} for k, (u, sc, lb) in out_fields.items()}
     for k in WIND_FIELDS:
         fields[k]["legend"] = legend
-    grid = {"north": float(lats[0]), "south": float(lats[-1]), "west": float(lons[0]), "east": float(lons[-1]),
-            "dlat": res, "dlon": res, "ny": len(lats), "nx": len(lons),
-            "order": "row-major, north row first, west to east"}
     out = {
         "model": model.name,
         "attribution": model.attribution,
@@ -404,5 +413,5 @@ def fetch(ctx, model, defaults):
         "steps": steps,
     }
     path = ctx.save_bytes("latest.json", (json.dumps(out, separators=(",", ":")) + "\n").encode())
-    print(f"  wrote {path.name}: {grid['ny']}x{grid['nx']} grid, {len(steps)} steps, "
-          f"{path.stat().st_size / 1e3:.0f} KB; run max gust {layer['max']} mph")
+    print(f"  wrote {path.name} + {len(steps)} step files: {grid['ny']}x{grid['nx']} grid, "
+          f"{step_bytes / 1e6:.1f} MB; run max gust {layer['max']} mph")
