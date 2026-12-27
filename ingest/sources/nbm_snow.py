@@ -6,7 +6,7 @@ windows. For each window the files hold 15 percentiles (1, 5, 10, 20, 25, 30, 40
 70, 75, 80, 90, 95, 99) and 8 to 11 exceedance probabilities (0.1" up to 48", depending on
 the window length). Every one of those messages is read for the windows in `durations`
 (byte ranges from each file's .idx), resampled from the NDFD Lambert grid to a plain
-lat/lon grid over `region`, and written in the layout described in _snow.py:
+lat/lon grid over `region` (nearest 2.5 km cell), and written in the layout described in _snow.py:
 
   latest.json               catalog of windows, grid and legends
   snow_<DD>h_f<EEE>.json    one window: all percentiles (in) and probabilities (%)
@@ -41,7 +41,7 @@ UTC = dt.timezone.utc
 DEFAULTS = {
     "runs": [1, 7, 13, 19],
     "region": {"south": 39.5, "north": 48.5, "west": -78.0, "east": -65.0},
-    "res": 0.1,
+    "res": 0.05,
     "durations": [1, 6, 24, 48, 72],
     "max_hour": 125,
     "lookback_runs": 3,
@@ -104,7 +104,9 @@ def fetch(ctx):
     latest = ctx.out_dir / "latest.json"
     if latest.exists():
         try:
-            if json.loads(latest.read_text()).get("run") == run_iso:
+            saved = json.loads(latest.read_text())
+            # a changed `res` writes the same run again on the new grid
+            if saved.get("run") == run_iso and saved.get("grid", {}).get("dlat") == float(o["res"]):
                 print(f"  {run_iso} already saved - nothing to do")
                 return
         except ValueError:
