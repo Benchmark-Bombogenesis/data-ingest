@@ -29,7 +29,8 @@ Colours: see _snow.py (color-tables repo).
 
 Options:
   region        {south, north, west, east}
-  res           output grid spacing in degrees; changing it (or region) re-downloads every window
+  res           output grid spacing in degrees; changing it (or region) re-downloads each
+                duration at its next listed issue (saved windows stay on the old grid until then)
   durations     window lengths in hours (any of 6, 12, 24, 36, 48, 66, 72)
   issue_hours   issue hours (UTC) to accept; default 0, 6, 12, 18
   lookback      how many folders per duration to walk back looking for a complete one
@@ -52,7 +53,7 @@ UTC = dt.timezone.utc
 
 DEFAULTS = {
     "region": {"south": 39.5, "north": 48.5, "west": -78.0, "east": -65.0},
-    "res": 0.1,
+    "res": 0.025,
     "durations": [6, 12, 24, 36, 48, 66, 72],
     "issue_hours": [0, 6, 12, 18],
     "lookback": 4,
@@ -176,10 +177,12 @@ def fetch(ctx):
     res = float(o["res"])
     lats, lons = g.target_grid(region, res)
     grid = _snow.grid_meta(lats, lons, res)
-    if old and old.get("grid") != grid:
-        # region or res changed: saved windows are on the old grid, so download everything again
-        print("  grid changed; not keeping saved windows")
-        old, old_issues = {}, {}
+    # region or res changed: each duration is downloaded again on the new grid as soon as an
+    # issue of it is listed; until then its saved windows stay on the old grid (every window
+    # file carries its own grid), so no duration drops off the map in between
+    regrid = bool(old) and old.get("grid") != grid
+    if regrid:
+        print("  grid changed; saved windows kept on the old grid until each duration is re-downloaded")
 
     # per duration: download its newest synoptic issue, or keep what was saved before when
     # that issue is already saved or no synoptic folder of that duration is listed any more
@@ -188,7 +191,7 @@ def fetch(ctx):
         p = pick(hours, folders, issue_hours, int(o["lookback"]))
         prev = [w for w in old.get("windows", []) if w["hours"] == hours]
         have = bool(prev) and str(hours) in old_issues and all((ctx.out_dir / w["file"]).exists() for w in prev)
-        if p is not None and not (have and old_issues[str(hours)] == _snow.iso(p[0])):
+        if p is not None and not (have and not regrid and old_issues[str(hours)] == _snow.iso(p[0])):
             fresh[hours] = p
             issues[hours] = _snow.iso(p[0])
         elif have:
