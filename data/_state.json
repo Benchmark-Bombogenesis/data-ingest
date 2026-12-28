@@ -282,7 +282,7 @@
     "nbm/step_f252.json": "2026-12-27T20:53:00+00:00",
     "nbm/step_f258.json": "2026-12-27T20:53:00+00:00",
     "nbm/step_f264.json": "2026-12-27T20:53:00+00:00",
-    "nws-alerts-vt/latest.json": "2026-12-27T23:09:00+00:00",
+    "nws-alerts-vt/latest.json": "2026-12-28T00:09:00+00:00",
     "rrfs/grid_gust_max.json": "2026-12-27T21:54:00+00:00",
     "rrfs/gust_max.png": "2026-12-27T21:54:00+00:00",
     "rrfs/latest.json": "2026-12-27T21:54:00+00:00",
@@ -450,7 +450,7 @@
     "last_success": "2026-12-27T21:08:00+00:00"
   },
   "nws-alerts-vt": {
-    "last_success": "2026-12-27T23:09:00+00:00"
+    "last_success": "2026-12-28T00:09:00+00:00"
   },
   "rrfs": {
     "last_success": "2026-12-27T21:54:00+00:00"
