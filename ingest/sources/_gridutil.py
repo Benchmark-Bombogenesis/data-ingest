@@ -9,7 +9,9 @@ import csv
 import gzip
 import io
 import json
+import random
 import tempfile
+import time
 from datetime import timezone
 
 import numpy as np
@@ -22,12 +24,31 @@ UA = {"User-Agent": "Benchmark-Bombogenesis data-ingest (github.com/Benchmark-Bo
 DEFAULT_BBOX = {"west": -80.5, "south": 38.5, "east": -66.5, "north": 47.5}
 
 
+# A source like nbm-snow makes thousands of range requests per run, so one dropped
+# connection or slow TLS handshake from S3/NOMADS used to fail the whole run.
+# Retry what is likely transient; anything else (404 for a file that isn't
+# published yet, 403, ...) is raised at once, as callers rely on.
+RETRIES = 3  # extra attempts after the first
+RETRY_STATUS = {429, 500, 502, 503, 504}
+
+
 def http_get(url, headers=None, timeout=120):
     h = dict(UA)
     h.update(headers or {})
-    r = requests.get(url, headers=h, timeout=timeout)
-    r.raise_for_status()
-    return r.content
+    for attempt in range(RETRIES + 1):
+        try:
+            r = requests.get(url, headers=h, timeout=timeout)
+            if r.status_code not in RETRY_STATUS:
+                r.raise_for_status()
+                return r.content
+            err = requests.HTTPError(f"{r.status_code} {r.reason} for {url}", response=r)
+        except (requests.ConnectionError, requests.Timeout) as e:
+            err = e
+        if attempt == RETRIES:
+            raise err
+        wait = 2 ** attempt + random.random()  # ~1s, 2s, 4s
+        print(f"  retry {attempt + 1}/{RETRIES} in {wait:.0f}s: {type(err).__name__} for {url}")
+        time.sleep(wait)
 
 
 def open_grib_bytes(data: bytes):
