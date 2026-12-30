@@ -49,6 +49,18 @@ sources:
         - {name: Portland ME, lat: 43.66, lon: -70.26}
         - {name: New York NY, lat: 40.71, lon: -74.01}
 
+  # MRMS radar: Seamless Hybrid Scan Reflectivity colored by surface precipitation type
+  # (PrecipFlag), Northeast US. Both update every 2 minutes; the scheduler wakes every
+  # 15, so this runs every time it does.
+  mrms-refl:
+    module: mrms_refl
+    cron: "*/15 * * * *"
+    enabled: true
+    options:
+      res: 0.03
+      min_dbz: 5
+      bbox: {west: -80.5, south: 38.5, east: -66.5, north: 47.5}
+
   # RTMA 2.5 km surface analysis. Hourly files land ~30–50 min after the hour.
   rtma:
     module: rtma

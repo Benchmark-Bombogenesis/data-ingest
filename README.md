@@ -16,6 +16,7 @@ Scheduled data ingest for Benchmark Bombogenesis. Each source has its own schedu
 |---|---|---|
 | `nws-alerts-vt` | hourly | `latest.json` (active NWS alerts, VT) |
 | `mrms-qpe` | hourly at :10 | `qpe_01h.png` … `qpe_72h.png` + `latest.json`: MRMS multi-sensor accumulated precip for 1, 3, 6, 12, 24, 48 and 72 h |
+| `mrms-refl` | every 15 min | `grid_shsr.json` + `grid_ptype.json` + `latest.json`: MRMS Seamless Hybrid Scan Reflectivity (dBZ, half-dBZ steps) and surface precipitation type from PrecipFlag (0 rain, 2 snow; PrecipFlag has no mix), only where precipitation reaches the ground, sampled to 0.03° (no PNG) |
 | `rtma` | hourly at :55 | `temp.png`, `dewpoint.png`, `wind.png`, `gust.png`, `pressure.png`, `visibility.png` + `latest.json`: RTMA 2.5 km surface analysis |
 | `flood-fim` | every 3 h at :40 | `latest.json` (every river gauge: flood stages, observed stage, RFC crest, category) + `<LID>.json` (that gauge's flood extents as compact polygons) |
 | `ecmwf-aifs` | 01:30, 07:30, 13:30, 19:30 | `latest.json`: newest ECMWF AIFS Single 0.25° run as a compact data grid (see below) |
