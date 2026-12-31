@@ -5,7 +5,7 @@
     "south": 38.5,
     "west": -80.5
   },
-  "fetched": "2026-12-31T18:23:00Z",
+  "fetched": "2026-12-31T19:23:00Z",
   "legend": {
     "stops": [
       {
@@ -108,7 +108,7 @@
         }
       ],
       "product": "MultiSensor_QPE_01H_Pass2",
-      "valid": "2026-12-31T17:00:00Z"
+      "valid": "2026-12-31T18:00:00Z"
     },
     "03h": {
       "grid": "grid_03h.json",
@@ -154,7 +154,7 @@
         }
       ],
       "product": "MultiSensor_QPE_03H_Pass2",
-      "valid": "2026-12-31T17:00:00Z"
+      "valid": "2026-12-31T18:00:00Z"
     },
     "06h": {
       "grid": "grid_06h.json",
@@ -200,13 +200,13 @@
         }
       ],
       "product": "MultiSensor_QPE_06H_Pass2",
-      "valid": "2026-12-31T17:00:00Z"
+      "valid": "2026-12-31T18:00:00Z"
     },
     "12h": {
       "grid": "grid_12h.json",
       "hours": 12,
       "image": "qpe_12h.png",
-      "max_in": 0.02,
+      "max_in": 0.01,
       "points": [
         {
           "lat": 44.48,
@@ -246,13 +246,13 @@
         }
       ],
       "product": "MultiSensor_QPE_12H_Pass2",
-      "valid": "2026-12-31T17:00:00Z"
+      "valid": "2026-12-31T18:00:00Z"
     },
     "24h": {
       "grid": "grid_24h.json",
       "hours": 24,
       "image": "qpe_24h.png",
-      "max_in": 0.87,
+      "max_in": 0.81,
       "points": [
         {
           "lat": 44.48,
@@ -292,13 +292,13 @@
         }
       ],
       "product": "MultiSensor_QPE_24H_Pass2",
-      "valid": "2026-12-31T17:00:00Z"
+      "valid": "2026-12-31T18:00:00Z"
     },
     "48h": {
       "grid": "grid_48h.json",
       "hours": 48,
       "image": "qpe_48h.png",
-      "max_in": 2.2,
+      "max_in": 2.09,
       "points": [
         {
           "lat": 44.48,
@@ -338,25 +338,25 @@
         }
       ],
       "product": "MultiSensor_QPE_48H_Pass2",
-      "valid": "2026-12-31T17:00:00Z"
+      "valid": "2026-12-31T18:00:00Z"
     },
     "72h": {
       "grid": "grid_72h.json",
       "hours": 72,
       "image": "qpe_72h.png",
-      "max_in": 5.46,
+      "max_in": 5.42,
       "points": [
         {
           "lat": 44.48,
           "lon": -73.21,
           "name": "Burlington VT",
-          "value": 1.6
+          "value": 1.59
         },
         {
           "lat": 44.26,
           "lon": -72.58,
           "name": "Montpelier VT",
-          "value": 1.26
+          "value": 1.19
         },
         {
           "lat": 42.65,
@@ -368,23 +368,23 @@
           "lat": 42.36,
           "lon": -71.06,
           "name": "Boston MA",
-          "value": 2.09
+          "value": 1.85
         },
         {
           "lat": 43.66,
           "lon": -70.26,
           "name": "Portland ME",
-          "value": 2.51
+          "value": 2.49
         },
         {
           "lat": 40.71,
           "lon": -74.01,
           "name": "New York NY",
-          "value": 0.93
+          "value": 0.62
         }
       ],
       "product": "MultiSensor_QPE_72H_Pass2",
-      "valid": "2026-12-31T17:00:00Z"
+      "valid": "2026-12-31T18:00:00Z"
     }
   },
   "product": "MultiSensor Pass 2",
