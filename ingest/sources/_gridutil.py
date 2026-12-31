@@ -12,6 +12,7 @@ import json
 import random
 import tempfile
 import time
+import zlib
 from datetime import timezone
 
 import numpy as np
@@ -30,6 +31,14 @@ DEFAULT_BBOX = {"west": -80.5, "south": 38.5, "east": -66.5, "north": 47.5}
 # published yet, 403, ...) is raised at once, as callers rely on.
 RETRIES = 3  # extra attempts after the first
 RETRY_STATUS = {429, 500, 502, 503, 504}
+# A connection dropped partway through the body ("Connection broken: IncompleteRead")
+# comes out of requests as ChunkedEncodingError, not ConnectionError.
+RETRY_ERRORS = (
+    requests.ConnectionError,
+    requests.Timeout,
+    requests.exceptions.ChunkedEncodingError,
+    requests.exceptions.ContentDecodingError,
+)
 
 
 def http_get(url, headers=None, timeout=120):
@@ -42,7 +51,7 @@ def http_get(url, headers=None, timeout=120):
                 r.raise_for_status()
                 return r.content
             err = requests.HTTPError(f"{r.status_code} {r.reason} for {url}", response=r)
-        except (requests.ConnectionError, requests.Timeout) as e:
+        except RETRY_ERRORS as e:
             err = e
         if attempt == RETRIES:
             raise err
@@ -64,6 +73,26 @@ def open_grib_bytes(data: bytes):
         msgs = [(m, np.ma.filled(m.values.astype("float32"), np.nan)) for m in grbs]
         grbs.close()
     return msgs
+
+
+def get_grib(url, headers=None, timeout=120, tries=4, wait=8):
+    """Download a GRIB2 file and decode it, fetching again if it arrives cut short.
+
+    Files that are rewritten in place, like MRMS's *.latest.grib2.gz every 2
+    minutes, are sometimes served half-written with HTTP 200: the download
+    "succeeds" and the gzip or GRIB decode then fails. Waiting a few seconds
+    for the rewrite to finish and fetching again fixes it.
+    """
+    for attempt in range(1, tries + 1):
+        data = http_get(url, headers, timeout)
+        try:
+            return open_grib_bytes(data)
+        except (EOFError, OSError, zlib.error, RuntimeError, ValueError) as e:
+            if attempt == tries:
+                raise RuntimeError(f"{url} still unreadable after {tries} downloads: {e}") from e
+            print(f"  {url} unreadable ({type(e).__name__}: {e}, {len(data)} bytes); "
+                  f"fetching again in {wait}s ({attempt}/{tries - 1})")
+            time.sleep(wait)
 
 
 def iso(dt):

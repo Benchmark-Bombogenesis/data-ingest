@@ -65,8 +65,7 @@ def fetch(ctx):
         name = product_name(product, hrs, pass_)
         key = f"{int(hrs):02d}h"
         try:
-            data = g.http_get(f"{BASE}/{name}/MRMS_{name}.latest.grib2.gz")
-            msg, vals = g.open_grib_bytes(data)[0]
+            msg, vals = g.get_grib(f"{BASE}/{name}/MRMS_{name}.latest.grib2.gz")[0]
             inches = _regrid(msg, vals, lats, lons) / MM_PER_IN
             fname = f"qpe_{key}.png"
             ctx.save_bytes(fname, g.png_bytes(g.colorize(inches, STOPS)))

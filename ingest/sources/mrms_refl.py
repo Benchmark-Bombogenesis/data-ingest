@@ -31,7 +31,7 @@ SNOW = 3
 
 
 def _latest(product):
-    msg, vals = g.open_grib_bytes(g.http_get(f"{BASE}/{product}/MRMS_{product}.latest.grib2.gz"))[0]
+    msg, vals = g.get_grib(f"{BASE}/{product}/MRMS_{product}.latest.grib2.gz")[0]
     return msg, vals
 
 
