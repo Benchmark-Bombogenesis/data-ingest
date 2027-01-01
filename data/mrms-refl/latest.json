@@ -1,0 +1,28 @@
+{
+  "bounds": {
+    "east": -66.5,
+    "north": 47.5,
+    "south": 38.5,
+    "west": -80.5
+  },
+  "fetched": "2027-01-01T15:38:00Z",
+  "fields": {
+    "ptype": {
+      "codes": {
+        "0": "rain",
+        "2": "snow"
+      },
+      "grid": "grid_ptype.json"
+    },
+    "shsr": {
+      "grid": "grid_shsr.json",
+      "units": "dBZ"
+    }
+  },
+  "max_dbz": 32.5,
+  "product": "SeamlessHSR + PrecipFlag",
+  "ptype_valid": "2027-01-01T15:36:00Z",
+  "resolution_deg": 0.03,
+  "source": "NOAA MRMS (mrms.ncep.noaa.gov)",
+  "valid": "2027-01-01T15:36:00Z"
+}
