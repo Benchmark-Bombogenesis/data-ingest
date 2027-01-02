@@ -373,19 +373,19 @@
     "rrfs/step_f082.json": "2027-01-02T09:53:00+00:00",
     "rrfs/step_f083.json": "2027-01-02T09:53:00+00:00",
     "rrfs/step_f084.json": "2027-01-02T09:53:00+00:00",
-    "rtma/dewpoint.png": "2027-01-02T09:08:00+00:00",
-    "rtma/grid_dewpoint.json": "2027-01-02T09:08:00+00:00",
-    "rtma/grid_gust.json": "2027-01-02T09:08:00+00:00",
-    "rtma/grid_pressure.json": "2027-01-02T09:08:00+00:00",
-    "rtma/grid_temp.json": "2027-01-02T09:08:00+00:00",
-    "rtma/grid_visibility.json": "2027-01-02T09:08:00+00:00",
-    "rtma/grid_wind.json": "2027-01-02T09:08:00+00:00",
-    "rtma/gust.png": "2027-01-02T09:08:00+00:00",
-    "rtma/latest.json": "2027-01-02T09:08:00+00:00",
-    "rtma/pressure.png": "2027-01-02T09:08:00+00:00",
-    "rtma/temp.png": "2027-01-02T09:08:00+00:00",
-    "rtma/visibility.png": "2027-01-02T09:08:00+00:00",
-    "rtma/wind.png": "2027-01-02T09:08:00+00:00",
+    "rtma/dewpoint.png": "2027-01-02T10:00:00+00:00",
+    "rtma/grid_dewpoint.json": "2027-01-02T10:00:00+00:00",
+    "rtma/grid_gust.json": "2027-01-02T10:00:00+00:00",
+    "rtma/grid_pressure.json": "2027-01-02T10:00:00+00:00",
+    "rtma/grid_temp.json": "2027-01-02T10:00:00+00:00",
+    "rtma/grid_visibility.json": "2027-01-02T10:00:00+00:00",
+    "rtma/grid_wind.json": "2027-01-02T10:00:00+00:00",
+    "rtma/gust.png": "2027-01-02T10:00:00+00:00",
+    "rtma/latest.json": "2027-01-02T10:00:00+00:00",
+    "rtma/pressure.png": "2027-01-02T10:00:00+00:00",
+    "rtma/temp.png": "2027-01-02T10:00:00+00:00",
+    "rtma/visibility.png": "2027-01-02T10:00:00+00:00",
+    "rtma/wind.png": "2027-01-02T10:00:00+00:00",
     "wpc-snow/latest.json": "2027-01-02T06:39:00+00:00",
     "wpc-snow/snow_06h_f006.json": "2027-01-02T06:39:00+00:00",
     "wpc-snow/snow_06h_f012.json": "2027-01-02T06:39:00+00:00",
@@ -462,7 +462,7 @@
     "last_success": "2027-01-02T09:53:00+00:00"
   },
   "rtma": {
-    "last_success": "2027-01-02T09:08:00+00:00"
+    "last_success": "2027-01-02T10:00:00+00:00"
   },
   "wpc-snow": {
     "last_success": "2027-01-02T09:38:00+00:00"
