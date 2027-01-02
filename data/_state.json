@@ -1,6 +1,6 @@
 {
   "_files": {
-    "ecmwf-aifs/latest.json": "2027-01-02T01:38:00+00:00",
+    "ecmwf-aifs/latest.json": "2027-01-02T07:39:00+00:00",
     "flood-fim/ARLV1.json": "2027-01-02T06:53:00+00:00",
     "flood-fim/ASFN6.json": "2027-01-02T06:53:00+00:00",
     "flood-fim/AUSN6.json": "2027-01-02T06:53:00+00:00",
@@ -117,9 +117,9 @@
     "mrms-qpe/qpe_24h.png": "2027-01-02T07:24:00+00:00",
     "mrms-qpe/qpe_48h.png": "2027-01-02T07:24:00+00:00",
     "mrms-qpe/qpe_72h.png": "2027-01-02T07:24:00+00:00",
-    "mrms-refl/grid_ptype.json": "2027-01-02T07:24:00+00:00",
-    "mrms-refl/grid_shsr.json": "2027-01-02T07:24:00+00:00",
-    "mrms-refl/latest.json": "2027-01-02T07:24:00+00:00",
+    "mrms-refl/grid_ptype.json": "2027-01-02T07:39:00+00:00",
+    "mrms-refl/grid_shsr.json": "2027-01-02T07:39:00+00:00",
+    "mrms-refl/latest.json": "2027-01-02T07:39:00+00:00",
     "nbm-snow/latest.json": "2027-01-02T03:09:00+00:00",
     "nbm-snow/snow_01h_f001.json": "2027-01-02T03:09:00+00:00",
     "nbm-snow/snow_01h_f002.json": "2027-01-02T03:09:00+00:00",
@@ -435,7 +435,7 @@
     "wpc-snow/snow_72h_f072.json": "2027-01-02T00:38:00+00:00"
   },
   "ecmwf-aifs": {
-    "last_success": "2027-01-02T01:38:00+00:00"
+    "last_success": "2027-01-02T07:39:00+00:00"
   },
   "flood-fim": {
     "last_success": "2027-01-02T06:53:00+00:00"
@@ -447,7 +447,7 @@
     "last_success": "2027-01-02T07:24:00+00:00"
   },
   "mrms-refl": {
-    "last_success": "2027-01-02T07:24:00+00:00"
+    "last_success": "2027-01-02T07:39:00+00:00"
   },
   "nbm": {
     "last_success": "2027-01-02T02:51:00+00:00"
@@ -465,6 +465,6 @@
     "last_success": "2027-01-02T07:08:00+00:00"
   },
   "wpc-snow": {
-    "last_success": "2027-01-02T06:39:00+00:00"
+    "last_success": "2027-01-02T07:39:00+00:00"
   }
 }
