@@ -5,7 +5,7 @@
     "south": 38.5,
     "west": -80.5
   },
-  "fetched": "2027-01-02T03:24:00Z",
+  "fetched": "2027-01-02T03:38:00Z",
   "fields": {
     "ptype": {
       "codes": {
@@ -19,10 +19,10 @@
       "units": "dBZ"
     }
   },
-  "max_dbz": 37.0,
+  "max_dbz": 39.1,
   "product": "SeamlessHSR + PrecipFlag",
-  "ptype_valid": "2027-01-02T03:22:00Z",
+  "ptype_valid": "2027-01-02T03:36:00Z",
   "resolution_deg": 0.03,
   "source": "NOAA MRMS (mrms.ncep.noaa.gov)",
-  "valid": "2027-01-02T03:22:00Z"
+  "valid": "2027-01-02T03:38:00Z"
 }
