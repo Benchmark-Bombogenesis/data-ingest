@@ -117,9 +117,9 @@
     "mrms-qpe/qpe_24h.png": "2027-01-02T03:24:00+00:00",
     "mrms-qpe/qpe_48h.png": "2027-01-02T03:24:00+00:00",
     "mrms-qpe/qpe_72h.png": "2027-01-02T03:24:00+00:00",
-    "mrms-refl/grid_ptype.json": "2027-01-02T03:53:00+00:00",
-    "mrms-refl/grid_shsr.json": "2027-01-02T03:53:00+00:00",
-    "mrms-refl/latest.json": "2027-01-02T03:53:00+00:00",
+    "mrms-refl/grid_ptype.json": "2027-01-02T04:08:00+00:00",
+    "mrms-refl/grid_shsr.json": "2027-01-02T04:08:00+00:00",
+    "mrms-refl/latest.json": "2027-01-02T04:08:00+00:00",
     "nbm-snow/latest.json": "2027-01-02T03:09:00+00:00",
     "nbm-snow/snow_01h_f001.json": "2027-01-02T03:09:00+00:00",
     "nbm-snow/snow_01h_f002.json": "2027-01-02T03:09:00+00:00",
@@ -285,7 +285,7 @@
     "nbm/step_f252.json": "2027-01-02T02:51:00+00:00",
     "nbm/step_f258.json": "2027-01-02T02:51:00+00:00",
     "nbm/step_f264.json": "2027-01-02T02:51:00+00:00",
-    "nws-alerts-vt/latest.json": "2027-01-02T03:09:00+00:00",
+    "nws-alerts-vt/latest.json": "2027-01-02T04:08:00+00:00",
     "rrfs/grid_gust_max.json": "2027-01-02T03:53:00+00:00",
     "rrfs/gust_max.png": "2027-01-02T03:53:00+00:00",
     "rrfs/latest.json": "2027-01-02T03:53:00+00:00",
@@ -373,19 +373,19 @@
     "rrfs/step_f082.json": "2027-01-02T03:53:00+00:00",
     "rrfs/step_f083.json": "2027-01-02T03:53:00+00:00",
     "rrfs/step_f084.json": "2027-01-02T03:53:00+00:00",
-    "rtma/dewpoint.png": "2027-01-02T03:09:00+00:00",
-    "rtma/grid_dewpoint.json": "2027-01-02T03:09:00+00:00",
-    "rtma/grid_gust.json": "2027-01-02T03:09:00+00:00",
-    "rtma/grid_pressure.json": "2027-01-02T03:09:00+00:00",
-    "rtma/grid_temp.json": "2027-01-02T03:09:00+00:00",
-    "rtma/grid_visibility.json": "2027-01-02T03:09:00+00:00",
-    "rtma/grid_wind.json": "2027-01-02T03:09:00+00:00",
-    "rtma/gust.png": "2027-01-02T03:09:00+00:00",
-    "rtma/latest.json": "2027-01-02T03:09:00+00:00",
-    "rtma/pressure.png": "2027-01-02T03:09:00+00:00",
-    "rtma/temp.png": "2027-01-02T03:09:00+00:00",
-    "rtma/visibility.png": "2027-01-02T03:09:00+00:00",
-    "rtma/wind.png": "2027-01-02T03:09:00+00:00",
+    "rtma/dewpoint.png": "2027-01-02T04:08:00+00:00",
+    "rtma/grid_dewpoint.json": "2027-01-02T04:08:00+00:00",
+    "rtma/grid_gust.json": "2027-01-02T04:08:00+00:00",
+    "rtma/grid_pressure.json": "2027-01-02T04:08:00+00:00",
+    "rtma/grid_temp.json": "2027-01-02T04:08:00+00:00",
+    "rtma/grid_visibility.json": "2027-01-02T04:08:00+00:00",
+    "rtma/grid_wind.json": "2027-01-02T04:08:00+00:00",
+    "rtma/gust.png": "2027-01-02T04:08:00+00:00",
+    "rtma/latest.json": "2027-01-02T04:08:00+00:00",
+    "rtma/pressure.png": "2027-01-02T04:08:00+00:00",
+    "rtma/temp.png": "2027-01-02T04:08:00+00:00",
+    "rtma/visibility.png": "2027-01-02T04:08:00+00:00",
+    "rtma/wind.png": "2027-01-02T04:08:00+00:00",
     "wpc-snow/latest.json": "2027-01-02T00:38:00+00:00",
     "wpc-snow/snow_06h_f006.json": "2027-01-02T00:38:00+00:00",
     "wpc-snow/snow_06h_f012.json": "2027-01-02T00:38:00+00:00",
@@ -447,7 +447,7 @@
     "last_success": "2027-01-02T03:24:00+00:00"
   },
   "mrms-refl": {
-    "last_success": "2027-01-02T03:53:00+00:00"
+    "last_success": "2027-01-02T04:08:00+00:00"
   },
   "nbm": {
     "last_success": "2027-01-02T02:51:00+00:00"
@@ -456,13 +456,13 @@
     "last_success": "2027-01-02T03:09:00+00:00"
   },
   "nws-alerts-vt": {
-    "last_success": "2027-01-02T03:09:00+00:00"
+    "last_success": "2027-01-02T04:08:00+00:00"
   },
   "rrfs": {
     "last_success": "2027-01-02T03:53:00+00:00"
   },
   "rtma": {
-    "last_success": "2027-01-02T03:09:00+00:00"
+    "last_success": "2027-01-02T04:08:00+00:00"
   },
   "wpc-snow": {
     "last_success": "2027-01-02T03:38:00+00:00"
